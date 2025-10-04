@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 // import { useAuth } from "@/app/context/AuthContext";
 import AuthLayout from "../layouts/AuthLayout";
 import { Input } from "../components/ui/form/Input";
-import { Mail } from "lucide-react";
+import { Mail, LockIcon } from "lucide-react";
 
 export default function LoginPage() {
 //   const { login } = useAuth();
@@ -23,46 +24,48 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-        <h2 className="text-center mb-6">Welcome Back</h2>
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="w-full max-w-md p-8 bg-white">
+        <h4 className="mb-6 font-semibold text-center cus-text-primary ">Welcome Back</h4>
+        <h6 className="mb-6 text-center text-gray-400"> Enter your account email and password</h6>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
+          <div className="flex flex-col gap-6">
             <Input
                 type="email"
                 label="Email Address"
-                placeholder="Email Address"
-                icon={<Mail size={20} />}
-                error="Invalid email address"
+                icon={<Mail />}
+                placeholder="Enter your email"
+                // error="Invalid email address!"
             />
-            <label className="block text-sm font-medium text-gray-700">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="mt-1 block w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring focus:ring-blue-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Password</label>
-            <input
+             <Input
               type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="mt-1 block w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring focus:ring-blue-500"
+              label="Password"
+              icon={<LockIcon />}
+              placeholder="Enter your password"
             />
-          </div>
+
+
+           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700"
+            className="h-[50px] button mt-6 primary w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c] transition"
           >
-            Sign In
+            Log In
           </button>
         </form>
+        <p className="mt-6 text-center text-gray-500"> Don't have an account? <Link
+        href="/signup"
+        className="font-bold cus-text-primary hover:underline"
+        > Sign Up
+        </Link></p>
+
+        <p className="mt-1 text-center"><Link
+        href="/reset-password"
+        className="font-bold cus-text-primary hover:underline"
+        > Forgot password?
+        </Link></p>
+
       </div>
     </div>
     </AuthLayout>

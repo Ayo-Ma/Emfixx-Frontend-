@@ -8,6 +8,7 @@
   ==================== */
   --color-brand-primary: #00104c;
   --color-brand-secondary: #f97316;
+  --color-brand-primary-dark:#111A38;
 
   --color-neutral-background: #f9fafb;
   --color-neutral-surface: #ffffff;
@@ -157,7 +158,7 @@ button.primary {
   color: #fff;
 }
 button.primary:hover {
-  background: #000a38; /* darker brand primary */
+  background: var(--color-brand-primary-dark); /* darker brand primary */
 }
 button.secondary {
   background: var(--color-brand-secondary);
@@ -192,8 +193,8 @@ input:focus, textarea:focus, select:focus {
 /* ====================
    🎨 Color Utilities
 ==================== */
-.text-primary { color: var(--color-text-primary); }
-.text-secondary { color: var(--color-text-secondary); }
+.cus-text-primary { color: var(--color-text-primary) !important; }
+.cus-text-secondary { color: var(--color-text-secondary) !important; }
 
 .text-success { color: var(--color-success); }
 .text-error { color: var(--color-error); }
