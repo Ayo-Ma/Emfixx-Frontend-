@@ -32,7 +32,7 @@
   /* ====================
      ✍️ Typography
   ==================== */
-  --font-family-sans: 'Open San', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-sans: 'Open Sans', Arial, sans-serif;
   --font-family-mono: 'Courier New', monospace;
 
   /* Font weights */
@@ -79,6 +79,9 @@
   --body-xs-size: 12px;
   --body-xs-line-height: 16px;
 
+  --body-xxs-size: 10px;
+  --body-xxs-line-height: 14px;
+
   /* ====================
      📐 Spacing Scale
   ==================== */
@@ -96,7 +99,7 @@
   --radius-xsm: var(--spacing-xs);
   --radius-sm: var(--spacing-sm);
   --radius-md: var(--spacing-md);
-  --radius-lg: var(--spacing-lg);
+  --cradius-lg: var(--spacing-lg);
   --radius-xl: var(--spacing-xl);
   /* ====================
      🌑 Light / Dark Defaults
@@ -117,9 +120,9 @@ body {
 }
 
 /* Headings */
-h1, h2, h3, h4, h5, h6 {
+/* h1, h2, h3, h4, h5, h6 {
   margin: 0 0 var(--spacing-md) 0;
-}
+} */
 h1 { font-size: var(--h1-size); line-height: var(--h1-line-height); font-weight: var(--h1-weight); }
 h2 { font-size: var(--h2-size); line-height: var(--h2-line-height); font-weight: var(--h2-weight); }
 h3 { font-size: var(--h3-size); line-height: var(--h3-line-height); font-weight: var(--h3-weight); }
@@ -130,6 +133,7 @@ h6 { font-size: var(--h6-size); line-height: var(--h6-line-height); font-weight:
 /* Text helpers */
 .small-text { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); }
 .xs-text { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); }
+.xxs-text { font-size: var(--body-xxs-size); line-height: var(--body-xxs-line-height); }
 
 /* ====================
    🔘 Buttons
@@ -168,8 +172,8 @@ button.secondary:hover {
 ==================== */
 input, textarea, select {
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--color-neutral-border);
+  /* padding: var(--spacing-sm) var(--spacing-md); */
+  /* border: 1px solid var(--color-neutral-border); */
   border-radius: var(--radius-sm);
   font-family: var(--font-family-sans);
   font-size: var(--body-base-size);
@@ -181,8 +185,8 @@ input, textarea, select {
 
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 2px rgba(0, 16, 76, 0.2);
+  /* border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 2px rgba(0, 16, 76, 0.2); */
 }
 
 /* ====================
@@ -278,7 +282,7 @@ input:focus, textarea:focus, select:focus {
 ==================== */
 .rounded-sm { border-radius: var(--radius-sm); }
 .rounded-md { border-radius: var(--radius-md); }
-.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-lg { border-radius: var(--cradius-lg); }
 
 /* ====================
    ✍️ Text Utilities

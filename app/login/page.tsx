@@ -3,6 +3,8 @@
 import { useState } from "react";
 // import { useAuth } from "@/app/context/AuthContext";
 import AuthLayout from "../layouts/AuthLayout";
+import { Input } from "../components/ui/form/Input";
+import { Mail } from "lucide-react";
 
 export default function LoginPage() {
 //   const { login } = useAuth();
@@ -23,9 +25,16 @@ export default function LoginPage() {
     <AuthLayout>
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-        <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
+        <h2 className="text-center mb-6">Welcome Back</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
+            <Input
+                type="email"
+                label="Email Address"
+                placeholder="Email Address"
+                icon={<Mail size={20} />}
+                error="Invalid email address"
+            />
             <label className="block text-sm font-medium text-gray-700">Email</label>
             <input
               type="email"

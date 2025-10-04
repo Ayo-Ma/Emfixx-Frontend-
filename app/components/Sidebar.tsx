@@ -35,7 +35,7 @@ export default function Sidebar({ collapsed, mobileOpen, onClose }: SidebarProps
         ${collapsed ? "w-20" : "w-64"}
         ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
       >
-        <nav className="flex-1 p-4 space-y-2">
+        <nav className="flex-1 p-4 space-y-2 xs-text">
           {links.map(({ href, label, icon }) => (
             <Link
               key={href}
@@ -53,8 +53,8 @@ export default function Sidebar({ collapsed, mobileOpen, onClose }: SidebarProps
           ))}
         </nav>
 
-        <footer className="p-4 text-sm text-muted mt-auto">
-          {!collapsed && <>© {new Date().getFullYear()} CMMS</>}
+        <footer className="p-4 xs-text text-muted mt-auto">
+          {!collapsed && <>© {new Date().getFullYear()} Emfixx</>}
         </footer>
       </aside>
     </>
