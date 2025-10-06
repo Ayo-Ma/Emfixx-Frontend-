@@ -7,7 +7,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   icon?: React.ReactNode;   // Left icon
-  icon2?: React.ReactNode;  // Right icon (e.g. checkmark, status, etc.)
+  icon2?: React.ReactNode;  // Right icon (checkmark, etc.)
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -28,9 +28,9 @@ export const Input: React.FC<InputProps> = ({
       <div
         className={`flex items-center h-[50px] w-full rounded-3xl border bg-white px-4 py-3 shadow-sm ${
           error ? "border-red-500" : "border-gray-300"
-        }`}
+        }  ${className}`}
       >
-        {/* Left icon with divider */}
+        {/* Left icon */}
         {icon && (
           <div className="flex items-center pr-3 mr-3 text-gray-400 border-r border-gray-300">
             {icon}
@@ -42,25 +42,24 @@ export const Input: React.FC<InputProps> = ({
           {label && <p className="mt-1 text-gray-500 xs-text">{label}</p>}
           <input
             type={inputType}
-            className={`h-[30px] w-full border-none mt-0 pt-0 pb-0 mb-1 xs-text font-bold focus:outline-none ${className}`}
+            className={`h-[30px] w-full border-none mt-0 pt-0 pb-0 mb-1 xs-text font-bold focus:outline-none`}
             {...props}
           />
         </div>
 
-        {/* Right-side icon logic */}
-        {isPasswordType ? (
-          // Password visibility toggle
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            className="flex items-center ml-2 text-gray-400 focus:outline-none"
-          >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
-        ) : (
-          // ✅ Custom right icon (e.g. green check)
-          icon2 && <div className="flex items-center ml-2">{icon2}</div>
-        )}
+        {/* Right-side icons (password toggle + icon2) */}
+        <div className="flex items-center ml-2">
+          {isPasswordType && (
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="text-gray-400 focus:outline-none"
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          )}
+          {icon2 && <div className="flex items-center ml-2">{icon2}</div>}
+        </div>
       </div>
 
       {/* Error message */}

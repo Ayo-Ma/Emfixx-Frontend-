@@ -5,9 +5,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button: React.FC<ButtonProps> = ({ children, variant = "primary", className = "", ...props }) => {
-  const base = "px-4 py-2 rounded-lg font-medium focus:outline-none";
+  const base = "h-[50px] mt-6 w-full px-4 py-2 rounded-3xl";
   const styles = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700",
+    primary: "bg-[#00104c] text-white hover:bg-[#00104c]/90 transition",
     secondary: "bg-gray-200 text-gray-800 hover:bg-gray-300",
     danger: "bg-red-600 text-white hover:bg-red-700",
   };

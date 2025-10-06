@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import AuthLayout from "../layouts/AuthLayout";
-import { Input } from "../components/ui/form/Input";
+import { Input } from "../components/ui";
 import { BuildingIcon, MailIcon, LockIcon, CheckCircle2 } from "lucide-react";
 import { Checkbox } from "../components/ui/form/Checkbox";
 
@@ -27,7 +27,7 @@ export default function SignupPage() {
   return (
     <AuthLayout>
       <div className="flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-md p-8 bg-white shadow-md rounded-2xl">
+        <div className="w-full max-w-md p-8 bg-white">
           <h4 className="mb-6 font-semibold text-center cus-text-primary">
             Sign Up
           </h4>
@@ -70,11 +70,7 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 // ✅ Show green check icon if passwords match
-                icon2={
-                  passwordsMatch ? (
-                    <CheckCircle2 className="text-green-500" />
-                  ) : null
-                }
+                icon2={password && password === confirmPassword ? <CheckCircle2 className="text-green-500" /> : null}
               />
             </div>
 
