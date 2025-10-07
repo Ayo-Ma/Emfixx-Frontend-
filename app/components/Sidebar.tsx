@@ -1,62 +1,174 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Image from "next/image";
+import {
+  LayoutDashboard,
+  Wrench,
+  Package,
+  Clock,
+  Users,
+  History,
+  BarChart2,
+  LogOut,
+  Menu,
+  X,
+} from "lucide-react";
+import Logo from "./common/Logo";
 
-const links = [
-  { href: "/dashboard", label: "Dashboard", icon: "📊" },
-  { href: "/ui-demo", label: "UI Demo", icon: "🎨" },
-  { href: "/settings", label: "Settings", icon: "⚙️" },
+const menuItems = [
+  { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
+  { name: "Work Order", icon: Wrench, href: "/work-order" },
+  { name: "Inventory", icon: Package, href: "/inventory" },
+  { name: "Maintenance", icon: Clock, href: "/maintenance" },
+  { name: "Administration", icon: Users, href: "/administration" },
+  { name: "Audit & History", icon: History, href: "/audit-history" },
+  { name: "Reporting", icon: BarChart2, href: "/reporting" },
 ];
 
-type SidebarProps = {
-  collapsed: boolean;
-  mobileOpen: boolean;
-  onClose: () => void;
-};
+export default function Sidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [open, setOpen] = useState(false);
 
-export default function Sidebar({ collapsed, mobileOpen, onClose }: SidebarProps) {
-  const pathname = usePathname();
+  // 🧠 Load sidebar state & detect screen size
+  useEffect(() => {
+    const saved = localStorage.getItem("sidebarCollapsed");
+    const mobile = window.innerWidth < 1024;
 
-  return (
-    <>
-      {/* Mobile Overlay */}
-      {mobileOpen && (
+    setIsMobile(mobile);
+    setCollapsed(saved === "true" || mobile);
+
+    const handleResize = () => {
+      const mobileView = window.innerWidth < 1024;
+      setIsMobile(mobileView);
+      if (mobileView) {
+        setCollapsed(true);
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // 💾 Persist collapse state (for desktop only)
+  useEffect(() => {
+    if (!isMobile) {
+      localStorage.setItem("sidebarCollapsed", collapsed.toString());
+    }
+  }, [collapsed, isMobile]);
+
+  // 🧩 Sidebar core element
+  const sidebarContent = (
+    <div
+      className={`h-screen bg-[#111A38] text-white flex flex-col justify-between py-6 shadow-xl transition-all duration-300 ${
+        collapsed ? "w-[80px]" : "w-[230px]"
+      }`}
+    >
+      {/* --- Top Section --- */}
+      <div className="flex flex-col">
         <div
-          onClick={onClose}
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
-        />
-      )}
+          className={`flex items-center justify-between px-4 pb-6 border-b border-white/10 ${
+            collapsed ? "justify-center" : ""
+          }`}
+        >
+          {!collapsed && <Logo logo="EMFIXX" companyName="Emfixx" />}
+          <button
+            onClick={() =>
+              isMobile ? setOpen(false) : setCollapsed(!collapsed)
+            }
+            className="transition-colors text-white/70 hover:text-white"
+          >
+            {isMobile ? <X size={22} /> : collapsed ? <Menu size={22} /> : <X size={22} />}
+          </button>
+        </div>
 
-      {/* Sidebar */}
-      <aside
-        className={`fixed md:static z-50 h-screen border-r border-base bg-[var(--color-bg)] 
-        transition-all duration-300 flex flex-col
-        ${collapsed ? "w-20" : "w-64"}
-        ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
-      >
-        <nav className="flex-1 p-4 space-y-2 xs-text">
-          {links.map(({ href, label, icon }) => (
+        <nav className="flex flex-col gap-1 mt-6">
+          {menuItems.map(({ name, icon: Icon, href }) => (
             <Link
-              key={href}
+              key={name}
               href={href}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
-                pathname === href
-                  ? "bg-brand text-white"
-                  : "hover:bg-neutral-100 dark:hover:bg-neutral-700"
+              className={`flex items-center gap-3 px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 ${
+                collapsed ? "justify-center" : ""
               }`}
+              onClick={() => isMobile && setOpen(false)}
             >
-              <span>{icon}</span>
-              {!collapsed && <span>{label}</span>}
-
+              <Icon size={20} strokeWidth={1.8} />
+              {!collapsed && <span className="text-sm font-medium">{name}</span>}
             </Link>
           ))}
         </nav>
+      </div>
 
-        <footer className="p-4 xs-text text-muted mt-auto">
-          {!collapsed && <>© {new Date().getFullYear()} Emfixx</>}
-        </footer>
-      </aside>
+      {/* --- Bottom Section --- */}
+      <div
+        className={`flex items-center justify-between px-4 pt-4 border-t border-white/10 transition-all duration-300 ${
+          collapsed ? "flex-col gap-2" : ""
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <Image
+            src="/sidebar.jpg"
+            alt="Total Energies"
+            width={40}
+            height={40}
+            className="object-cover rounded-full"
+          />
+          {!collapsed && (
+            <div>
+              <p className="text-sm font-semibold leading-tight">
+                Total Energies
+              </p>
+              <p className="text-xs text-white/60">Oil &amp; Gas</p>
+            </div>
+          )}
+        </div>
+
+        <LogOut
+          className="transition-colors cursor-pointer text-white/70 hover:text-white"
+          size={20}
+          strokeWidth={1.6}
+        />
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      {!isMobile && sidebarContent}
+
+      {/* Mobile Drawer */}
+      {isMobile && (
+        <>
+          {/* Top Bar Toggle */}
+          <button
+            onClick={() => setOpen(true)}
+            className="fixed top-4 left-4 z-50 bg-[#111A38] text-white p-2 rounded-lg shadow-lg hover:bg-[#1a2550] transition-colors"
+          >
+            <Menu size={22} />
+          </button>
+
+          {/* Overlay */}
+          {open && (
+            <div
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+            />
+          )}
+
+          {/* Drawer */}
+          <div
+            className={`fixed top-0 left-0 z-50 h-full transform transition-transform duration-300 ${
+              open ? "translate-x-0" : "-translate-x-full"
+            }`}
+          >
+            {sidebarContent}
+          </div>
+        </>
+      )}
     </>
   );
 }

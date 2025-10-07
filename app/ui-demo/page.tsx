@@ -21,6 +21,9 @@ import {
   Pagination,
   Loader,
 } from "@/app/components/ui";
+
+import Sidebar from "../components/Sidebar";
+
 import DarkModeToggle from "@/app/components/ui/DarkModeToggle";
 
 export default function UIDemoPage() {
@@ -30,15 +33,15 @@ export default function UIDemoPage() {
   return (
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] p-8 space-y-12 transition-colors">
       {/* Header with Dark Mode Toggle */}
-      <header className="flex justify-between items-center mb-8 border-b border-base pb-4">
+      <header className="flex items-center justify-between pb-4 mb-8 border-b border-base">
         <h1 className="text-3xl font-bold">🎨 UI Demo</h1>
         <DarkModeToggle />
       </header>
 
       {/* ---- Form Components ---- */}
       <section>
-        <h2 className="text-xl font-semibold mb-4">Form Components</h2>
-        <div className="grid gap-4 max-w-md">
+        <h2 className="mb-4 text-xl font-semibold">Form Components</h2>
+        <div className="grid max-w-md gap-4">
           <Input label="Name" placeholder="Enter your name" />
           <TextArea label="Message" placeholder="Write something..." />
           <Select
@@ -70,7 +73,7 @@ export default function UIDemoPage() {
 
       {/* ---- Profile Components ---- */}
       <section>
-        <h2 className="text-xl font-semibold mb-4">Profile Components</h2>
+        <h2 className="mb-4 text-xl font-semibold">Profile Components</h2>
         <div className="flex items-center gap-6">
           <Avatar src="/profile.jpg" alt="Profile" />
           <AvatarWithFallback name="John Doe" />
@@ -80,8 +83,8 @@ export default function UIDemoPage() {
 
       {/* ---- Views Components ---- */}
       <section>
-        <h2 className="text-xl font-semibold mb-4">View Components</h2>
-        <div className="grid gap-4 max-w-md">
+        <h2 className="mb-4 text-xl font-semibold">View Components</h2>
+        <div className="grid max-w-md gap-4">
           <Card>
             <p>This is a card component</p>
           </Card>
@@ -89,7 +92,7 @@ export default function UIDemoPage() {
           <ListItem title="Task 1" description="In progress" />
           <Button onClick={() => setIsModalOpen(true)}>Open Modal</Button>
           <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-            <h3 className="text-lg font-bold mb-2">Modal Title</h3>
+            <h3 className="mb-2 text-lg font-bold">Modal Title</h3>
             <p>This is a modal content example.</p>
           </Modal>
           <Tabs
@@ -99,7 +102,9 @@ export default function UIDemoPage() {
             ]}
           />
           <Pagination current={1} total={5} onPageChange={() => {}} />
-          <Loader />
+          <Loader size={60}/>
+          <Sidebar />
+         
         </div>
       </section>
     </div>

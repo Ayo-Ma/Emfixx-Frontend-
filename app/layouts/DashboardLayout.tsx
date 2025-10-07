@@ -10,11 +10,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     // <ProtectedRoute>
       <div className="flex h-screen bg-gray-50">
-        <Sidebar collapsed={false} mobileOpen={false} onClose={() => {}} />
-        <div className="flex-1 flex flex-col">
+        {/* <Sidebar collapsed={false} mobileOpen={false} onClose={() => {}} /> */}
+        <Sidebar />
+        {/* <div className="flex flex-col flex-1">
           <Navbar />
-          <main className="p-6 flex-1 overflow-y-auto">{children}</main>
-        </div>
+          <main className="flex-1 p-6 overflow-y-auto">{children}</main>
+        </div> */}
       </div>
     // </ProtectedRoute>
   );

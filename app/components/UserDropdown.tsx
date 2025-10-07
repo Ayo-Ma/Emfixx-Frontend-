@@ -10,7 +10,7 @@ interface UserDropdownProps {
 }
 
 export default function UserDropdown({
-  avatarUrl = "https://i.pravatar.cc/100",
+  avatarUrl = "/vercel.svg",
   onLogout,
 }: UserDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function UserDropdown({
     <div className="relative" ref={dropdownRef}>
       {/* Avatar Button */}
       <button
-        className="w-10 h-10 rounded-full overflow-hidden border-2 border-gray-300"
+        className="w-10 h-10 overflow-hidden border-2 border-gray-300 rounded-full"
         onClick={() => setIsOpen((prev) => !prev)}
       >
         <Image
@@ -45,13 +45,13 @@ export default function UserDropdown({
           alt="User Avatar"
           width={40}
           height={40}
-          className="w-full h-full object-cover"
+          className="object-cover w-full h-full"
         />
       </button>
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+        <div className="absolute right-0 w-48 mt-2 bg-white border border-gray-200 rounded-md shadow-lg">
           <Link
             href="/profile"
             className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
@@ -66,7 +66,7 @@ export default function UserDropdown({
           </Link>
           <button
             onClick={onLogout ?? (() => alert("Logging out..."))}
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+            className="w-full px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
           >
             Logout
           </button>

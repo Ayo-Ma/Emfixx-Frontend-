@@ -322,3 +322,31 @@ input:focus, textarea:focus, select:focus {
     --foreground: #ededed;
   }
 }
+
+/* Triangle loader animation
+   - Path/perimeter approximated to ~264 (for the points used above).
+   - The animation manipulates stroke-dasharray and stroke-dashoffset to create
+     a moving segment along the fixed triangle (so the triangle itself doesn't rotate).
+*/
+
+@keyframes travel {
+  0% {
+    stroke-dasharray: 60 250;
+    stroke-dashoffset: 0;
+    /* filter: drop-shadow(0 0 2px currentColor); */
+  }
+  50% {
+    stroke-dasharray: 60 250;
+    stroke-dashoffset: -120;
+    /* filter: drop-shadow(0 0 8px currentColor); */
+  }
+  100% {
+    stroke-dasharray: 60 250;
+    stroke-dashoffset: -250;
+    /* filter: drop-shadow(0 0 4px currentColor); */
+  }
+}
+
+.animate-travel {
+  animation: travel 1.2s linear infinite;
+}
