@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Wrench, Package, Users } from "lucide-react";
 import {
   Input,
   TextArea,
@@ -20,6 +21,7 @@ import {
   Tabs,
   Pagination,
   Loader,
+  KPICard
 } from "@/app/components/ui";
 
 import Sidebar from "../components/Sidebar";
@@ -31,6 +33,8 @@ export default function UIDemoPage() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
 
   return (
+
+    
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] p-8 space-y-12 transition-colors">
       {/* Header with Dark Mode Toggle */}
       <header className="flex items-center justify-between pb-4 mb-8 border-b border-base">
@@ -104,6 +108,43 @@ export default function UIDemoPage() {
           <Pagination current={1} total={5} onPageChange={() => {}} />
           <Loader size={60}/>
           <Sidebar />
+
+           <div className="flex flex-wrap gap-4">
+      <KPICard
+        title="Open Work Order"
+        icon={<Wrench className="w-5 h-5" />}
+        status="success"
+        statusText="Under target"
+        statusValue="92.00"
+        mainValue="173"
+        trendText="+5 since last week"
+        trendDirection="up"
+      />
+
+      <KPICard
+        title="Inventory Items"
+        icon={<Package className="w-5 h-5" />}
+        status="warning"
+        statusText="Slightly above"
+        statusValue="12.50"
+        mainValue="2,341"
+        trendText="-12 since last week"
+        trendDirection="down"
+      />
+
+      <KPICard
+        title="Technicians"
+        icon={<Users className="w-5 h-5" />}
+        status="error"
+        statusText="Below target"
+        statusValue="6.00"
+        mainValue="23"
+        trendText="-3 since last week"
+        trendDirection="down"
+      />
+
+     
+    </div>
          
         </div>
       </section>

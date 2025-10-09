@@ -218,7 +218,7 @@ export default function ResetPasswordPage() {
               <p className="mb-6 text-gray-600">
                 Your password has been updated successfully. You can now log in with your new credentials.
               </p>
-              <Button className="w-full" onClick={() => router.push("/")}>
+              <Button className="w-full h-[50px] " onClick={() => router.push("/")}>
                 Go to Login
               </Button>
             </div>
@@ -244,7 +244,7 @@ export default function ResetPasswordPage() {
                     onChange={(e) => setEmail(e.target.value)}
                   />
                   <Button
-                    className="w-full mt-4"
+                    className="w-full h-[50px] mt-6"
                     onClick={() => handleSendEmail(false)}
                     disabled={loading || !!errors.email || !email}
                   >
@@ -265,7 +265,7 @@ export default function ResetPasswordPage() {
                     onChange={(e) => setToken(e.target.value)}
                   />
                   <Button
-                    className="w-full mt-6"
+                    className="w-full h-[50px] mt-6"
                     onClick={handleVerifyToken}
                     disabled={loading || !token}
                   >
@@ -320,7 +320,7 @@ export default function ResetPasswordPage() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                   <Button
-                    className="w-full mt-6"
+                    className="w-full h-[50px] mt-6"
                     onClick={handleResetPassword}
                     disabled={
                       loading ||
