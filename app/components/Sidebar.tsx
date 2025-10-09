@@ -105,17 +105,19 @@ export default function Sidebar() {
       {/* --- Bottom Section --- */}
       <div
         className={`flex items-center justify-between px-4 pt-4 border-t border-white/10 transition-all duration-300 ${
-          collapsed ? "flex-col gap-2" : ""
+          collapsed ? "flex-col gap-6" : ""
         }`}
       >
         <div className="flex items-center gap-3">
+           <div className="flex-shrink-0 w-12 h-12 overflow-hidden bg-gray-200 rounded-full">
           <Image
             src="/sidebar.jpg"
             alt="Total Energies"
-            width={40}
-            height={40}
-            className="object-cover rounded-full"
+            width={48}
+            height={48}
+            className="object-cover object-center"
           />
+          </div>
           {!collapsed && (
             <div>
               <p className="text-sm font-semibold leading-tight">

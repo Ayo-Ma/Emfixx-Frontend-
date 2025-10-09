@@ -1,92 +1,50 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import UserDropdown from "./UserDropdown"; // 👈 import component
-// import { useAuth } from "@/app/context/AuthContext";
+import React from "react";
+import { Settings, Download } from "lucide-react";
+import IconButton from "./common/IconButton";
+import NotificationBell from "./common/NotificationBell";
+import { Button } from "./ui";
 
-interface NavLink {
-  href: string;
-  label: string;
+interface NavbarProps {
+  title: string;
+  buttonText?: string;
+  buttonIcon?: React.ReactNode;
+  buttonLink?: string;
+  apiUrl?: string;
+  testMode?: boolean;
+  onSettingsClick?: () => void;
 }
 
-const navLinks: NavLink[] = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
-
-export default function Navbar() {
-
-  // const { user, logout } = useAuth();
-  const [isOpen, setIsOpen] = useState(false);
-
+const Navbar: React.FC<NavbarProps> = ({
+  title,
+  buttonText = "Export",
+  buttonIcon = <Download className="w-4 h-4" />,
+  buttonLink = "#",
+  apiUrl = "/api/notifications",
+  testMode = true,
+}) => {
   return (
-    <nav className="fixed z-50 w-full bg-white shadow-md">
-      <div className="container flex items-center justify-between px-4 py-3 mx-auto">
-        {/* Logo */}
-        <Link href="/" className="text-xl font-bold text-gray-800">
-          MyApp
-        </Link>
-        <h1 className="text-xl font-bold">Dashboard</h1>
-      <div className="flex items-center gap-4">
-        {/* <span className="text-gray-600">{user?.email}</span> */}
-        <button
-          // onClick={logout}
-          className="px-3 py-1 text-white bg-red-500 rounded hover:bg-red-600"
-        >
-          Logout
-        </button>
+     <header className="flex items-center justify-between w-full bg-white">
+      {/* Page Title */}
+     <h4 className="text-2xl font-semibold text-gray-900">{title}</h4>
+      {/* Right Section */}
+      <div className="flex justify-end gap-2">
+        <NotificationBell apiUrl={apiUrl} testMode={testMode} href="/notifications"/>
+        <IconButton
+          icon={<Settings className="w-6 h-6 text-gray-700" />}
+          href="/settings"
+          ariaLabel="Settings"
+        />
+        <Button
+          variant="primary"
+          href={buttonLink}
+          icon={buttonIcon}
+          className="flex items-center gap-2 bg-[#00104c] text-white px-4 py-2 rounded-full hover:bg-[#00186a] transition"
+          >{buttonText}</Button>
       </div>
-
-        {/* Desktop Nav */}
-        <div className="items-center hidden space-x-6 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-gray-600 transition hover:text-gray-900"
-            >
-              {link.label}
-            </Link>
-          ))}
-
-          {/* Profile Dropdown */}
-          <UserDropdown
-            avatarUrl="/vercel.svg"
-            onLogout={() => console.log("User logged out")}
-          />
-        </div>
-
-        {/* Mobile Hamburger */}
-        <button
-          className="text-gray-700 md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="bg-white border-t border-gray-200 md:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="block px-4 py-2 text-gray-600 hover:bg-gray-100"
-            >
-              {link.label}
-            </Link>
-          ))}
-
-          {/* Profile Dropdown inside Mobile */}
-          <div className="px-4 py-2 border-t border-gray-200">
-            <UserDropdown />
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
-}
+};
+
+export default Navbar;
