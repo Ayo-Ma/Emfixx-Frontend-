@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Input, Button } from "../components/ui";
-import AuthLayout from "../layouts/AuthLayout";
+import AuthLayout from "../components/layouts/AuthLayout";
 import { MailIcon, LockIcon, CheckCircle2, CheckCircle, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Logo from "../components/common/Logo";
@@ -19,7 +19,7 @@ export default function ResetPasswordPage() {
   // -------------------------------
   // 🔤 State
   // -------------------------------
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [step, setStep] = useState<number>(1);
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
   const [password, setPassword] = useState("");

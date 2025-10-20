@@ -4,7 +4,7 @@
 import { Package, Users, Wrench } from "lucide-react";
 import { KPICard } from "../components/ui";
 // Update the import path below if the file exists elsewhere, e.g.:
-import DashboardLayout from "../layouts/DashboardLayout";
+import DashboardLayout from "../components/layouts/DashboardLayout";
 
 export default function DashboardPage() {
   return (

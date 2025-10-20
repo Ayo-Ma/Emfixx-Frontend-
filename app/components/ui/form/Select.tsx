@@ -1,22 +1,92 @@
-import React from "react";
+"use client";
 
-interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+import React, { useState } from "react";
+import { ChevronDown, Check } from "lucide-react";
+
+interface SelectProps {
   label?: string;
   options: { value: string; label: string }[];
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   error?: string;
+  name?: string;
+  className?: string;
 }
 
-export const Select: React.FC<SelectProps> = ({ label, options, error, className = "", ...props }) => (
-  <div className="w-full">
-    {label && <label className="block text-sm font-medium mb-1">{label}</label>}
-    <select
-      className={`w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${error ? "border-red-500" : "border-gray-300"} ${className}`}
-      {...props}
-    >
-      {options.map((opt) => (
-        <option key={opt.value} value={opt.value}>{opt.label}</option>
-      ))}
-    </select>
-    {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
-  </div>
-);
+export const Select: React.FC<SelectProps> = ({
+  label,
+  options,
+  value,
+  onChange,
+  error,
+  name,
+  className = "",
+}) => {
+  const [open, setOpen] = useState(false);
+  const selectedLabel =
+    options.find((o) => o.value === value)?.label ?? "Select...";
+
+  // ✅ Helper to simulate native onChange event
+  const handleSelect = (newValue: string) => {
+    if (onChange) {
+      const syntheticEvent = {
+        target: { name, value: newValue },
+      } as unknown as React.ChangeEvent<HTMLSelectElement>;
+      onChange(syntheticEvent);
+    }
+    setOpen(false);
+  };
+
+  return (
+    <div className="relative min-w-[220px]">
+      {/* Label */}
+      {label && (
+        <label className="block mb-1 text-xs font-medium text-gray-700">
+          {label}
+        </label>
+      )}
+
+      {/* Trigger Button */}
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className={`relative gap-2 flex w-full items-center justify-between rounded-md border bg-white px-3 py-2 text-sm text-gray-700 shadow-sm transition-all duration-150
+          focus:outline-none focus:ring-2 focus:ring-blue-100
+          ${error ? "border-red-500" : "border-gray-300"}` + className}
+      >
+        <span className="text-left truncate">{selectedLabel}</span>
+        <ChevronDown
+          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
+          strokeWidth={1.5}
+        />
+      </button>
+
+      {/* Dropdown Menu */}
+      {open && (
+        <div className="absolute left-0 z-10 w-full mt-1 overflow-hidden bg-white border border-gray-200 rounded-md shadow-lg">
+          {options.map((opt) => (
+            <div
+              key={opt.value}
+              onClick={() => handleSelect(opt.value)}
+              className={`flex cursor-pointer items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-blue-50 ${
+                value === opt.value
+                  ? "bg-blue-100 text-blue-700 font-medium"
+                  : "text-gray-700"
+              }`}
+            >
+              {opt.label}
+              {value === opt.value && (
+                <Check className="w-4 h-4 ml-2 text-blue-500" />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Error message */}
+      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+    </div>
+  );
+};

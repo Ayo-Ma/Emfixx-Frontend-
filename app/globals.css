@@ -140,33 +140,12 @@ h6 { font-size: var(--h6-size); line-height: var(--h6-line-height); font-weight:
    🔘 Buttons
 ==================== */
 button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  font-family: var(--font-family-sans);
-  font-size: var(--body-base-size);
-  font-weight: var(--font-weight-medium);
   cursor: pointer;
   border: none;
   transition: background 0.2s, transform 0.1s;
 }
 
-button.primary {
-  background: var(--color-brand-primary);
-  color: #fff;
-}
-button.primary:hover {
-  background: var(--color-brand-primary-dark); /* darker brand primary */
-}
-button.secondary {
-  background: var(--color-brand-secondary);
-  color: #fff;
-}
-button.secondary:hover {
-  background: #d65d0f; /* darker secondary */
-}
+
 
 /* ====================
    📝 Inputs
@@ -175,13 +154,13 @@ input, textarea, select {
   width: 100%;
   /* padding: var(--spacing-sm) var(--spacing-md); */
   /* border: 1px solid var(--color-neutral-border); */
-  border-radius: var(--radius-sm);
+  /* border-radius: var(--radius-sm);
   font-family: var(--font-family-sans);
   font-size: var(--body-base-size);
   line-height: var(--body-base-line-height);
   color: var(--color-text-primary);
   background: var(--color-neutral-surface);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s; */
 }
 
 input:focus, textarea:focus, select:focus {
@@ -281,9 +260,9 @@ input:focus, textarea:focus, select:focus {
 /* ====================
    ⭕ Radius Utilities
 ==================== */
-.rounded-sm { border-radius: var(--radius-sm); }
+/* .rounded-sm { border-radius: var(--radius-sm); }
 .rounded-md { border-radius: var(--radius-md); }
-.rounded-lg { border-radius: var(--cradius-lg); }
+.rounded-lg { border-radius: var(--cradius-lg); } */
 
 /* ====================
    ✍️ Text Utilities
