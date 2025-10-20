@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Open_Sans } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 // app/layout.tsx (App Router)
 
 const openSans = Open_Sans({
@@ -10,6 +10,7 @@ const openSans = Open_Sans({
 
 // import { AuthProvider } from "@/app/context/AuthContext";
 import "./globals.css";
+import { ToastProvider } from "./components/lib/ToastProvider";
 
 export const metadata: Metadata = {
   title: "Emfixx | CMMS Web Application",
@@ -25,7 +26,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${openSans.variable} ${openSans.variable} antialiased`} >
         {/* <AuthProvider> */}
+        <ToastProvider>
           {children}
+        </ToastProvider>
           {/* </AuthProvider> */}
       </body>
     </html>

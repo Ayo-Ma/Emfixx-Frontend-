@@ -1,0 +1,114 @@
+"use client";
+
+import React from "react";
+import { Trash2, Upload, Download, ArrowUpDown, Search } from "lucide-react";
+import { Input } from "../ui/form/Input";
+import { Select } from "../ui";
+
+export interface SubNavProps {
+  title: string;
+  search: string;
+  onSearch: (v: string) => void;
+  onDelete?: () => void;
+  deleteDisabled?: boolean;
+  onImport?: () => void;
+  onExport?: () => void;
+  onSort?: (key: string, dir: "asc" | "desc") => void;
+  selectedCount?: number;
+  sortOptions?: { key: string; label: string }[];
+}
+
+export const SubNav: React.FC<SubNavProps> = ({
+  title = "Asset",
+  search = "",
+  onSearch = () => {},
+  onDelete = () => {},
+  deleteDisabled = false,
+  onImport = () => {},
+  onExport = () => {},
+  onSort = () => {},
+  selectedCount = 0,
+  sortOptions = [
+    { key: "name", label: "Name" },
+    { key: "type", label: "Type" },
+    { key: "status", label: "Status" },
+  ],
+}) => {
+  const [sortKey, setSortKey] = React.useState(sortOptions[0]?.key || "name");
+  const [sortDir, setSortDir] = React.useState<"asc" | "desc">("asc");
+
+  const toggleSortDir = () => {
+    const newDir = sortDir === "asc" ? "desc" : "asc";
+    setSortDir(newDir);
+    onSort?.(sortKey, newDir);
+  };
+
+  const handleSortChange = (key: string) => {
+    setSortKey(key);
+    onSort?.(key, sortDir);
+  };
+
+  return (
+    <div className="flex w-full h-[32px] gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Input
+            type="text"
+            value={search}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder={`Search ${title.toLowerCase()}...`}
+            icon2={<Search size={16} className="text-gray-400" />}
+            className="h-[32px] rounded-lg"
+          />
+          
+        <Select
+        value={sortKey}
+        onChange={(e) => handleSortChange(e.target.value)}
+        options={sortOptions.map((opt) => ({ value: opt.key, label: `Sort by ${opt.label}` }))}
+        className="h-[32px] w-40"
+        />
+
+        <button
+          onClick={toggleSortDir}
+          className="p-2 text-gray-600 border rounded-lg hover:bg-gray-200"
+          title="Toggle Sort Direction"
+        >
+          <ArrowUpDown size={16} />
+        </button>
+
+         {onDelete && (
+          <button
+            onClick={onDelete}
+            disabled={deleteDisabled}
+            className={`flex items-center gap-1 px-3 py-1 text-sm border rounded-lg ${
+              deleteDisabled
+                ? "opacity-50 cursor-not-allowed"
+                : "hover:bg-red-100 hover:text-red-600 border-red-300"
+            }`}
+          >
+            <Trash2 className={"text-red-600"} size={14} /> Delete
+            {selectedCount > 0 && (
+              <span className="ml-1 text-xs text-red-600">({selectedCount})</span>
+            )}
+          </button>
+        )}
+
+        {onImport && (
+          <button
+            onClick={onImport}
+            className="flex items-center gap-1 px-3 py-1 text-sm border rounded-lg hover:bg-gray-200"
+          >
+            <Upload size={14} /> Import
+          </button>
+        )}
+        {onExport && (
+          <button
+            onClick={onExport}
+            className="flex items-center gap-1 px-3 py-1 text-sm border rounded-lg hover:bg-gray-200"
+          >
+            <Download size={14} /> Export
+          </button>
+        )}
+
+       
+    </div>
+  );
+};

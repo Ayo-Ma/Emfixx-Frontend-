@@ -26,7 +26,7 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className="w-full">
       <div
-        className={`flex items-center h-[50px] w-full rounded-3xl border bg-white px-4 py-3 shadow-sm ${
+        className={`flex items-center max-h-[50px] w-full rounded-3xl border bg-white px-3 py-2 shadow-sm ${
           error ? "border-red-500" : "border-gray-300"
         }  ${className}`}
       >
@@ -38,17 +38,17 @@ export const Input: React.FC<InputProps> = ({
         )}
 
         {/* Input + label */}
-        <div className="flex flex-col w-full gap-0 p-1">
-          {label && <p className="mt-1 text-gray-500 xs-text">{label}</p>}
+        <div className="flex flex-col w-full">
+          {label && <p className="text-xs text-gray-500">{label}</p>}
           <input
             type={inputType}
-            className={`h-[30px] w-full border-none mt-0 pt-0 pb-0 mb-1 xs-text font-bold focus:outline-none`}
+            className={`min-h-[25px] w-full border-none text-sm font-bold focus:outline-none`}
             {...props}
           />
         </div>
 
         {/* Right-side icons (password toggle + icon2) */}
-        <div className="flex items-center ml-2">
+        <div className="flex items-center ">
           {isPasswordType && (
             <button
               type="button"
@@ -58,7 +58,7 @@ export const Input: React.FC<InputProps> = ({
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           )}
-          {icon2 && <div className="flex items-center ml-2">{icon2}</div>}
+          {icon2 && <div className="flex items-center">{icon2}</div>}
         </div>
       </div>
 

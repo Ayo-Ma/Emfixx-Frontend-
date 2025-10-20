@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import AuthLayout from "../layouts/AuthLayout";
-import { Input } from "../components/ui/form/Input";
+import AuthLayout from "../components/layouts/AuthLayout";
+import { Input, Button } from "../components/ui";
 import { Mail, LockIcon } from "lucide-react";
 import Logo from "../components/common/Logo";
 import {Loader} from "../components/ui"; // 👈 your custom loader
@@ -114,13 +114,14 @@ export default function Home() {
               />
             </div>
 
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className="h-[50px] mt-6 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition disabled:opacity-50 rounded"
+              variant="primaryRound"
+              className="h-[50px] mt-6 w-full px-4 rounded-2xl py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition disabled:opacity-50"
             >
               {loading ? "Please wait..." : "Log In"}
-            </button>
+            </Button>
           </form>
 
           <p className="mt-6 text-center text-gray-500">

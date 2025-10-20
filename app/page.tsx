@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import AuthLayout from "./layouts/AuthLayout";
+import AuthLayout from "./components/layouts/AuthLayout";
 import { Input } from "./components/ui/form/Input";
 import { Mail, LockIcon } from "lucide-react";
 import Logo from "./components/common/Logo";
