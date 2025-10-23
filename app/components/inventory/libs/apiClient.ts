@@ -6,7 +6,7 @@ import { AssetDto, PartDto } from "./types";
  * Set TEST_MODE = true to use mock data (useful during dev).
  */
 
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 const ENDPOINTS = {
   assets: (page = 1, limit = 20) => `/api/mock/assets?page=${page}&limit=${limit}`,

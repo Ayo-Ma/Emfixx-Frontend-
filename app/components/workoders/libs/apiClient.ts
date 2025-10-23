@@ -4,7 +4,7 @@
 // CMMS: Work Order API Client Interface
 // -----------------------------------------
 
-import { CertificateSignatory, WorkOrderDto } from "./types";
+import { CertificateSignatory, WorkOrderDto, WorkOrderForm } from "./types";
 
 export interface WorkOrderApiClient {
   /**
@@ -23,7 +23,7 @@ export interface WorkOrderApiClient {
   /**
    * Create a new work order
    */
-  createWorkOrder: (payload: WorkOrderDto) => Promise<WorkOrderDto>;
+  createWorkOrder: (payload: WorkOrderForm) => Promise<WorkOrderDto>;
 
   /**
    * Update an existing work order

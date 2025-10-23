@@ -4,8 +4,8 @@ import { AssetDto } from "../libs/types";
 import { SpecificationList } from "./SpecificationList";
 import { FileUpload } from "../libs/FileUpload";
 import { useFormFields } from "../../../lib/hooks/useFormFields"; // <-- Reusable typed hook
-import { Button, Modal } from "app/components/ui";
-import { SaveIcon } from "lucide-react";
+import { Modal } from "app/components/ui";
+import { PlusIcon, SaveIcon } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -74,24 +74,16 @@ export const AssetModal: React.FC<Props> = ({
    
           <Modal
                 isOpen={open}
-                onClose={onClose}
+                onClose={() => {   resetForm();
+                                    onClose();
+                                  }} 
                 title={isCreate ? "Add New Asset" : isEdit ? `Edit Asset | ${form.assetNumber || form.id}` :  `Asset Details | ${form.assetNumber || form.id}`}
                 size="xl"
-                footer={
-                    !isView && (
-                    <>
-                        <Button   variant="outline" onClick={() => {
-                                    resetForm();
-                                    onClose();
-                                  }} className="px-4 py-2 border rounded hover:bg-gray-100">
-                        Close
-                        </Button>
-                        <Button variant="primaryRound" onClick={() => onSave?.(form)} className="px-4 py-2 text-white bg-blue-700 rounded hover:bg-blue-800">
-                        <SaveIcon/> Save
-                        </Button>
-                    </>
-                    )
-                }
+                showSave={isView}
+                saveLabel={isCreate ? "Add Asset" : "Save Changes"}
+                showFooter={true}
+                saveIcon={isCreate ? <PlusIcon/> : <SaveIcon/>}
+                onSave={() => onSave?.(form)} // ✅ Fix: wrap in arrow function
             >
         {/* Main Grid */}
         <div className="grid grid-cols-2 gap-4">
@@ -136,13 +128,13 @@ export const AssetModal: React.FC<Props> = ({
                   className="flex-1 px-3 py-2 border rounded"
                   placeholder="Select Type"
                 />
-                <label className="block w-20 ml-4 text-sm">Asset ID</label>
+                <label className="block w-20 ml-4 text-sm">Asset Number</label>
                 <input
                   value={form.assetNumber || ""}
                   onChange={(e) => setField("assetNumber", e.target.value)}
-                  disabled={isView || !isCreate}
+                  disabled={isView}
                   className="w-56 px-3 py-2 border rounded"
-                  placeholder="Asset ID"
+                  placeholder="Asset Number"
                 />
               </div>
 
@@ -217,8 +209,8 @@ export const AssetModal: React.FC<Props> = ({
           </div>
 
           {/* Footer */}
-          <div className="flex justify-end col-span-2 gap-3 mt-4">
-            <button
+          {/* <div className="flex justify-end col-span-2 gap-3 mt-4"> */}
+            {/* <button
               onClick={() => {
                 resetForm();
                 onClose();
@@ -235,8 +227,8 @@ export const AssetModal: React.FC<Props> = ({
               >
                 {isCreate ? "Add Asset" : "Save Changes"}
               </button>
-            )}
-          </div>
+            )} */}
+          {/* </div> */}
         </div>
     </Modal>
   );

@@ -197,14 +197,14 @@ export const PartsTable: React.FC<PartsTableProps> = ({
                     <td className="p-2">
                       <div className="h-4 bg-gray-200 rounded"></div>
                     </td>
-                    <td colSpan={5} className="p-2">
+                    <td colSpan={8} className="p-2">
                       <div className="h-4 bg-gray-200 rounded"></div>
                     </td>
                   </tr>
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="p-4 text-center text-gray-500">
+                  <td colSpan={8} className="p-4 text-center text-gray-500">
                     No parts found
                   </td>
                 </tr>

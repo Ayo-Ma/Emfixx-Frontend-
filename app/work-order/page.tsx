@@ -11,6 +11,7 @@ import { WorkOrderDto } from "app/components/workoders/libs/types";
 import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
 import WorkOrderModal from "app/components/workoders/WorkOrderModal";
 import { apiClient } from "app/components/workoders/libs/apiClient";
+import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
 
 const WorkordersPage: React.FC = () => {
 
@@ -48,8 +49,11 @@ const WorkordersPage: React.FC = () => {
       navbarButtonIcon={<PlusIcon className="w-4 h-4" />}
       navbarButtonClick={openCreate}
     >
-      <div className="flex flex-col w-full h-full gap-4 py-2">
+      <div className="flex flex-col w-full h-full gap-1 py-2">
         {/* ✅ Add Workorders table or content here later */}
+
+<WorkOrderSummary/>
+
               <div className="flex items-center justify-center gap-2 mb-4">
                    
                   <SubNav
@@ -77,7 +81,7 @@ const WorkordersPage: React.FC = () => {
                   </div>
 
           <WorkOrdersTable
-            mode="test"
+            mode="api"
           search={search}
           sortKey={assetsSortKey}
           sortDir={sortDir}

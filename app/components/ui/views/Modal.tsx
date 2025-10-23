@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
+import { Button } from "../form";
+import { XIcon } from "lucide-react";
 
 interface ModalProps {
   isOpen: boolean;
+  showSave: boolean;
+  showFooter: boolean;
   onClose: () => void;
   onSave?: () => void;
   saveLabel?: string;
@@ -11,7 +15,6 @@ interface ModalProps {
   title?: string;
   size?: "sm" | "md" | "lg" | "xl";
   children: React.ReactNode;
-  footer?: React.ReactNode;
 }
 
 const sizeClassMap = {
@@ -27,7 +30,7 @@ export const Modal: React.FC<ModalProps> = ({
   title,
   size = "md",
   children,
-  footer,
+  onSave, saveIcon, saveLabel, showFooter, showSave,
 }) => {
   if (!isOpen) return null;
 
@@ -40,13 +43,13 @@ export const Modal: React.FC<ModalProps> = ({
         {/* Header */}
         {(title) && (
           <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
-            {title && <h2 className="text-lg font-semibold text-gray-800">{title}</h2>}
+            {title && <h4 className="text-lg font-semibold text-gray-800">{title}</h4>}
             <button
               className="text-xl leading-none text-gray-500 hover:text-gray-700"
               onClick={onClose}
               aria-label="Close"
             >
-              ✕
+              <XIcon/>
             </button>
           </div>
         )}
@@ -55,9 +58,21 @@ export const Modal: React.FC<ModalProps> = ({
         <div className="flex-1 p-6 overflow-y-auto">{children}</div>
 
         {/* Footer (optional) */}
-        {footer && (
+        {showFooter && (
           <div className="flex justify-end gap-2 px-4 py-3 border-t bg-gray-50">
-            {footer}
+           
+                    
+                    <>
+                        <Button icon={<XIcon/>} variant="outline" onClick={onClose}>
+                        Close
+                        </Button>
+                    {  !showSave && (  <Button variant="primaryRound" icon={saveIcon} onClick={onSave}>
+                         {saveLabel}
+                        </Button>
+                    )}
+                    </>
+                    
+                
           </div>
         )}
       </div>

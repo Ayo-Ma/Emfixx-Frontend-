@@ -31,8 +31,8 @@ const menuItems = [
   { name: "Work Order", icon: Wrench, href: "/work-order" },
   { name: "Inventory", icon: Package, href: "/inventory" },
   { name: "Maintenance", icon: Clock, href: "/maintenance" },
-  { name: "Administration", icon: Users, href: "/administration" },
-  { name: "Audit & History", icon: History, href: "/audit-history" },
+  { name: "Administration", icon: Users, href: "/admin" },
+  { name: "Audit & History", icon: History, href: "/audit" },
   { name: "Reporting", icon: BarChart2, href: "/reporting" },
 ];
 
