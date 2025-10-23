@@ -81,7 +81,7 @@ const WorkordersPage: React.FC = () => {
                   </div>
 
           <WorkOrdersTable
-            mode="api"
+            mode="test"
           search={search}
           sortKey={assetsSortKey}
           sortDir={sortDir}
