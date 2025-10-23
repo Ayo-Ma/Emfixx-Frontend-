@@ -11,6 +11,7 @@ import TabResourcePersonnel from "./tabs/TabResourcePersonnel";
 import TabPartsMaterials from "./tabs/TabPartsMaterials";
 import TabCompletion from "./tabs/TabCompletion";
 import { WorkOrderDto } from "./libs/types";
+import { PlusIcon, SaveIcon } from "lucide-react";
 
 interface Props {
   open: boolean;
@@ -76,6 +77,10 @@ const WorkOrderModal: React.FC<Props> = ({ open, mode, initial, onClose, onSave 
   const [activeTab, setActiveTab] = useState(tabs[0].id);
   const [data, setData] = useState<WorkOrderDto>(emptyWO());
 
+  const isCreate = mode === "create";
+  const isEdit = mode === "edit";
+  const isView = mode === "view";
+
   useEffect(() => {
     if (open) {
       setData(initial ? { ...initial } : emptyWO());
@@ -95,24 +100,20 @@ const WorkOrderModal: React.FC<Props> = ({ open, mode, initial, onClose, onSave 
   };
 
   return (
-    <Modal
+
+
+   <Modal
         isOpen={open}
         onClose={onClose}
-        title={mode === "create" ? "Create Work Order" : mode === "edit" ? "Edit Work Order" : "View Work Order"}
+        title={isCreate ? "Create Work Order" : isEdit ? "Edit Work Order" : "View Work Order"}
         size="xl"
-        footer={
-            !readOnly && (
-            <>
-                <button onClick={onClose} className="px-4 py-2 border rounded hover:bg-gray-100">
-                Close
-                </button>
-                <button onClick={handleSave} className="px-4 py-2 text-white bg-blue-700 rounded hover:bg-blue-800">
-                Save
-                </button>
-            </>
-            )
-        }
-    >
+                showSave={isView}
+                saveLabel={isCreate ? "Create" : "Save Changes"}
+                showFooter={true}
+                saveIcon={isCreate ? <PlusIcon/> : <SaveIcon/>}
+                onSave={handleSave} // ✅ Fix: wrap in arrow function
+            >
+
       <div className="p-4">
         <div className="grid items-start grid-cols-3 gap-4">
           <div className="col-span-1">
