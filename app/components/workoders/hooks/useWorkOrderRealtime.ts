@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, QueryFilters } from "@tanstack/react-query";
 import { useToast } from "../../lib/ToastProvider";
 
 /**
@@ -10,13 +10,20 @@ import { useToast } from "../../lib/ToastProvider";
  * - Connects to a native WebSocket server (wss://...) defined by NEXT_PUBLIC_WS_URL
  * - Listens for messages about WorkOrder updates, and invalidates React Query caches
  * - Auto reconnects with exponential backoff
- *
- * Backend message contract (JSON):
- * {
- *   "type": "workorder.updated" | "workorder.signatory.updated" | "workorder.created",
- *   "payload": { "id": "WO-0001", ... }
- * }
  */
+interface WorkOrderRealtimeMessage {
+  type:
+    | "workorder.updated"
+    | "workorder.signatory.updated"
+    | "workorder.created"
+    | string;
+  payload: {
+    id?: string;
+    workOrderId?: string;
+    [key: string]: unknown;
+  };
+}
+
 export const useWorkOrderRealtime = (opts?: { enabled?: boolean }) => {
   const queryClient = useQueryClient();
   const { push } = useToast();
@@ -25,16 +32,20 @@ export const useWorkOrderRealtime = (opts?: { enabled?: boolean }) => {
   const enabled = opts?.enabled ?? true;
 
   const handleMessage = useCallback(
-    (msg: any) => {
+    (msg: MessageEvent<string>) => {
       try {
-        const data = JSON.parse(msg.data);
+        const data: WorkOrderRealtimeMessage = JSON.parse(msg.data);
         const { type, payload } = data;
 
-        // Invalidate workorder list/detailed queries appropriately
+        // Properly typed filters for React Query
+        const workOrdersFilter: QueryFilters = { queryKey: ["workorders"] };
+        const workOrderFilter: QueryFilters = {
+          queryKey: ["workorder", payload?.id],
+        };
+
         if (type?.startsWith("workorder.")) {
-          // Invalidate list & individual cache
-          queryClient.invalidateQueries(["workorders"]);
-          if (payload?.id) queryClient.invalidateQueries(["workorder", payload.id]);
+          queryClient.invalidateQueries(workOrdersFilter);
+          if (payload?.id) queryClient.invalidateQueries(workOrderFilter);
         }
 
         // user-visible notifications
@@ -72,23 +83,26 @@ export const useWorkOrderRealtime = (opts?: { enabled?: boolean }) => {
       ws.onopen = () => {
         reconnectRef.current = 0;
         backoff = 1000;
+
         // optional: identify user session if token available
-        const token = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+        const token =
+          typeof window !== "undefined"
+            ? localStorage.getItem("auth_token")
+            : null;
         if (token) {
           ws.send(JSON.stringify({ type: "auth", token }));
         }
       };
 
-      ws.onmessage = (msg) => handleMessage(msg);
+      ws.onmessage = handleMessage;
 
       ws.onerror = (err) => {
         console.error("WebSocket error", err);
       };
 
-      ws.onclose = (ev) => {
+      ws.onclose = () => {
         wsRef.current = null;
         if (closedByUser) return;
-        // reconnect with exponential backoff
         reconnectRef.current++;
         setTimeout(() => {
           backoff = Math.min(backoff * 2, 30000);
@@ -107,7 +121,7 @@ export const useWorkOrderRealtime = (opts?: { enabled?: boolean }) => {
   }, [enabled, handleMessage]);
 
   // explicit send helper
-  const send = useCallback((payload: any) => {
+  const send = useCallback((payload: unknown): boolean => {
     const ws = wsRef.current;
     if (!ws || ws.readyState !== WebSocket.OPEN) return false;
     ws.send(JSON.stringify(payload));
@@ -116,5 +130,5 @@ export const useWorkOrderRealtime = (opts?: { enabled?: boolean }) => {
 
   return { send, isConnected: !!wsRef.current };
 };
+
 export default useWorkOrderRealtime;
-// --- IGNORE ---   

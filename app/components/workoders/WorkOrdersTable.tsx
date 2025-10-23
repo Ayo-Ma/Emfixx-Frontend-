@@ -213,7 +213,7 @@ const bVal = String((b as unknown as Record<string, unknown>)[sortKey] ?? "").to
         loader={<div className=""></div>}
         scrollableTarget="wo-scrollable"
       >
-        <div id="wo-scrollable" className="max-h-[calc(100vh-220px)] overflow-y-auto">
+        <div id="wo-scrollable" className="max-h-[calc(100vh-300px)] overflow-y-auto">
           <table className="min-w-full text-sm">
             <thead className="sticky top-0 text-white bg-[#00104c] rounded-t-sm">
               <tr>

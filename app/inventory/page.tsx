@@ -86,7 +86,7 @@ const handleExport = () => {
           <div>
             {tab === "assets" ? (
               <AssetsTable
-        mode="api"
+        mode="test"
         search={search}
         sortKey={assetsSortKey}
         sortDir={sortDir}
@@ -98,7 +98,7 @@ const handleExport = () => {
         // <AssetsTable mode="api" search={search} sortKey={assetsSortKey} sortDir={sortDir} />
       ) : (
               <PartsTable
-        mode="api"
+        mode="test"
         search={search}
         sortKey={partsSortKey}
         sortDir={sortDir}

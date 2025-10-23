@@ -9,20 +9,25 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.90.3",
+    "@tanstack/query-persist-client-core": "^5.91.4",
+    "@tanstack/react-query": "^5.90.5",
     "@tanstack/react-query-persist-client": "^5.90.7",
     "bcryptjs": "^3.0.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cookie": "^1.0.2",
     "html2canvas": "^1.4.1",
     "idb-keyval": "^6.2.2",
     "jsonwebtoken": "^9.0.2",
     "jspdf": "^3.0.3",
     "lucide-react": "^0.544.0",
-    "next": "15.5.0",
+    "next": "^16.0.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-infinite-scroll-component": "^6.1.0",
-    "react-signature-canvas": "^1.1.0-alpha.2"
+    "react-signature-canvas": "^1.1.0-alpha.2",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

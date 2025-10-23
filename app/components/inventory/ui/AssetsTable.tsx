@@ -67,6 +67,7 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
           id: currentPage * 100 + i,
           assetNumber: `AST-${currentPage * 100 + i}`,
           name: `Test Asset ${currentPage * 100 + i}`,
+          location: ["Facility 1", "Facility 2", "Facility 3"][i % 3],
           type: ["Motor", "Pump", "Compressor"][i % 3],
           status: ["Active", "Inactive", "Maintenance"][i % 3],
         }));
@@ -198,20 +199,20 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
                     <td className="p-2">
                       <div className="h-4 bg-gray-200 rounded"></div>
                     </td>
-                    <td colSpan={5} className="p-2">
+                    <td colSpan={7} className="p-2">
                       <div className="h-4 bg-gray-200 rounded"></div>
                     </td>
                   </tr>
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="p-4 text-center text-gray-500">
+                  <td colSpan={7} className="p-4 text-center text-gray-500">
                     No assets found
                   </td>
                 </tr>
               ) : (
                 filtered.map((a) => (
-                  <tr key={String(a.id)} className="border-b border-gray-400">
+                  <tr key={String(a.id)} className="border-b border-gray-500 hover:bg-gray-100">
                     <td className="p-1 text-center">
                       <input
                         type="checkbox"
@@ -224,7 +225,7 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
                     <td className="p-1">{a.name}</td>
                     <td className="p-1">{a.location}</td>
                     <td className="p-1">{a.type}</td>
-                    <td className={`p-1 ${a.status === "Active" ? "bg-green-200" : "bg-red-200"}`}>{a.status}</td>
+                    <td className={`p-1 ${a.status === "Active" ? "bg-green-200" : a.status === "Inactive" ? "bg-red-200": "bg-blue-200"}`}>{a.status}</td>
                     <td className="flex gap-2 p-1">
                       <button
                         onClick={() => openView(a)}

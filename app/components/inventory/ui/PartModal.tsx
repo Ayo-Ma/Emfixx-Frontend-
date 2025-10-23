@@ -4,6 +4,8 @@ import { PartDto } from "../libs/types";
 import { SpecificationList } from "./SpecificationList";
 import { FileUpload } from "../libs/FileUpload";
 import { useFormFields } from "../../../lib/hooks/useFormFields";
+import { Modal } from "app/components/ui";
+import { PlusIcon, SaveIcon } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -65,22 +67,19 @@ export const PartModal: React.FC<Props> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-6">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-4xl p-6 bg-white shadow-xl rounded-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold">
-            {isCreate
-              ? "Add New Part"
-              : isEdit
-              ? `Edit Part | ${form.partNumber || form.id}`
-              : `Part Details | ${form.partNumber || form.id}`}
-          </h3>
-          <button onClick={onClose} className="text-gray-600 hover:text-black">
-            ✕
-          </button>
-        </div>
+       <Modal
+                isOpen={open}
+                onClose={() => {   resetForm();
+                                    onClose();
+                                  }} 
+                title={isCreate ? "Add New Part" : isEdit ? `Edit Part | ${form.partNumber || form.id}` :  `Part Details | ${form.partNumber || form.id}`}
+                size="xl"
+                showSave={isView}
+                saveLabel={isCreate ? "Add Part" : "Save Changes"}
+                showFooter={true}
+                saveIcon={isCreate ? <PlusIcon/> : <SaveIcon/>}
+                onSave={() => onSave?.(form)} // ✅ Fix: wrap in arrow function
+            >
 
         {/* Main Grid */}
         <div className="grid grid-cols-2 gap-4">
@@ -244,30 +243,8 @@ export const PartModal: React.FC<Props> = ({
                 ))}
               </div>
             </div>
-
-            <div className="flex justify-end gap-3 mt-6">
-              <button
-                onClick={() => {
-                  resetForm();
-                  onClose();
-                }}
-                className="px-4 py-2 border rounded"
-              >
-                Cancel
-              </button>
-
-              {!isView && (
-                <button
-                  onClick={() => onSave?.(form)}
-                  className="px-4 py-2 text-white bg-indigo-700 rounded hover:bg-indigo-800"
-                >
-                  {isCreate ? "Add Part" : "Save Changes"}
-                </button>
-              )}
-            </div>
           </div>
         </div>
-      </div>
-    </div>
+     </Modal>
   );
 };
