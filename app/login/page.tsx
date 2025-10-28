@@ -123,9 +123,6 @@ export default function LoginPage() {
         {loading && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center transition-all bg-white/90 backdrop-blur-sm">
             <Loader color="text-[#00104c]" size={80} />
-            <p className="mt-4 text-[#00104c] font-semibold">
-              Logging in... <span className="text-sm text-gray-500">{timer}s</span>
-            </p>
           </div>
         )}
 
