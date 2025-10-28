@@ -12,6 +12,7 @@ import { WorkOrderDto } from "app/components/workoders/libs/types";
 import WorkOrderModal from "app/components/workoders/WorkOrderModal";
 // import { apiClient } from "app/components/workoders/libs/apiClient";
 import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
+import ProtectedRoute from "app/components/auth/ProtectedRoute";
 // import { useWorkOrders } from "app/components/workoders/hooks/useWorkOrders";
 
 const WorkordersPage: React.FC = () => {
@@ -48,7 +49,7 @@ const WorkordersPage: React.FC = () => {
     
     return (
          
-    // <QueryClientProviderWrapper>
+  <ProtectedRoute>
     <DashboardLayout
       navbarTitle="Work Orders"
       navbarButtonText="Add New Workorder"
@@ -119,7 +120,7 @@ const WorkordersPage: React.FC = () => {
 
       </div>
     </DashboardLayout>
-    // </QueryClientProviderWrapper>
+    </ProtectedRoute>
   );
 };
 

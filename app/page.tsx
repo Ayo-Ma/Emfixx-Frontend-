@@ -1,160 +1,266 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import AuthLayout from "./components/layouts/AuthLayout";
-import { Input } from "./components/ui/form/Input";
-import { Mail, LockIcon } from "lucide-react";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import {
+  Menu,
+  X,
+  Wrench,
+  ClipboardList,
+  ShieldCheck,
+  BarChart3,
+  Users,
+  Package,
+} from "lucide-react";
 import Logo from "./components/common/Logo";
-import { Loader } from "./components/ui";
+import RedirectIfAuthenticated from "./components/auth/RedirectIfAuthenticated";
 
+export default function LandingPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-export default function Home() {
-  const router = useRouter();
+  // Smooth scroll for section links
+useEffect(() => {
+  const handleClick = (e: Event) => {
+    const target = e.target as HTMLElement | null;
+    const href = target?.getAttribute("href");
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
-  const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(0);
-
-  const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setEmail(value);
-    if (!value) setErrors((prev) => ({ ...prev, email: "Email is required." }));
-    else if (!validateEmail(value))
-      setErrors((prev) => ({ ...prev, email: "Please enter a valid email address." }));
-    else setErrors((prev) => ({ ...prev, email: undefined }));
-  };
-
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setPassword(value);
-    if (!value) setErrors((prev) => ({ ...prev, password: "Password is required." }));
-    else setErrors((prev) => ({ ...prev, password: undefined }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const newErrors: { email?: string; password?: string } = {};
-    if (!email) newErrors.email = "Email is required.";
-    else if (!validateEmail(email)) newErrors.email = "Please enter a valid email address.";
-    if (!password) newErrors.password = "Password is required.";
-
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
-
-    // Start loading overlay
-    setLoading(true);
-    setTimer(0);
-
-    const timerInterval = setInterval(() => {
-      setTimer((t) => t + 1);
-    }, 1000);
-
-    try {
-      // 🔹 Simulate API delay or replace with your actual login API call
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-
-      console.log("✅ Login successful:", { email });
-
-      // 🔹 Redirect after API success
-      router.push("/dashboard");
-    } catch (error) {
-      console.error("❌ Login failed:", error);
-    } finally {
-      clearInterval(timerInterval);
-      setLoading(false);
+    if (href?.startsWith("#")) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      setMenuOpen(false);
     }
   };
 
-  // 🔹 Fallback redirect if timer exceeds 5s (no API call made)
-  useEffect(() => {
-    if (loading && timer >= 5) {
-      console.log("⏳ Timer elapsed, redirecting...");
-      setLoading(false);
-      router.push("/dashboard");
-    }
-  }, [timer, loading, router]);
+  const anchors = document.querySelectorAll('a[href^="#"]');
+  anchors.forEach((a) => a.addEventListener("click", handleClick));
+
+  return () => {
+    anchors.forEach((a) => a.removeEventListener("click", handleClick));
+  };
+}, []);
+
+
+
+  const features = [
+    {
+      icon: <Package className="w-10 h-10 text-[#00104c]" />,
+      title: "Asset Management",
+      desc: "Centralize and monitor all equipment and facilities with real-time visibility.",
+    },
+    {
+      icon: <ClipboardList className="w-10 h-10 text-[#00104c]" />,
+      title: "Work Orders",
+      desc: "Create, assign, and track maintenance jobs effortlessly from request to completion.",
+    },
+    {
+      icon: <ShieldCheck className="w-10 h-10 text-[#00104c]" />,
+      title: "Preventive Maintenance",
+      desc: "Schedule recurring maintenance to prevent unexpected breakdowns.",
+    },
+    {
+      icon: <Wrench className="w-10 h-10 text-[#00104c]" />,
+      title: "Inventory & Spare Parts",
+      desc: "Keep track of spare parts, suppliers, and stock levels with automatic alerts.",
+    },
+    {
+      icon: <Users className="w-10 h-10 text-[#00104c]" />,
+      title: "User & Roles",
+      desc: "Manage teams, roles, and permissions for seamless collaboration.",
+    },
+    {
+      icon: <BarChart3 className="w-10 h-10 text-[#00104c]" />,
+      title: "Analytics & Reporting",
+      desc: "Gain insights into maintenance KPIs and operational performance.",
+    },
+  ];
 
   return (
-    <AuthLayout title="Emfixx | Log In">
-      <div className="relative flex items-center justify-center min-h-screen">
-        {/* 🔹 Fullscreen Overlay Loader */}
-        {loading && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center transition-all bg-white/90 backdrop-blur-sm">
-            <Loader size={60} />
-            <p className="mt-4 text-[#00104c] font-semibold">
-              Logging in... 
-              {/* <span className="text-sm text-gray-500">{timer}s</span> */}
-            </p>
-          </div>
-        )}
+     <RedirectIfAuthenticated>
+    <main className="flex flex-col min-h-screen text-gray-800 bg-gray-50 scroll-smooth">
+      {/* ✅ Navbar */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+        <div className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
+          {/* Logo */}
+          <Link href="/" className="text-2xl font-bold text-[#00104c]">
+          <Logo logo="EMFIXX" companyName="Emfixx" />
+          </Link>
 
-        {/* 🔹 Login Form */}
-        <div className="z-10 w-full max-w-md p-2 bg-white">
-          <div className="relative z-10 flex items-center justify-center mb-6 text-center lg:hidden">
-            <Logo logo="EMFIXX" companyName="Emfixx" />
-          </div>
+          {/* Desktop Nav */}
+          <nav className="hidden gap-8 text-sm font-medium md:flex">
+            <a href="#about" className="transition hover:text-blue-600">
+              About
+            </a>
+            <a href="#features" className="transition hover:text-blue-600">
+              Features
+            </a>
+            <a href="#preview" className="transition hover:text-blue-600">
+              Preview
+            </a>
+            <a href="#contact" className="transition hover:text-blue-600">
+              Contact
+            </a>
+          </nav>
 
-          <h4 className="mb-6 font-semibold text-center cus-text-primrary">Welcome Back</h4>
-          <h6 className="mb-6 text-center text-gray-600">
-            Enter your account email and password
-          </h6>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex flex-col gap-6">
-              <Input
-                type="email"
-                label="Email Address"
-                icon={<Mail />}
-                placeholder="Enter your email"
-                value={email}
-                onChange={handleEmailChange}
-                error={errors.email}
-              />
-
-              <Input
-                type="password"
-                label="Password"
-                icon={<LockIcon />}
-                placeholder="Enter your password"
-                value={password}
-                onChange={handlePasswordChange}
-                error={errors.password}
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="h-[50px] mt-6 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition disabled:opacity-50 rounded"
+          {/* Auth Buttons (Desktop) */}
+          <div className="hidden gap-3 md:flex">
+            <Link
+              href="/login"
+              className="px-4 py-2 text-sm transition border rounded-full hover:bg-gray-100"
             >
-              {loading ? "Please wait..." : "Log In"}
-            </button>
-          </form>
-
-          <p className="mt-6 text-center text-gray-500">
-            Don&apos;t have an account?{" "}
-            <Link href="/signup" className="font-bold cus-text-primary hover:underline">
+              Login
+            </Link>
+            <Link
+              href="/signup"
+              className="px-4 py-2 text-sm bg-[#00104c] text-white rounded-full hover:bg-blue-900 transition"
+            >
               Sign Up
             </Link>
-          </p>
+          </div>
 
-          <p className="mt-1 text-center">
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden focus:outline-none"
+          >
+            {menuOpen ? (
+              <X className="w-6 h-6 text-[#00104c]" />
+            ) : (
+              <Menu className="w-6 h-6 text-[#00104c]" />
+            )}
+          </button>
+        </div>
+
+        {/* ✅ Mobile Dropdown */}
+        {menuOpen && (
+          <div className="bg-white border-t shadow-lg md:hidden">
+            <nav className="flex flex-col items-center py-4 space-y-4 text-sm font-medium">
+              <a href="#about" className="hover:text-blue-600">
+                About
+              </a>
+              <a href="#features" className="hover:text-blue-600">
+                Features
+              </a>
+              <a href="#preview" className="hover:text-blue-600">
+                Preview
+              </a>
+              <a href="#contact" className="hover:text-blue-600">
+                Contact
+              </a>
+              <Link
+                href="/login"
+                className="w-4/5 py-2 text-center border rounded-full hover:bg-gray-100"
+              >
+                Login
+              </Link>
+              <Link
+                href="/signup"
+                className="w-4/5 text-center bg-[#00104c] text-white py-2 rounded-full hover:bg-blue-900"
+              >
+                Sign Up
+              </Link>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* ✅ Hero Section */}
+      <section
+        id="hero"
+        className="bg-[#00104c] text-white text-center py-32 px-6 mt-20"
+      >
+        <div className="max-w-4xl mx-auto">
+          <h1 className="mb-4 text-5xl font-extrabold leading-tight">
+            Smart Maintenance, Simplified
+          </h1>
+          <p className="mb-8 text-lg text-gray-300">
+            EmFixx CMMS helps you manage assets, plan preventive maintenance,
+            and track performance — all in one unified platform.
+          </p>
+          <div className="flex justify-center gap-4">
             <Link
-              href="/reset-password"
-              className="font-bold cus-text-primary hover:underline"
+              href="/signup"
+              className="px-8 py-3 bg-white text-[#00104c] font-semibold rounded-full hover:bg-gray-100 transition"
             >
-              Forgot password?
+              Get Started Free
             </Link>
+            <a
+              href="#features"
+              className="px-8 py-3 border border-white rounded-full font-semibold hover:bg-white hover:text-[#00104c] transition"
+            >
+              Learn More
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ About Section */}
+      <section id="about" className="px-6 py-20 text-center bg-white">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="mb-4 text-3xl font-bold">What is EmFixx CMMS?</h2>
+          <p className="text-lg text-gray-600">
+            EmFixx is a next-generation Computerized Maintenance Management
+            System that empowers teams to manage equipment, maintenance
+            schedules, spare parts, and analytics with ease. Designed for
+            efficiency, scalability, and simplicity.
           </p>
         </div>
-      </div>
-    </AuthLayout>
+      </section>
+
+      {/* ✅ Features Section */}
+      <section id="features" className="px-6 py-20 bg-gray-100">
+        <h2 className="mb-12 text-3xl font-bold text-center">Key Features</h2>
+        <div className="grid max-w-6xl gap-10 mx-auto sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((item, i) => (
+            <div
+              key={i}
+              className="p-6 text-center transition bg-white shadow rounded-2xl hover:shadow-lg"
+            >
+              <div className="flex justify-center mb-4">{item.icon}</div>
+              <h3 className="mb-2 text-xl font-semibold">{item.title}</h3>
+              <p className="text-gray-600">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ✅ Preview Section */}
+      <section id="preview" className="px-6 py-20 text-center bg-white">
+        <h2 className="mb-8 text-3xl font-bold">See It in Action</h2>
+        <div className="max-w-5xl mx-auto overflow-hidden border shadow-lg rounded-xl">
+      <Image
+        src="/images/dashboard-preview.png"
+        alt="CMMS Dashboard Preview"
+        width={1200}
+        height={600}
+        className="object-cover w-full"
+      />
+        </div>
+      </section>
+
+      {/* ✅ Contact Section */}
+      <section id="contact" className="px-6 py-20 text-center bg-gray-100">
+        <h2 className="mb-4 text-2xl font-bold">Get in Touch</h2>
+        <p className="mb-8 text-gray-600">
+          Interested in EmFixx CMMS? Contact us for demos or partnership
+          opportunities.
+        </p>
+        <a
+          href="mailto:info@emfixx.com"
+          className="px-6 py-3 bg-[#00104c] text-white rounded-full font-semibold hover:bg-blue-900 transition"
+        >
+          Contact Us
+        </a>
+      </section>
+
+      {/* ✅ Footer */}
+      <footer className="py-8 text-sm text-center text-gray-500 bg-gray-100">
+        <p>
+          © {new Date().getFullYear()} EmFixx CMMS — Designed for smarter
+          maintenance management.
+        </p>
+      </footer>
+    </main>
+     </RedirectIfAuthenticated>
   );
 }

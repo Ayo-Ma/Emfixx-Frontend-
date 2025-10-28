@@ -5,6 +5,7 @@ import React from "react";
 import { PlusIcon } from "lucide-react";
 import DashboardLayout from "../components/layouts/DashboardLayout";
 import { useToast } from "app/components/lib/ToastProvider";
+import ProtectedRoute from "app/components/auth/ProtectedRoute";
 
 const ReportingPage: React.FC = () => {
   const { push } = useToast();
@@ -14,6 +15,7 @@ const ReportingPage: React.FC = () => {
   };
 
   return (
+    <ProtectedRoute>
     <DashboardLayout
       navbarTitle="Reporting"
       navbarButtonText="Generate Report"
@@ -24,6 +26,7 @@ const ReportingPage: React.FC = () => {
         {/* ✅ Add Reports or Charts here later */}
       </div>
     </DashboardLayout>
+    </ProtectedRoute>
   );
 };
 
