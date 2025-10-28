@@ -3,6 +3,8 @@
 import { useState, useEffect, ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+
 import {
   LayoutDashboard,
   Wrench,
@@ -16,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import Logo from "./Logo";
+import { useAuth } from "app/context/AuthContext";
 
 interface SidebarProps {
   bottomSection?: ReactNode; // 🔹 Custom React node for bottom section
@@ -42,11 +45,18 @@ export default function Sidebar({
   profileName = "Total Energies",
   profileRole = "Oil & Gas",
   showLogout = true,
-  onLogout,
 }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const { user, logout } = useAuth();
+
+  const displayName = user?.name || "Guest User";
+// const displayRole = user?.role || "User";
+// const displayImage = user?.profileImage || "/sidebar.jpg";
+
+
 
   // 🧠 Load sidebar state & detect screen size
   useEffect(() => {
@@ -102,20 +112,28 @@ export default function Sidebar({
         </div>
 
         <nav className="flex flex-col gap-1 mt-6">
-          {menuItems.map(({ name, icon: Icon, href }) => (
-            <Link
-              key={name}
-              href={href}
-              className={`flex items-center gap-3 px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 ${
-                collapsed ? "justify-center" : ""
-              }`}
-              onClick={() => isMobile && setOpen(false)}
-            >
-              <Icon size={20} strokeWidth={1.8} />
-              {!collapsed && <span className="text-sm font-medium">{name}</span>}
-            </Link>
-          ))}
-        </nav>
+            {menuItems.map(({ name, icon: Icon, href }) => {
+              const isActive = pathname.startsWith(href);
+              return (
+                <Link
+                  key={name}
+                  href={href}
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
+                  } ${collapsed ? "justify-center" : ""}`}
+                  onClick={() => isMobile && setOpen(false)}
+                >
+                  <Icon size={20} strokeWidth={1.8} />
+                  {!collapsed && (
+                    <span className="text-sm font-medium">{name}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
       </div>
 
       {/* --- Bottom Section (Customizable) --- */}
@@ -133,7 +151,7 @@ export default function Sidebar({
             <div className="flex-shrink-0 w-12 h-12 overflow-hidden bg-gray-200 rounded-full">
               <Image
                 src={profileImage}
-                alt={profileName}
+                alt={displayName}
                 width={48}
                 height={48}
                 className="object-cover object-center"
@@ -142,7 +160,7 @@ export default function Sidebar({
             {!collapsed && (
               <div>
                 <p className="text-sm font-semibold leading-tight">
-                  {profileName}
+                  {displayName}
                 </p>
                 <p className="text-xs text-white/60">{profileRole}</p>
               </div>
@@ -154,7 +172,7 @@ export default function Sidebar({
               className="transition-colors cursor-pointer text-white/70 hover:text-white"
               size={20}
               strokeWidth={1.6}
-              onClick={onLogout}
+              onClick={logout}
             />
           )}
         </div>

@@ -12,6 +12,7 @@ const openSans = Open_Sans({
 // import { AuthProvider } from "@/app/context/AuthContext";
 import "./globals.css";
 import { ToastProvider } from "./components/lib/ToastProvider";
+import { AuthProvider } from "./context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Emfixx | CMMS Web Application",
@@ -26,13 +27,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${openSans.variable} ${openSans.variable} antialiased`} >
-        {/* <AuthProvider> */}
+        <AuthProvider>
         <QueryClientProviderWrapper>
         <ToastProvider>
           {children}
         </ToastProvider>
         </QueryClientProviderWrapper>
-          {/* </AuthProvider> */}
+          </AuthProvider>
       </body>
     </html>
   );

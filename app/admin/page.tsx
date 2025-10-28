@@ -4,6 +4,7 @@ import React from "react";
 import { PlusIcon } from "lucide-react";
 import { useToast } from "app/components/lib/ToastProvider";
 import DashboardLayout from "app/components/layouts/DashboardLayout";
+import ProtectedRoute from "app/components/auth/ProtectedRoute";
 
 const AdministrationPage: React.FC = () => {
   const { push } = useToast();
@@ -13,6 +14,7 @@ const AdministrationPage: React.FC = () => {
   };
 
   return (
+    <ProtectedRoute>
     <DashboardLayout
       navbarTitle="Administration"
       navbarButtonText="Add New Item"
@@ -23,6 +25,7 @@ const AdministrationPage: React.FC = () => {
         {/* ✅ Add Administration content here later */}
       </div>
     </DashboardLayout>
+    </ProtectedRoute>
   );
 };
 

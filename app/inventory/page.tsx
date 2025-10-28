@@ -15,6 +15,7 @@ import { PartModal } from "../components/inventory/ui/PartModal";
 import { apiClient } from "../components/inventory/libs/apiClient";
 import { AssetModal } from "../components/inventory/ui/AssetModal";
 import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
+import ProtectedRoute from "app/components/auth/ProtectedRoute";
 // import { useQueryClient } from "@tanstack/react-query";
 
 export const InventoryPage: React.FC = () => {
@@ -49,8 +50,7 @@ const handleExport = () => {
   
   return (
        
-    // <QueryClientProviderWrapper>
-
+   <ProtectedRoute>
         <DashboardLayout
        navbarTitle={tab === "assets" ? "Asset Inventory" : "Part Inventory"}
        navbarButtonText={tab === "assets" ? "Add New Asset" : "Add New Part"}
@@ -165,7 +165,7 @@ const handleExport = () => {
         </div>
         </DashboardLayout>
    
-    // </QueryClientProviderWrapper>
+    </ProtectedRoute>
     
   );
 };
