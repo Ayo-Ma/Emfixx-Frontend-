@@ -167,7 +167,7 @@ export const PartsTable: React.FC<PartsTableProps> = ({
         loader={<div className=""></div>}
         scrollableTarget="part-scrollable"
       >
-        <div id="part-scrollable" className="max-h-[calc(100vh-200px)] overflow-y-auto">
+        <div id="part-scrollable" className="max-h-[calc(100vh-300px)] overflow-y-auto">
           <table className="min-w-full text-sm">
             <thead className="sticky top-0 text-white bg-[#00104c] rounded-t-sm">
               <tr>

@@ -169,7 +169,7 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
           loader={<div className=""></div>}
           scrollableTarget="asset-scrollable"
         >
-          <div id="asset-scrollable" className="max-h-[calc(100vh-200px)] overflow-y-auto"> {/* Spacer */}
+          <div id="asset-scrollable" className="max-h-[calc(100vh-300px)] overflow-y-auto"> {/* Spacer */}
           <table className="min-w-full text-sm ">
             <thead className="sticky top-0 text-white bg-[#00104c] rounded-t-sm">
               <tr>

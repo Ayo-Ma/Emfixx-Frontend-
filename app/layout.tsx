@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
+import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
 // app/layout.tsx (App Router)
 
 const openSans = Open_Sans({
@@ -26,9 +27,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${openSans.variable} ${openSans.variable} antialiased`} >
         {/* <AuthProvider> */}
+        <QueryClientProviderWrapper>
         <ToastProvider>
           {children}
         </ToastProvider>
+        </QueryClientProviderWrapper>
           {/* </AuthProvider> */}
       </body>
     </html>
