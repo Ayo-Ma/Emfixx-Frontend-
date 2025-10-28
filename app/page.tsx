@@ -174,7 +174,7 @@ useEffect(() => {
             Smart Maintenance, Simplified
           </h1>
           <p className="mb-8 text-lg text-gray-300">
-            EmFixx CMMS helps you manage assets, plan preventive maintenance,
+            EmFixx  helps you manage assets, plan preventive maintenance,
             and track performance — all in one unified platform.
           </p>
           <div className="flex justify-center gap-4">
@@ -197,7 +197,7 @@ useEffect(() => {
       {/* ✅ About Section */}
       <section id="about" className="px-6 py-20 text-center bg-white">
         <div className="max-w-3xl mx-auto">
-          <h2 className="mb-4 text-3xl font-bold">What is EmFixx CMMS?</h2>
+          <h2 className="mb-4 text-3xl font-bold">What is EmFixx?</h2>
           <p className="text-lg text-gray-600">
             EmFixx is a next-generation Computerized Maintenance Management
             System that empowers teams to manage equipment, maintenance
@@ -217,7 +217,7 @@ useEffect(() => {
               className="p-6 text-center transition bg-white shadow rounded-2xl hover:shadow-lg"
             >
               <div className="flex justify-center mb-4">{item.icon}</div>
-              <h3 className="mb-2 text-xl font-semibold">{item.title}</h3>
+              <h4 className="mb-2 text-xl font-semibold">{item.title}</h4>
               <p className="text-gray-600">{item.desc}</p>
             </div>
           ))}
@@ -230,7 +230,7 @@ useEffect(() => {
         <div className="max-w-5xl mx-auto overflow-hidden border shadow-lg rounded-xl">
       <Image
         src="/images/dashboard-preview.png"
-        alt="CMMS Dashboard Preview"
+        alt=" Dashboard Preview"
         width={1200}
         height={600}
         className="object-cover w-full"
@@ -242,7 +242,7 @@ useEffect(() => {
       <section id="contact" className="px-6 py-20 text-center bg-gray-100">
         <h2 className="mb-4 text-2xl font-bold">Get in Touch</h2>
         <p className="mb-8 text-gray-600">
-          Interested in EmFixx CMMS? Contact us for demos or partnership
+          Interested in EmFixx? Contact us for demos or partnership
           opportunities.
         </p>
         <a
@@ -256,7 +256,7 @@ useEffect(() => {
       {/* ✅ Footer */}
       <footer className="py-8 text-sm text-center text-gray-500 bg-gray-100">
         <p>
-          © {new Date().getFullYear()} EmFixx CMMS — Designed for smarter
+          © {new Date().getFullYear()} EmFixx  — Designed for smarter
           maintenance management.
         </p>
       </footer>
