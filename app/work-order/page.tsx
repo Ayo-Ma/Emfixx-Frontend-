@@ -8,10 +8,11 @@ import { useToast } from "app/components/lib/ToastProvider";
 import WorkOrdersTable from "app/components/workoders/WorkOrdersTable";
 import { SubNav } from "app/components/common/SubNav";
 import { WorkOrderDto } from "app/components/workoders/libs/types";
-import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
+// import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
 import WorkOrderModal from "app/components/workoders/WorkOrderModal";
-import { apiClient } from "app/components/workoders/libs/apiClient";
+// import { apiClient } from "app/components/workoders/libs/apiClient";
 import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
+// import { useWorkOrders } from "app/components/workoders/hooks/useWorkOrders";
 
 const WorkordersPage: React.FC = () => {
 
@@ -22,6 +23,11 @@ const WorkordersPage: React.FC = () => {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">("create");
+
+  // const {
+  //     createWorkOrder,
+  //   } = useWorkOrders("test");
+  
   
     // const qc = useQueryClient();
   const { push } = useToast();
@@ -42,14 +48,14 @@ const WorkordersPage: React.FC = () => {
     
     return (
          
-    <QueryClientProviderWrapper>
+    // <QueryClientProviderWrapper>
     <DashboardLayout
       navbarTitle="Work Orders"
       navbarButtonText="Add New Workorder"
       navbarButtonIcon={<PlusIcon className="w-4 h-4" />}
       navbarButtonClick={openCreate}
     >
-      <div className="flex flex-col w-full h-full gap-1 py-2">
+      <div className="flex flex-col w-full h-full">
         {/* ✅ Add Workorders table or content here later */}
 
 <WorkOrderSummary/>
@@ -99,7 +105,7 @@ const WorkordersPage: React.FC = () => {
             onSave={async (payload) => {
               try {
                 if (modalMode === "create") {
-                  await apiClient.createWorkOrder(payload);
+                  // await createWorkOrder(payload);
                   push({ type: "success", message: "Work Order created" });
                 }
               //  await qc.invalidateQueries({ queryKey: ["assets", mode] });
@@ -113,7 +119,7 @@ const WorkordersPage: React.FC = () => {
 
       </div>
     </DashboardLayout>
-    </QueryClientProviderWrapper>
+    // </QueryClientProviderWrapper>
   );
 };
 

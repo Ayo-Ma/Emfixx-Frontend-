@@ -1,7 +1,7 @@
 // app/inventory/page.tsx
 "use client";
 import React, { useState } from "react";
-import { QueryClientProviderWrapper } from "../components/lib/queryClient";
+// import { QueryClientProviderWrapper } from "../components/lib/queryClient";
 import { useToast} from "../components/lib/ToastProvider";
 import { AssetsTable } from "../components/inventory/ui/AssetsTable";
 import { PartsTable } from "../components/inventory/ui/PartsTable";
@@ -14,6 +14,7 @@ import { AssetDto, PartDto } from "../components/inventory/libs/types";
 import { PartModal } from "../components/inventory/ui/PartModal";
 import { apiClient } from "../components/inventory/libs/apiClient";
 import { AssetModal } from "../components/inventory/ui/AssetModal";
+import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
 // import { useQueryClient } from "@tanstack/react-query";
 
 export const InventoryPage: React.FC = () => {
@@ -48,15 +49,20 @@ const handleExport = () => {
   
   return (
        
-    <QueryClientProviderWrapper>
+    // <QueryClientProviderWrapper>
 
         <DashboardLayout
-       navbarTitle="Inventory"
+       navbarTitle={tab === "assets" ? "Asset Inventory" : "Part Inventory"}
        navbarButtonText={tab === "assets" ? "Add New Asset" : "Add New Part"}
         navbarButtonIcon={<PlusIcon className="w-4 h-4" />}
         navbarButtonClick={openCreate}
         >
-        <div className="flex flex-col w-full gap-4 py-2 h-fit">
+          
+
+        <div className="flex flex-col w-full h-fit">
+          
+          <WorkOrderSummary/>
+
           <div className="flex items-center justify-center gap-2 mb-4">
            <Button onClick={() => setTab("assets")} className={`px-4 py-2 rounded-[8px] h-[32px] min-w-18  ${tab === "assets" ? "text-white" : "bg-gray-200 text-gray-800"}`}>Assets </Button>
             <Button onClick={() => setTab("parts")} className={`px-4 py-2 rounded-[8px] h-[32px] min-w-18  ${tab === "parts" ? " text-white" : "bg-gray-200 text-gray-800"}`}>Parts</Button>
@@ -159,7 +165,7 @@ const handleExport = () => {
         </div>
         </DashboardLayout>
    
-    </QueryClientProviderWrapper>
+    // </QueryClientProviderWrapper>
     
   );
 };
