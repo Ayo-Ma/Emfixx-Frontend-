@@ -9,6 +9,7 @@ interface Asset {
 
 const dbPath = path.join(process.cwd(), "app/db/mockAssets.json");
 
+// --- Safe DB Read ---
 function readDB(): Asset[] {
   try {
     if (!fs.existsSync(dbPath)) return [];
@@ -21,6 +22,7 @@ function readDB(): Asset[] {
   }
 }
 
+// --- Safe DB Write ---
 function writeDB(data: Asset[]): void {
   try {
     fs.writeFileSync(dbPath, JSON.stringify(data, null, 2));
@@ -29,49 +31,61 @@ function writeDB(data: Asset[]): void {
   }
 }
 
+// --- ASP.NET-style Response Helper ---
+function apiResponse(
+  success: boolean,
+  message: string,
+  data: unknown = null,
+  statusCode = 200
+) {
+  return NextResponse.json(
+    { success, message, data, statusCode },
+    { status: statusCode }
+  );
+}
+
 // --- GET /api/assets/[id] ---
 export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
-  const id = Number(params.id);
-  const assets = readDB();
+  try {
+    const id = Number(params.id);
+    const assets = readDB();
 
-  if (assets.length === 0) {
-    return NextResponse.json(
-      { error: "No assets found in database" },
-      { status: 404 }
-    );
+    if (assets.length === 0) {
+      return apiResponse(false, "No assets found in database", null, 404);
+    }
+
+    const asset = assets.find((a) => a.id === id);
+    if (!asset) {
+      return apiResponse(false, "Asset not found", null, 404);
+    }
+
+    return apiResponse(true, "Asset retrieved successfully", asset, 200);
+  } catch (err) {
+    console.error("Asset retrieval failed:", err);
+    return apiResponse(false, "Failed to fetch asset", null, 500);
   }
-
-  const asset = assets.find((a) => a.id === id);
-  if (!asset) {
-    return NextResponse.json({ error: "Asset not found" }, { status: 404 });
-  }
-
-  return NextResponse.json(asset);
 }
 
 // --- PATCH /api/assets/[id] ---
 export async function PATCH(
   request: Request,
-  context: { params: Promise<{ id: string }> } // <- note Promise here
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await context.params; // ✅ unwrap params
+    const { id } = await context.params;
     const updates = await request.json();
     const assets = readDB();
 
     if (assets.length === 0) {
-      return NextResponse.json(
-        { error: "No assets found in database" },
-        { status: 404 }
-      );
+      return apiResponse(false, "No assets found in database", null, 404);
     }
 
     const index = assets.findIndex((a) => a.id === Number(id));
     if (index === -1) {
-      return NextResponse.json({ error: "Asset not found" }, { status: 404 });
+      return apiResponse(false, "Asset not found", null, 404);
     }
 
     const updatedAsset = {
@@ -83,13 +97,10 @@ export async function PATCH(
     assets[index] = updatedAsset;
     writeDB(assets);
 
-    return NextResponse.json(updatedAsset);
+    return apiResponse(true, "Asset updated successfully", updatedAsset, 200);
   } catch (err) {
     console.error("Asset update failed:", err);
-    return NextResponse.json(
-      { error: "Failed to update asset" },
-      { status: 500 }
-    );
+    return apiResponse(false, "Failed to update asset", null, 500);
   }
 }
 
@@ -103,26 +114,20 @@ export async function DELETE(
     const assets = readDB();
 
     if (assets.length === 0) {
-      return NextResponse.json(
-        { error: "No assets found in database" },
-        { status: 404 }
-      );
+      return apiResponse(false, "No assets found in database", null, 404);
     }
 
     const index = assets.findIndex((a) => a.id === id);
     if (index === -1) {
-      return NextResponse.json({ error: "Asset not found" }, { status: 404 });
+      return apiResponse(false, "Asset not found", null, 404);
     }
 
     const deleted = assets.splice(index, 1)[0];
     writeDB(assets);
 
-    return NextResponse.json({ message: "Asset deleted", deleted });
+    return apiResponse(true, "Asset deleted successfully", deleted, 200);
   } catch (err) {
     console.error("Asset deletion failed:", err);
-    return NextResponse.json(
-      { error: "Failed to delete asset" },
-      { status: 500 }
-    );
+    return apiResponse(false, "Failed to delete asset", null, 500);
   }
 }

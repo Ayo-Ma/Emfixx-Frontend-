@@ -3,7 +3,6 @@ import fs from "fs";
 import path from "path";
 import { AssetDto } from "app/components/inventory/libs/types";
 
-
 interface Asset extends AssetDto {
   [key: string]: unknown;
 }
@@ -29,13 +28,24 @@ function readDB(): Asset[] {
 function writeDB(data: Asset[]): void {
   try {
     const dir = path.dirname(dbPath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf-8");
   } catch (err) {
     console.error("Failed to write DB:", err);
   }
+}
+
+// --- ASP.NET-style Response Helper ---
+function apiResponse(
+  success: boolean,
+  message: string,
+  data: unknown = null,
+  statusCode = 200
+) {
+  return NextResponse.json(
+    { success, message, data, statusCode },
+    { status: statusCode }
+  );
 }
 
 // --- GET /api/assets ---
@@ -73,21 +83,21 @@ export async function GET(request: Request) {
     const data = assets.slice(start, end);
     const nextPage = end < assets.length;
 
-    return NextResponse.json({
+    return apiResponse(true, "Assets fetched successfully", {
       data,
-      nextPage,
-      total: assets.length,
-      page,
-      pageSize,
-      sortBy,
-      order,
+      pagination: {
+        total: assets.length,
+        page,
+        pageSize,
+        hasNextPage: nextPage,
+      },
+      sort: { sortBy, order },
     });
   } catch (err) {
     console.error("Failed to fetch assets:", err);
-    return NextResponse.json({ error: "Failed to fetch assets" }, { status: 500 });
+    return apiResponse(false, "Failed to fetch assets", null, 500);
   }
 }
-
 
 // --- POST /api/assets ---
 export async function POST(request: Request) {
@@ -98,10 +108,10 @@ export async function POST(request: Request) {
     if (!Array.isArray(assets)) assets = [];
 
     const nextId =
-      assets.length > 0 ? Math.max(...assets.map(a => a.id || 0)) + 1 : 1;
+      assets.length > 0 ? Math.max(...assets.map(a => Number(a.id) || 0)) + 1 : 1;
 
     const newAsset: Asset = {
-      ...body, // use request data as-is
+      ...body,
       id: nextId,
       lastUpdated: new Date().toISOString(),
     };
@@ -109,13 +119,9 @@ export async function POST(request: Request) {
     assets.push(newAsset);
     writeDB(assets);
 
-    return NextResponse.json(newAsset, { status: 201 });
+    return apiResponse(true, "Asset created successfully", newAsset, 201);
   } catch (err) {
     console.error("Asset creation failed:", err);
-    return NextResponse.json(
-      { error: "Failed to create asset" },
-      { status: 500 }
-    );
+    return apiResponse(false, "Failed to create asset", null, 500);
   }
 }
-
