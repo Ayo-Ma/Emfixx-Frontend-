@@ -72,7 +72,7 @@ export const defaultWorkOrderForm = (): WorkOrderForm => ({
 export interface AssetRef {
   id: string;
   name: string;
-  assetNumber?: string;
+  number?: string;
   location?: string;
   status?: string;
 }

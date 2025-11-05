@@ -3,7 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Modal } from "../ui/views/Modal"; // assume you have a modal component like this; swap if you use something else
-import { useToast } from "../lib/ToastProvider";
+import { useToast } from "../ui/form/lib/ToastProvider";
 import TabAssetLocation from "./tabs/TabAssetLocation";
 import TabDescriptionPermit from "./tabs/TabDescriptionPermit";
 import TabPlanningScheduling from "./tabs/TabPlanningScheduling";

@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import { Loader2, ClipboardList, Hammer, CheckCircle } from "lucide-react";
 import { useWorkOrders } from "./hooks/useWorkOrders";
 import { SummaryCard } from "../ui/views/SummaryCard";
-import { useToast } from "../lib/ToastProvider";
+import { useToast } from "../ui/form/lib/ToastProvider";
 
 export const WorkOrderSummary: React.FC = () => {
   const { workOrders, isLoading, isMockMode } = useWorkOrders();

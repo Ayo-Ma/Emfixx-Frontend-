@@ -227,7 +227,7 @@ export const generateMockWorkOrder = (id: number): WorkOrderDto => ({
     {
       id: `A-${id}`,
       name: `Asset #${id}`,
-      assetNumber: `AST-${1000 + id}`,
+      number: `AST-${1000 + id}`,
       location: "Plant 1",
       status: "Active",
     },

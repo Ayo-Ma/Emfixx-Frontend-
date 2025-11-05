@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "number": "dxdscds",
+    "name": "xvxvx",
+    "category": "Mechanical",
+    "status": "Under Maintenance",
+    "facility": "Admin Block",
+    "section": "Maintenance",
+    "location": "Workshop",
+    "manufacturer": "vxvxvx",
+    "supplier": "vcvx",
+    "modelNo": "xvx",
+    "serial": "xvxv",
+    "purchaseDate": "2025-11-01",
+    "installedDate": "2025-11-19",
+    "lastServiceDate": "2025-11-20",
+    "nextServiceDate": "2025-12-05",
+    "assignedTo": "Jane Doe",
+    "installedBy": "Vendor",
+    "maintenanceType": "Corrective",
+    "maintenanceFreq": "xvxvx",
+    "criticality": "Medium",
+    "images": [
+      {
+        "name": "dbx_05.jpg",
+        "url": "/uploads/dbx_05.jpg",
+        "type": "image/jpeg",
+        "size": 36112,
+        "uploadedAt": "2025-11-04T16:25:30.779Z"
+      },
+      {
+        "name": "product09.jpg",
+        "url": "/uploads/product09.jpg",
+        "type": "image/jpeg",
+        "size": 81150,
+        "uploadedAt": "2025-11-04T16:25:30.797Z"
+      },
+      {
+        "name": "product08.jpg",
+        "url": "/uploads/product08.jpg",
+        "type": "image/jpeg",
+        "size": 80469,
+        "uploadedAt": "2025-11-04T16:25:30.813Z"
+      }
+    ],
+    "documents": [
+      {
+        "name": "invoice_241105_085446.pdf",
+        "url": "/uploads/invoice_241105_085446.pdf",
+        "type": "application/pdf",
+        "size": 202925,
+        "uploadedAt": "2025-11-04T16:26:50.066Z",
+        "progress": 100
+      },
+      {
+        "name": "SATEL_EASy-User-guide-v1_27.pdf",
+        "url": "/uploads/SATEL_EASy-User-guide-v1_27.pdf",
+        "type": "application/pdf",
+        "size": 1889058,
+        "uploadedAt": "2025-11-04T16:26:50.101Z",
+        "progress": 100
+      },
+      {
+        "name": "invoice_240829_123026.pdf",
+        "url": "/uploads/invoice_240829_123026.pdf",
+        "type": "application/pdf",
+        "size": 203243,
+        "uploadedAt": "2025-11-04T16:26:50.134Z",
+        "progress": 100
+      }
+    ],
+    "parts": [
+      {
+        "id": 0,
+        "name": "/uploads/invoice_241105_085446.pdf",
+        "number": "application/pdf"
+      },
+      {
+        "id": 1,
+        "name": "/uploads/invoice_241105_085446.pdf",
+        "number": "application/pdf"
+      },
+      {
+        "id": 2,
+        "name": "/uploads/invoice_241105_085446.pdf",
+        "number": "application/pdf"
+      }
+    ],
+    "specs": [
+      {
+        "id": "1762273573577",
+        "type": "xvxv",
+        "value": "xvx",
+        "unit": "xvx"
+      },
+      {
+        "id": "1762273576600",
+        "type": "xvvx",
+        "value": "vxxv",
+        "unit": "xv"
+      }
+    ],
+    "lastUpdated": "2025-11-05T12:06:34.888Z"
+  }
+]

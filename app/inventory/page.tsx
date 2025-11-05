@@ -1,8 +1,7 @@
 // app/inventory/page.tsx
 "use client";
 import React, { useState } from "react";
-// import { QueryClientProviderWrapper } from "../components/lib/queryClient";
-import { useToast} from "../components/lib/ToastProvider";
+import { useToast} from "../components/ui/form/lib/ToastProvider";
 import { AssetsTable } from "../components/inventory/ui/AssetsTable";
 import { PartsTable } from "../components/inventory/ui/PartsTable";
 import DashboardLayout from "../components/layouts/DashboardLayout";
@@ -11,12 +10,12 @@ import { Button } from "../components/ui";
 import { SubNav } from "../components/common/SubNav";
 import { PlusIcon } from "lucide-react";
 import { AssetDto, PartDto } from "../components/inventory/libs/types";
-import { PartModal } from "../components/inventory/ui/PartModal";
-import { apiClient } from "../components/inventory/libs/apiClient";
+// import { PartModal } from "../components/inventory/ui/PartModal";
+import { PartApiClient, AssetApiClient } from "../components/inventory/libs/apiClient";
 import { AssetModal } from "../components/inventory/ui/AssetModal";
-import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
 import ProtectedRoute from "app/components/auth/ProtectedRoute";
-// import { useQueryClient } from "@tanstack/react-query";
+import { AssetSummary } from "app/components/inventory/ui/AssetSummary";
+import { PartsSummary } from "app/components/inventory/ui/PartsSummary";
 
 export const InventoryPage: React.FC = () => {
   const [search, setSearch] = useState("");
@@ -60,8 +59,8 @@ const handleExport = () => {
           
 
         <div className="flex flex-col w-full h-fit">
-          
-          <WorkOrderSummary/>
+        
+        { tab === "assets" ? <AssetSummary/>: <PartsSummary/>}
 
           <div className="flex items-center justify-center gap-2 mb-4">
            <Button onClick={() => setTab("assets")} className={`px-4 py-2 rounded-[8px] h-[32px] min-w-18  ${tab === "assets" ? "text-white" : "bg-gray-200 text-gray-800"}`}>Assets </Button>
@@ -81,7 +80,12 @@ const handleExport = () => {
             setSortDir(dir);
           }}
           sortOptions={[
+            { key: "id", label: "ID" },
+            { key: "number", label: "Number" },
             { key: "name", label: "Name" },
+            { key: "facility", label: "Facility" },
+            { key: "location", label: "Location" },
+            { key: "category", label: "Category" },
             { key: "status", label: "Status" },
           ]}
           selectedCount={selectedIds.size}
@@ -92,7 +96,6 @@ const handleExport = () => {
           <div>
             {tab === "assets" ? (
               <AssetsTable
-        mode="test"
         search={search}
         sortKey={assetsSortKey}
         sortDir={sortDir}
@@ -104,7 +107,7 @@ const handleExport = () => {
         // <AssetsTable mode="api" search={search} sortKey={assetsSortKey} sortDir={sortDir} />
       ) : (
               <PartsTable
-        mode="test"
+        mode="api"
         search={search}
         sortKey={partsSortKey}
         sortDir={sortDir}
@@ -123,19 +126,6 @@ const handleExport = () => {
                      mode={modalMode}
                      initial={undefined}
                      onClose={() => setModalOpen(false)}
-                     onSave={async (payload) => {
-                       try {
-                         if (modalMode === "create") {
-                           await apiClient.createAsset(payload);
-                           push({ type: "success", message: "Asset created" });
-                         }
-                        //  await qc.invalidateQueries({ queryKey: ["assets", mode] });
-                         setModalOpen(false);
-                       } catch (err) {
-                         const e = err as Error;
-                         push({ type: "error", message: `Save failed: ${e.message}` });
-                           }
-                     }}
                    />
         // <AssetsTable mode="api" search={search} sortKey={assetsSortKey} sortDir={sortDir} />
       ) : (
@@ -144,21 +134,6 @@ const handleExport = () => {
               mode={modalMode}
               initial={undefined}
               onClose={() => setModalOpen(false)}
-              onSave={async (payload) => {
-                try {
-                   if (modalMode === "create") {
-                    await apiClient.createPart(payload);
-                    push({ type: "success", message: "Part created" });
-                  } 
-                  // await qc.invalidateQueries({ queryKey: ["parts", "api"] });
-                  setModalOpen(false);
-                  // modalOpen1 = false;
-                } catch (err) {
-                  const e = err as Error;
-                  push({ type: "error", message: `Save failed: ${e.message}` });
-               
-                }
-              }}
             />
       )}
           </div>

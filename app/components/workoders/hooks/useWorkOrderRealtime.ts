@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import { useQueryClient, QueryFilters } from "@tanstack/react-query";
-import { useToast } from "../../lib/ToastProvider";
+import { useToast } from "../../ui/form/lib/ToastProvider";
 
 /**
  * useWorkOrderRealtime

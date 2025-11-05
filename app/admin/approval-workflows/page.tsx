@@ -1,6 +1,6 @@
 "use client"
 
-import { useToast } from "../../components/lib/ToastProvider";
+import { useToast } from "../../components/ui/form/lib/ToastProvider";
 import DashboardLayout from "../../components/layouts/DashboardLayout";
 import { PlusIcon } from "lucide-react";
 

@@ -6,6 +6,7 @@ import { Eye, EyeOff } from "lucide-react";
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
+  inputclassName?: string;
   icon?: React.ReactNode;   // Left icon
   icon2?: React.ReactNode;  // Right icon (checkmark, etc.)
 }
@@ -16,6 +17,7 @@ export const Input: React.FC<InputProps> = ({
   icon,
   icon2,
   className = "",
+  inputclassName = "",
   type = "text",
   ...props
 }) => {
@@ -42,7 +44,7 @@ export const Input: React.FC<InputProps> = ({
           {label && <p className="text-xs text-gray-500">{label}</p>}
           <input
             type={inputType}
-            className={`min-h-[25px] w-full border-none text-sm font-bold focus:outline-none`}
+            className={`w-full border-none text-sm font-bold focus:outline-none ${inputclassName}`}
             {...props}
           />
         </div>

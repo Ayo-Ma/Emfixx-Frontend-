@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import SignatureCanvas from "react-signature-canvas";
-import { useToast } from "../lib/ToastProvider";
+import { useToast } from "../ui/form/lib/ToastProvider";
 import { CertificateSignatory } from "./libs/types";
 import { Modal } from "../ui/views";
 import { Button } from "../ui";

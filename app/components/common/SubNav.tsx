@@ -29,9 +29,14 @@ export const SubNav: React.FC<SubNavProps> = ({
   onSort = () => {},
   selectedCount = 0,
   sortOptions = [
-    { key: "name", label: "Name" },
-    { key: "type", label: "Type" },
+    { key: "id", label: "ID" },
+    { key: "number", label: "Number" },
+    { key: "name", label: "Name1" },
+    { key: "facility", label: "Facility" },
+    { key: "location", label: "Location" },
+    { key: "category", label: "Category" },
     { key: "status", label: "Status" },
+    { key: "stockQty", label: "Stock Qty" },
   ],
 }) => {
   const [sortKey, setSortKey] = React.useState(sortOptions[0]?.key || "name");
@@ -64,6 +69,7 @@ export const SubNav: React.FC<SubNavProps> = ({
         onChange={(e) => handleSortChange(e.target.value)}
         options={sortOptions.map((opt) => ({ value: opt.key, label: `Sort by ${opt.label}` }))}
         className="h-[32px] w-40"
+        conclassName="min-w-[220px]"
         />
 
         <button
