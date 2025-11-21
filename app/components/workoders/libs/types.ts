@@ -1,91 +1,32 @@
 
 
 // -----------------------------------------
-// CMMS: Work Order Extended Types
+// CMMS: Work Order Types
 // -----------------------------------------
 
-/**
- * WorkOrderForm
- * Frontend version of WorkOrderDto used for UI forms (e.g., WorkOrderModal)
- * Includes local-only fields like temporary form arrays and booleans.
- */
-export interface WorkOrderForm extends Omit<WorkOrderDto, "id"> {
-  /** Temporary form-only ID used before saving */
-  id?: string;
-  /** Whether form is dirty (edited) */
-  isDirty?: boolean;
-  /** Whether all tabs have been completed */
-  isComplete?: boolean;
-  /** Internal error state for validation */
-  errors?: Partial<Record<keyof WorkOrderDto, string>>;
-}
-
-/**
- * Helper: Default empty form initializer for a new Work Order
- * Used when creating or resetting the WorkOrderModal
- */
-export const defaultWorkOrderForm = (): WorkOrderForm => ({
-  id: `TEMP-WO-${Date.now()}`,
-  title: "",
-  type: "",
-  category: "",
-  status: "Pending",
-  priority: "Medium",
-  requestedBy: "",
-  requestedDate: new Date().toISOString(),
-  location: "",
-  facility: "",
-  section: "",
-  assets: [],
-  description: "",
-  checklist: "",
-  permits: [],
-  approvalPersonnel: [],
-  startDate: undefined,
-  endDate: undefined,
-  duration: "",
-  completionDate: undefined,
-  plannedDowntime: false,
-  downtimeDuration: "",
-  scheduleMethod: "",
-  linkedPM: "",
-  newPmStartDate: undefined,
-  newPmInterval: undefined,
-  newPmIntervalUnit: "",
-  newPmEndDate: undefined,
-  assignedPersonnel: [],
-  shiftAssigned: "",
-  supervisor: "",
-  externalContractor: "",
-  consumableTools: "",
-  parts: [],
-  completionNoteReq: false,
-  actualLabourHourReq: false,
-  supervisorApprovalReq: false,
-  certificateReq: false,
-  certificateSignatory: [],
-  isDirty: false,
-  isComplete: false,
-  errors: {},
-});
-
 export interface AssetRef {
-  id: string;
+  id: number;
   name: string;
-  number?: string;
-  location?: string;
-  status?: string;
+  number: string;
+  location: string;
+  facility: string;
+  section: string;
+  status: string;
 }
 
 export interface PartRef {
-  id: string;
+  id: number;
   name: string;
+  location: string;
+  facility: string;
+  section: string;
+  shelfNumber: string;
   qty: number;
   uom?: string;
 }
 
 export interface CertificateSignatory {
-  id: string;
+  id: number;
   name: string;
   role?: string;
   priority?: number; // order of approval
@@ -96,43 +37,123 @@ export interface CertificateSignatory {
 
 
 export interface WorkOrderDto {
-  id: string;
+  id: number;
+
+  // Basic Info
   title: string;
-  type: string;
-  category: string;
-  status: string;
-  priority: string;
+  type: string;           // Corrective, Preventive, Breakdown, Safety, Inspection
+  category: string;       // Electrical, Mechanical, Instrumentation, Civil
+  priority: string;       // Low, Medium, High, Emergency
+  status: string;         // Open, In Progress, Completed, Closed
+
+  // Request Info
   requestedBy: string;
   requestedDate?: string;
+
+  // Location
   location: string;
   facility?: string;
   section?: string;
-  assets: AssetRef[];
+
+  // Asset/Equipment
+  assets: AssetRef[];     // A work order can affect multiple assets
+
+  // Job Details
   description?: string;
-  checklist?: string;
-  permits: string[];
+  checklist?: string[];
+  permits: string[];      // Hot Work, Confined Space, Isolation, etc.
+
+  // Approvals
   approvalPersonnel: string[];
-  startDate?: string;
-  endDate?: string;
-  duration?: string;
-  completionDate?: string;
+
+  // Planning & Scheduling
+  startDate?: string;     // Planned start
+  endDate?: string;       // Planned end
+  duration?: string;      // Planned duration
   plannedDowntime: boolean;
   downtimeDuration?: string;
-  scheduleMethod?: string;
-  linkedPM?: string;
-  newPmStartDate?: string;
-  newPmInterval?: number;
-  newPmIntervalUnit?: string;
-  newPmEndDate?: string;
+
+  // Personnel
   assignedPersonnel: string[];
-  shiftAssigned?: string;
   supervisor?: string;
   externalContractor?: string;
-  consumableTools?: string;
+
+  // Materials & Inventory
+  consumableTools?: string; 
   parts: PartRef[];
+
+  // Closure Requirements
   completionNoteReq: boolean;
   actualLabourHourReq: boolean;
   supervisorApprovalReq: boolean;
+
+  // Completion
+  completionDate?: string;
+
+  // Certificates (optional but useful)
   certificateReq: boolean;
   certificateSignatory: CertificateSignatory[];
 }
+
+export interface WorkOrderForm extends WorkOrderDto {
+  id: number; // ensure editable string in forms
+}
+
+export const workOrderDefaultForm: WorkOrderForm = {
+  id: 0,
+  
+  // Basic Info
+  title: "",
+  type: "",
+  category: "",
+  priority: "Medium",
+  status: "Open",
+
+  // Request Info
+  requestedBy: "",
+  requestedDate: "",
+
+  // Location
+  location: "",
+  facility: "",
+  section: "",
+
+  // Assets
+  assets: [],
+
+  // Job Details
+  description: "",
+  checklist: [],
+  permits: [],
+
+  // Approvals
+  approvalPersonnel: [],
+
+  // Planning & Scheduling
+  startDate: "",
+  endDate: "",
+  duration: "",
+  plannedDowntime: false,
+  downtimeDuration: "",
+
+  // Personnel
+  assignedPersonnel: [],
+  supervisor: "",
+  externalContractor: "",
+
+  // Materials & Inventory
+  consumableTools: "",
+  parts: [],
+
+  // Closure Requirements
+  completionNoteReq: false,
+  actualLabourHourReq: false,
+  supervisorApprovalReq: false,
+
+  // Completion
+  completionDate: "",
+
+  // Certificates
+  certificateReq: false,
+  certificateSignatory: [],
+};

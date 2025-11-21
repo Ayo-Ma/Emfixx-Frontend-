@@ -1,35 +1,25 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-// import { PartModal } from "./PartModal";
-import { FileEditIcon, FileIcon, Trash2 } from "lucide-react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { FileEditIcon, FileIcon, Printer } from "lucide-react";
 import { PartDto } from "../libs/types";
 import { useToast } from "app/components/ui/form/lib/ToastProvider";
-import { PartApiClient } from "../libs/apiClient";
-import InfiniteScroll from "react-infinite-scroll-component";
 import ConfirmationDialog from "app/components/ui/form/lib/ConfirmationDialog";
-
-const PAGE_SIZE = 60;
-
-interface PartPage {
-  data: PartDto[];
-  nextPage: boolean;
-}
+import { useParts } from "../hooks/useParts";
+import { PartModal } from "./PartModal";
 
 interface PartsTableProps {
-  mode?: "api" | "test";
   search: string;
   sortKey: keyof PartDto;
   sortDir: "asc" | "desc";
-  selectedIds: Set<string | number>;
-  setSelectedIds: React.Dispatch<React.SetStateAction<Set<string | number>>>;
+  selectedIds: Set<number>;
+  setSelectedIds: React.Dispatch<React.SetStateAction<Set<number>>>;
   confirmOpen: boolean;
   setConfirmOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const PartsTable: React.FC<PartsTableProps> = ({
-  mode = "api",
   search,
   sortKey,
   sortDir,
@@ -38,7 +28,9 @@ export const PartsTable: React.FC<PartsTableProps> = ({
   confirmOpen,
   setConfirmOpen,
 }) => {
-  const qc = useQueryClient();
+  const { parts, isLoading, isFetchingNext, hasNextPage, fetchNextPage, deletePartsBulk } =
+    useParts();
+
   const { push } = useToast();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -46,34 +38,21 @@ export const PartsTable: React.FC<PartsTableProps> = ({
   const [selectedPart, setSelectedPart] = useState<PartDto | undefined>(undefined);
 
   const columns = [
-    { key: "id", label: "ID" },
-    { key: "number", label: "Part Number" },
-    { key: "name", label: "Name" },
-    { key: "location", label: "Location" },
-    { key: "stockQty", label: "Stock Qty" },
-    { key: "unit", label: "Unit" },
-    { key: "status", label: "Status" },
+    { key: "id", label: "ID" , className: "px-1 py-2 text-left"},
+    { key: "number", label: "Part No." , className: "px-1 py-2 text-left"},
+    { key: "name", label: "Part Name" , className: "px-1 py-2 text-left"},
+    { key: "location", label: "Location", className: "px-1 py-2 text-left" },
+    { key: "facility", label: "Facility", className: "px-1 py-2 text-left" },
+    { key: "category", label: "Category", className: "px-1 py-2 text-left" },
+    { key: "shelfNumber", label: "Shelf No.", className: "px-1 py-2 text-left" },
+    { key: "stockQty", label: "Stock Qty" , className: "px-1 py-2 w-[100px] text-left"},
+    { key: "unit", label: "Unit" , className: "px-1 py-2 w-[50px] text-left"},
+    { key: "status", label: "Status" , className: "px-1 py-2 text-left w-[120px]"},
   ];
 
-  // ✅ Infinite query for parts
-  const infinite = useInfiniteQuery<PartPage, Error>({
-    queryKey: ["parts"],
-    queryFn: async ({ pageParam = 1 }) => {
-      const currentPage = typeof pageParam === "number" ? pageParam : 1;
-      // ✅ new apiClient syntax
-      return await PartApiClient.listParts(currentPage, PAGE_SIZE);
-    },
-    getNextPageParam: (lastPage, pages) =>
-      lastPage.nextPage ? pages.length + 1 : undefined,
-    initialPageParam: 1,
-    staleTime: 60 * 1000,
-  });
-
-  const items: PartDto[] = (infinite.data?.pages ?? []).flatMap((p) => p.data);
-
-  // ✅ Local filter + sort
+  // ✅ Filter + Sort
   const filtered = useMemo(() => {
-    const f = items.filter(
+    const f = parts.filter(
       (i) =>
         i.name?.toLowerCase().includes(search.toLowerCase()) ||
         i.number?.toLowerCase().includes(search.toLowerCase()) ||
@@ -86,35 +65,41 @@ export const PartsTable: React.FC<PartsTableProps> = ({
       return sortDir === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
     });
     return sorted;
-  }, [items, search, sortKey, sortDir]);
+  }, [parts, search, sortKey, sortDir]);
 
-  // ✅ Delete mutation
-  const deleteMut = useMutation({
-    mutationFn: async (ids: (string | number)[]) => {
-      if (mode === "test") {
-        await new Promise((r) => setTimeout(r, 300));
-        return ids;
-      }
-      await Promise.all(ids.map((id) => PartApiClient.deletePart(id)));
-      return ids;
-    },
-    onSuccess: (ids) => {
-      qc.setQueryData<{ pages: PartPage[] }>(["parts", mode], (old) => {
-        if (!old) return old;
-        const updated = old.pages.map((p) => ({
-          ...p,
-          data: p.data.filter((d) => !ids.includes(d.id)),
-        }));
-        return { ...old, pages: updated };
-      });
+  const toggleSelect = (id: number) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  // ✅ Delete Confirmed
+  const handleDeleteConfirmed = async () => {
+    const ids = Array.from(selectedIds);
+    if (!ids.length) {
+      push({ type: "info", message: "No part selected" });
+      setConfirmOpen(false);
+      return;
+    }
+
+    try {
+      await deletePartsBulk(ids);
       setSelectedIds(new Set());
+      setConfirmOpen(false);
       push({ type: "success", message: `Deleted ${ids.length} part(s)` });
-    },
-    onError: (err: Error) =>
-      push({ type: "error", message: `Delete failed: ${err.message}` }),
-  });
+    } catch (err) {
+      if (err instanceof Error) {
+        push({ type: "error", message: err.message });
+      } else {
+        push({ type: "error", message: "Bulk delete failed" });
+      }
+    }
+  };
 
-  // ✅ CRUD handlers
+  // ✅ CRUD modal control
   const openEdit = (part: PartDto) => {
     setModalMode("edit");
     setSelectedPart(part);
@@ -126,34 +111,14 @@ export const PartsTable: React.FC<PartsTableProps> = ({
     setSelectedPart(part);
     setModalOpen(true);
   };
-   const toggleSelect = (id: string | number) => {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
-
-
-  const handleDeleteConfirmed = () => {
-    const ids = Array.from(selectedIds);
-    if (!ids.length) {
-      push({ type: "info", message: "No part selected" });
-      setConfirmOpen(false);
-      return;
-    }
-    deleteMut.mutate(ids);
-    setConfirmOpen(false);
-  };
 
   return (
     <div className="flex flex-col h-full bg-white">
       <InfiniteScroll
         dataLength={filtered.length}
-        next={() => infinite.fetchNextPage()}
-        hasMore={!!infinite.hasNextPage}
-        loader={<div className="p-2 text-center text-gray-400">Loading more...</div>}
+        next={fetchNextPage}
+        hasMore={!!hasNextPage}
+        loader={isFetchingNext ? "" : ""}
         scrollableTarget="part-scrollable"
       >
         <div id="part-scrollable" className="max-h-[calc(100vh-300px)] overflow-y-auto">
@@ -172,7 +137,7 @@ export const PartsTable: React.FC<PartsTableProps> = ({
                   />
                 </th>
                 {columns.map((col) => (
-                  <th key={col.key} className="p-2 text-left">
+                  <th key={col.key} className={col.className}>
                     {col.label}
                   </th>
                 ))}
@@ -181,7 +146,7 @@ export const PartsTable: React.FC<PartsTableProps> = ({
             </thead>
 
             <tbody>
-              {infinite.isLoading ? (
+              {isLoading ? (
                 Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
                     <td colSpan={columns.length + 1} className="p-3">
@@ -197,42 +162,44 @@ export const PartsTable: React.FC<PartsTableProps> = ({
                 </tr>
               ) : (
                 filtered.map((p) => (
-                  <tr
-                    key={String(p.id)}
-                    className="transition border-b hover:bg-gray-100"
-                  >
-                    <td className="p-2 text-center">
+                  <tr key={String(p.id)} className="transition border-b hover:bg-gray-100">
+                    <td className="p-1 text-center">
                       <input
                         type="checkbox"
                         checked={selectedIds.has(p.id)}
                         onChange={() => toggleSelect(p.id)}
                       />
                     </td>
-                    <td className="p-2">{p.id}</td>
-                    <td className="p-2">{p.number}</td>
-                    <td className="p-2">{p.name}</td>
-                    <td className="p-2">{p.location}</td>
+                    <td className="p-1">{p.id}</td>
+                    <td className="p-1">{p.number}</td>
+                    <td className="p-1">{p.name}</td>
+                    <td className="p-1">{p.location}</td>
+                    <td className="p-1">{p.facility}</td>
+                    <td className="p-1">{p.category}</td>
+                    <td className="p-1">{p.shelfNumber}</td>
+                    <td className="p-1">{p.stockQty}</td>
+                    <td className="p-1">{p.unit}</td>
+
+                    {/* ✅ Status column (same logic style as AssetTable) */}
                     <td
-                      className={`p-2 ${
-                        p.stockQty > (p.reorderLevel ?? 5)
-                          ? "text-green-600"
-                          : "text-red-600"
-                      }`}
-                    >
-                      {p.stockQty}
-                    </td>
-                    <td className="p-2">{p.unit}</td>
-                    <td
-                      className={`p-2 ${
-                        p.status === "Available"
-                          ? "text-green-600"
+                      className={`p-1 font-medium ${
+                        p.status === "In Stock"
+                          ? "bg-green-200"
                           : p.status === "Low Stock"
-                          ? "text-yellow-600"
-                          : "text-red-600"
+                          ? "bg-yellow-200"
+                          : p.status === "Out of Stock"
+                          ? "bg-red-200"
+                          : p.status === "Reserved"
+                          ? "bg-blue-200"
+                          : p.status === "Defective"
+                          ? "bg-gray-200"
+                          : "bg-white"
                       }`}
                     >
                       {p.status}
                     </td>
+
+                    {/* ✅ Actions column (same layout as AssetTable) */}
                     <td className="flex gap-2 p-2">
                       <button onClick={() => openView(p)} title="View">
                         <FileIcon className="text-gray-600" width={15} height={15} />
@@ -241,13 +208,10 @@ export const PartsTable: React.FC<PartsTableProps> = ({
                         <FileEditIcon className="text-green-600" width={15} height={15} />
                       </button>
                       <button
-                        onClick={() => {
-                          setSelectedIds(new Set([p.id]));
-                          setConfirmOpen(true);
-                        }}
-                        title="Delete"
+                        onClick={() => window.open(`/inventory/part/${p.id}`, "_blank")}
+                        title="Print"
                       >
-                        <Trash2 className="text-red-600" width={15} height={15} />
+                        <Printer className="text-[#00104c]" width={15} height={15} />
                       </button>
                     </td>
                   </tr>
@@ -258,33 +222,15 @@ export const PartsTable: React.FC<PartsTableProps> = ({
         </div>
       </InfiniteScroll>
 
-      {/* ✅ Modal for Create/Edit/View */}
-      {/* <PartModal
+      {/* ✅ Part Modal */}
+      <PartModal
         open={modalOpen}
         mode={modalMode}
-        // initial={selectedPart}
+        initial={selectedPart}
         onClose={() => setModalOpen(false)}
-        onSave={async (payload) => {
-          try {
-            if (mode === "test") {
-              push({ type: "success", message: "Test part saved (mock)" });
-            } else if (modalMode === "create") {
-              await PartApiClient.createPart(payload);
-              push({ type: "success", message: "Part created successfully" });
-            } else if (modalMode === "edit") {
-              await PartApiClient.updatePart(selectedPart?.id ?? payload.id!, payload);
-              push({ type: "success", message: "Part updated successfully" });
-            }
-            await qc.invalidateQueries({ queryKey: ["parts", mode] });
-            setModalOpen(false);
-          } catch (err) {
-            const e = err as Error;
-            push({ type: "error", message: `Save failed: ${e.message}` });
-          }
-        }}
-      /> */}
+      />
 
-      {/* ✅ Confirmation Dialog */}
+      {/* ✅ Delete Confirmation */}
       <ConfirmationDialog
         open={confirmOpen}
         title="Delete parts?"

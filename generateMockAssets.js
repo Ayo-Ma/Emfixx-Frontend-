@@ -15,7 +15,7 @@ const generateMockAsset = (index) => {
     status: ["Active", "Under Maintenance", "Faulty", "Inactive", "Decommissioned"][index % 5],
     facility: ["Main Plant", "Sub Plant", "Warehouse"][index % 3],
     section: ["Section A", "Section B", "Section C"][index % 3],
-    location: ["Plant 1", "Plant 2", "Workshop"][index % 3],
+    location: ["Ubit", "Inim", "Erha"][index % 3],
     manufacturer: ["Siemens", "ABB", "GE"][index % 3],
     supplier: ["TechWorld", "ElectroHub", "MechParts"][index % 3],
     modelNo: `MDL-${1000 + id}`,
@@ -31,34 +31,14 @@ const generateMockAsset = (index) => {
     criticality: ["Low", "Medium", "High"][index % 3],
 
     // 🔗 Linked Parts (IDs only, zero-padded)
-    linkedParts: [
-      pad((index % 5) + 1),
-      ...(index % 2 === 0 ? [pad((index % 7) + 2)] : []),
+    parts: [
+      
     ],
      images: [],
-    documents: [
-      {
-        name: `manual_${id}.pdf`,
-        url: `https://example.com/uploads/manual_${id}.pdf`,
-        type: "application/pdf",
-        size: 102400 + index * 120,
-        uploadedAt: new Date(2025, index % 12, (index % 28) + 1).toISOString(),
-      },
-      {
-        name: `inspection_${id}.pdf`,
-        url: `https://example.com/uploads/inspection_${id}.pdf`,
-        type: "application/pdf",
-        size: 51200 + index * 80,
-        uploadedAt: new Date(2025, (index + 3) % 12, ((index + 7) % 28) + 1).toISOString(),
-      },
-    ],
+    documents: [  ],
 
     // ⚙️ Specifications
     specs: [
-      { type: "Power Rating", value: `${10 + index} kW` },
-      { type: "Voltage", value: "415V" },
-      { type: "Speed", value: `${1400 + index * 5} RPM` },
-      { type: "Weight", value: `${200 + index * 2} kg` },
     ],
 
     lastUpdated: new Date().toISOString(),

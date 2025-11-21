@@ -32,11 +32,11 @@ export interface AssetDto {
   id: number;
   number?: string;
   name: string;
-  category?: string;
-  status?: AssetStatus | string;
-  facility?: string;
+  category: string;
+  status: AssetStatus | string;
+  facility: string;
   section: string;
-  location?: string;
+  location: string;
   manufacturer?: string;
   supplier?: string;
   modelNo?: string;
@@ -86,7 +86,7 @@ export const assetDefaultForm: AssetForm = {
   criticality: "",
   images: [], // new field for multiple image URLs
   documents: [],
-  parts: [{id: 0, name: "", number: ""}],
+  parts: [],
   specs: [],
   lastUpdated: "",
 };
@@ -105,13 +105,11 @@ export type AssetSummary = {
 // 📦 PART TYPES
 // -----------------------------------------
 
-export type PartStatus = "Available" | "Low Stock" | "Out of Stock";
-
 export interface PartDto {
   id: number;
   name: string;
   category?: string;
-  status?: PartStatus | string;
+  status?: | string;
   facility?: string;
   section: string;
   shelfNumber: string;
@@ -122,6 +120,7 @@ export interface PartDto {
   serial?: string;
   purchaseDate?: string; // ISO date
   installedDate?: string; // New field
+  installedBy?: string; // New field
   number?: string;
   stockQty: number;
   reorderLevel?: number;
@@ -129,7 +128,7 @@ export interface PartDto {
   cost?: number;
   currency?:string;
   images?: Upload[]; // e.g. ["url1", "url2", "url3"]
-  linkedAssets?: Linked[]; // asset names or IDs
+  linkedAssets: Linked[]; // asset names or IDs
   documents?: Upload [];
   specs?: Spec[];
   lastUpdated?: string;
@@ -155,6 +154,7 @@ export const partDefaultForm: PartDto = {
   serial: "",
   purchaseDate: "",
   installedDate: "",
+  installedBy: "",
   number: "",
   stockQty: 0,
   reorderLevel: 0,
@@ -162,7 +162,7 @@ export const partDefaultForm: PartDto = {
   cost: 0,
   currency: "NGN",
   images: [], // multiple image URLs
-  linkedAssets: [{id: 0, name: "", number: ""}],
+  linkedAssets: [],
   documents: [],
   specs: [],
   lastUpdated: "",
@@ -175,6 +175,8 @@ export type PartSummary = {
   inStock: number;
   lowStock: number;
   outOfStock: number;
+  reserved: number;
+  defective: number;
 };
 
 // -----------------------------------------

@@ -13,8 +13,8 @@ interface AssetsTableProps {
   search: string;
   sortKey: keyof AssetDto;
   sortDir: "asc" | "desc";
-  selectedIds: Set<string | number>;
-  setSelectedIds: React.Dispatch<React.SetStateAction<Set<string | number>>>;
+  selectedIds: Set<number>;
+  setSelectedIds: React.Dispatch<React.SetStateAction<Set<number>>>;
   confirmOpen: boolean;
   setConfirmOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -38,13 +38,14 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
   const [selectedAsset, setSelectedAsset] = useState<AssetDto | undefined>(undefined);
 
   const columns = [
-    { key: "id", label: "ID" },
-    { key: "number", label: "Asset Number" },
-    { key: "name", label: "Asset Name" },
-    { key: "facility", label: "Facility" },
-    { key: "location", label: "Location" },
-    { key: "category", label: "Category" },
-    { key: "status", label: "Status" },
+    { key: "id", label: "ID", className: "p-2 text-left" },
+    { key: "number", label: "Asset Number", className: "p-2 text-left"  },
+    { key: "name", label: "Asset Name", className: "p-2 text-left"  },
+    { key: "location", label: "Location", className: "p-2 text-left"  },
+    { key: "facility", label: "Facility", className: "p-2 text-left"  },
+    { key: "section", label: "Section", className: "p-2 text-left"  },
+    { key: "category", label: "Category", className: "p-2 text-left"  },
+    { key: "status", label: "Status", className: "p-2 text-left w-[150px]"  },
   ];
 
   // ✅ Local filtering + sorting
@@ -64,7 +65,7 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
     return sorted;
   }, [assets, search, sortKey, sortDir]);
 
-  const toggleSelect = (id: string | number) => {
+  const toggleSelect = (id: number) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -133,7 +134,7 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
                   />
                 </th>
                 {columns.map((col) => (
-                  <th key={col.key} className="p-2 text-left">
+                  <th key={col.key} className={col.className}>
                     {col.label}
                   </th>
                 ))}
@@ -162,26 +163,29 @@ export const AssetsTable: React.FC<AssetsTableProps> = ({
                     key={String(a.id)}
                     className="transition border-b hover:bg-gray-100"
                   >
-                    <td className="p-2 text-center">
+                    <td className="p-1 text-center">
                       <input
                         type="checkbox"
                         checked={selectedIds.has(a.id)}
                         onChange={() => toggleSelect(a.id)}
                       />
                     </td>
-                    <td className="p-2">{a.id}</td>
-                    <td className="p-2">{a.number}</td>
-                    <td className="p-2">{a.name}</td>
-                    <td className="p-2">{a.facility}</td>
-                    <td className="p-2">{a.location}</td>
-                    <td className="p-2">{a.category}</td>
+                    <td className="p-1">{a.id}</td>
+                    <td className="p-1">{a.number}</td>
+                    <td className="p-1">{a.name}</td>
+                    <td className="p-1">{a.location}</td>
+                    <td className="p-1">{a.facility}</td>
+                    <td className="p-1">{a.section}</td>
+                    <td className="p-1">{a.category}</td>
                     <td
-                      className={`p-2 font-medium ${
+                      className={`p-1 font-medium ${
                         a.status === "Active"
-                          ? "text-green-600"
+                          ? "bg-green-200"
                           : a.status === "Inactive"
-                          ? "text-red-600"
-                          : "text-blue-600"
+                          ? "bg-gray-200"
+                          :  a.status === "Under Maintenance" ? "bg-blue-200"
+                          : a.status === "Faulty" ? "bg-yellow-200"
+                          : "bg-red-200"
                       }`}
                     >
                       {a.status}

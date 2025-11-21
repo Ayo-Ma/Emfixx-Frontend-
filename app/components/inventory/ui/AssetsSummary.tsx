@@ -13,7 +13,7 @@ import { useAssets } from "../hooks/useAssets";
 import { SummaryCard } from "app/components/ui/views/SummaryCard";
 import { Loader } from "app/components/ui";
 
-export const AssetSummary: React.FC = () => {
+export const AssetsSummary: React.FC = () => {
   const { assetSummary, isSummaryLoading } = useAssets();
 
   if (isSummaryLoading || !assetSummary) {

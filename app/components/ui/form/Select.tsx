@@ -89,12 +89,12 @@ export const Select: React.FC<SelectProps> = ({
 
       {/* Dropdown Menu */}
       {!disabled && open && (
-        <div className="absolute left-0 z-10 w-full mt-1 overflow-hidden bg-white border border-gray-200 rounded-md shadow-lg">
+        <div className="absolute left-0 z-10 w-full max-h-[220px] mt-1 overflow-y-auto overflow-x-hidden bg-white border border-gray-200 rounded-md shadow-lg">
           {options.map((opt) => (
             <div
               key={opt.value}
               onClick={() => handleSelect(opt.value)}
-              className={`flex cursor-pointer items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-blue-50 ${
+              className={`flex cursor-pointer items-center overflow-ellipsis justify-between px-3 py-2 text-sm transition-colors hover:bg-blue-50 ${
                 value === opt.value
                   ? "bg-blue-100 text-blue-700 font-medium"
                   : "text-gray-700"

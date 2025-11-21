@@ -42,7 +42,7 @@ export default function DashboardLayout({
   return (
     // <ProtectedRoute>
     
-    <div className={`flex h-screen ${backgroundColor}`}>
+    <div className={`flex h-full w-full ${backgroundColor}`}>
       <Sidebar/>
       <div className="flex flex-col flex-1 gap-4 p-6">
         <Navbar

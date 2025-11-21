@@ -28,8 +28,7 @@ export const useParts = () => {
     initialPageParam: 1,
     queryFn: async ({ pageParam }) => {
       const page = typeof pageParam === "number" ? pageParam : 1;
-      const res = await PartApiClient.listParts(page, 50);
-      return res;
+      return await PartApiClient.listParts(page, 50);
     },
     getNextPageParam: (lastPage, allPages) =>
       lastPage.nextPage ? allPages.length + 1 : undefined,
@@ -42,18 +41,16 @@ export const useParts = () => {
   const isError = listQuery.isError;
 
   // ----------------------------------
-  // 📊 Get Part Summary (if API available)
+  // 📊 Get Part Summary (Cached)
   // ----------------------------------
   const summaryQuery = useQuery({
     queryKey: ["partSummary"],
     queryFn: async () => {
-      if (!PartApiClient.getPartSummary) {
+      if (!PartApiClient.getPartSummary)
         throw new Error("getPartSummary is not implemented");
-      }
       return await PartApiClient.getPartSummary();
     },
-    enabled: !!PartApiClient.getPartSummary,
-    staleTime: 60 * 1000,
+    staleTime: 60 * 1000, // cache for 1 min
     refetchOnWindowFocus: false,
     meta: {
       errorMessage: "Failed to fetch part summary",
@@ -63,7 +60,7 @@ export const useParts = () => {
   // ----------------------------------
   // 🔍 Get Single Part
   // ----------------------------------
-  const getPart = async (id: string | number): Promise<PartDto> => {
+  const getPart = async (id: number): Promise<PartDto> => {
     return PartApiClient.getPart(id);
   };
 
@@ -91,7 +88,7 @@ export const useParts = () => {
   const updateMutation = useMutation<
     PartDto,
     Error,
-    { id: string | number; payload: Partial<PartForm> }
+    { id: number; payload: Partial<PartForm> }
   >({
     mutationFn: async ({ id, payload }) =>
       PartApiClient.updatePart(id, payload),
@@ -105,12 +102,12 @@ export const useParts = () => {
   });
 
   // ----------------------------------
-  // 🗑️ Delete Part (Single)
+  // 🗑️ Delete Single Part
   // ----------------------------------
   const deleteMutation = useMutation<
     void,
     Error,
-    string | number,
+    number,
     { previous: PartDto[] }
   >({
     mutationFn: async (id) => PartApiClient.deletePart(id),
@@ -137,15 +134,17 @@ export const useParts = () => {
   const deleteBulkMutation = useMutation<
     void,
     Error,
-    (string | number)[],
+    (number)[],
     { previous?: unknown }
   >({
     mutationFn: async (ids) => PartApiClient.bulkDeleteParts(ids),
 
     onMutate: async (ids) => {
       await qc.cancelQueries({ queryKey: ["parts"] });
+
       const previous = qc.getQueryData(["parts"]);
 
+      // Handle infinite query structure
       if (previous && typeof previous === "object" && "pages" in previous) {
         const prev = previous as {
           pages: { data: PartDto[]; nextPage: boolean }[];

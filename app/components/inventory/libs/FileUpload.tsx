@@ -137,11 +137,11 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   return (
     <div className="flex flex-col gap-2">
       {/* --- Label + Upload Button --- */}
-      <div className="flex items-center gap-4">
-        <label className="text-sm font-bold">{label}</label>
+      <div className="flex gap-4 item-center">
+        <label className="text-sm font-bold ">{label}</label>
 
         {!disabled && <div
-          onClick={() => !disabled && uploading && fileInputRef.current?.click()}
+          onClick={() => !disabled && !uploading && fileInputRef.current?.click()}
           className="flex items-center justify-center w-full h-8 px-4 transition-colors border-2 border-gray-300 border-dashed cursor-pointer rounded-xl hover:border-blue-400 hover:bg-blue-50"
         >
           <input
@@ -154,7 +154,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           />
           <div className="flex items-center text-gray-500">
             <Upload className="w-5 h-5 mb-0.5 mr-2" />
-            <span className="text-sm">Upload PDF</span>
+            <span className="text-sm">Upload PDF(s)</span>
           </div>
         </div>}
       </div>

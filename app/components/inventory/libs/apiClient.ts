@@ -17,7 +17,7 @@ export interface AssetApiClientProps {
   /**
    * Get a single asset by ID
    */
-  getAsset: (id: string | number) => Promise<AssetDto>;
+  getAsset: (id: number) => Promise<AssetDto>;
 
   /**
    * Create a new asset
@@ -28,19 +28,19 @@ export interface AssetApiClientProps {
    * Update an existing asset
    */
   updateAsset: (
-    id: string | number,
+    id: number,
     payload: Partial<AssetDto>
   ) => Promise<AssetDto>;
 
   /**
    * Delete an asset
    */
-  deleteAsset: (id: string | number) => Promise<void>;
+  deleteAsset: (id: number) => Promise<void>;
 
   /**
    * Bulk delete assets
    */
-  bulkDeleteAssets: (ids: (string | number)[]) => Promise<void>;
+  bulkDeleteAssets: (ids: (number)[]) => Promise<void>;
 
   /**
    * Search assets by name, tag, or location
@@ -66,9 +66,11 @@ export const AssetApiClient: AssetApiClientProps = {
     return res.json();
   },
   getAsset: async (id) => {
-    const res = await fetch(`/api/assets/${id}`);
-    return res.json();
-  },
+  const res = await fetch(`/api/assets/${id}`);
+  const { data } = await res.json();
+  return data;
+},
+
   createAsset: async (payload) => {
     const res = await fetch(`/api/assets`, {
       method: "POST",
@@ -91,7 +93,7 @@ export const AssetApiClient: AssetApiClientProps = {
     if (!res.ok) throw new Error("Bulk delete failed");
   return res.json();
   },
-  bulkDeleteAssets: async (ids: (number | string)[]) => {
+  bulkDeleteAssets: async (ids: number[]) => {
   const res = await fetch(`/api/assets/bulk-delete`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -160,7 +162,7 @@ export interface PartApiClientProps {
   /**
    * Get a single part by ID
    */
-  getPart: (id: string | number) => Promise<PartDto>;
+  getPart: (id:  number) => Promise<PartDto>;
 
   /**
    * Create a new part
@@ -171,19 +173,19 @@ export interface PartApiClientProps {
    * Update an existing part
    */
   updatePart: (
-    id: string | number,
+    id: number,
     payload: Partial<PartDto>
   ) => Promise<PartDto>;
 
   /**
    * Delete a part
    */
-  deletePart: (id: string | number) => Promise<void>;
+  deletePart: (id: number) => Promise<void>;
 
   /**
    * Bulk delete parts
    */
-  bulkDeleteParts: (ids: (string | number)[]) => Promise<void>;
+  bulkDeleteParts: (ids: (number)[]) => Promise<void>;
 
   /**
    * Search parts by name, code, or category
@@ -194,10 +196,12 @@ export interface PartApiClientProps {
    * Get parts summary (optional)
    */
   getPartSummary: () => Promise<{
-    total: number;
-    available: number;
-    lowStock: number;
-    outOfStock: number;
+  total: number;
+  inStock: number;
+  lowStock: number;
+  outOfStock: number;
+  reserved: number;
+  defective: number;
   }>;
 }
 

@@ -1,19 +1,18 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { AssetDto, AssetForm, AssetStatus, Upload, assetDefaultForm } from "../libs/types";
+import { AssetForm, AssetStatus, Upload, assetDefaultForm } from "../libs/types";
 import { validateAssetForm } from "../libs/apiClient";
 import { useFormFields } from "../../../lib/hooks/useFormFields";
 import { Modal, Input, Select } from "app/components/ui";
 import { PlusIcon, PrinterIcon, SaveIcon } from "lucide-react";
 import { GalleryUpload } from "app/components/common/GalleryImage";
-import { useToast } from "app/components/ui/form/lib/ToastProvider";
 import { LinkedPartsSelect } from "./LinkedPartsSelect";
 import { SpecificationList } from "./SpecificationList";
 import { FileUpload } from "../libs/FileUpload";
 import { useAssets } from "../hooks/useAssets";
 import ConfirmationDialog from "app/components/ui/form/lib/ConfirmationDialog";
-import { useRouter } from "next/navigation";
+import isEqual from "lodash/isEqual";
 
 
 
@@ -29,6 +28,7 @@ const useAssetOptions = (mode: "test" | "api" = "test") => {
     maintenanceType: [] as { value: string; label: string }[],
     maintenanceFreq: [] as { value: string; label: string }[],
     criticality: [] as { value: string; label: string }[],
+     supplier: [] as { value: string; label: string }[],
     assignedTo: [] as { value: string; label: string }[],
   });
 
@@ -76,6 +76,11 @@ const useAssetOptions = (mode: "test" | "api" = "test") => {
           { value: "Corrective", label: "Corrective" },
           { value: "Predictive", label: "Predictive" },
         ],
+        supplier: [
+          { value: "Vendor A", label: "Vendor A" },
+          { value: "Vendor B", label: "Vendor B" },
+          { value: "Vendor C", label: "Vendor C" },
+        ],
         maintenanceFreq: [
           { value: "Daily", label: "Daily" },
           { value: "Weekly", label: "Weekly" },
@@ -117,7 +122,7 @@ const useAssetOptions = (mode: "test" | "api" = "test") => {
 type Props = {
   open: boolean;
   mode: "create" | "edit" | "view";
-  initial?: AssetDto;
+  initial?: AssetForm;
   onClose: () => void;
   onSave?: (payload: AssetForm) => Promise<void> | void;
 };
@@ -205,7 +210,7 @@ const handleSave = async () => {
 
       } else {
         // UPDATE
-        const res = await updateAsset({ id: form.id, payload: form });
+        await updateAsset({ id: form.id, payload: form });
         onClose();
       }
 
@@ -227,8 +232,8 @@ if (!open) return null;
     <Modal
         isOpen={open}
         onClose={() => {
-          const baseForm = initial || assetDefaultForm;
-          const hasChanges = JSON.stringify(form) !== JSON.stringify(baseForm);
+     const baseForm = initial || assetDefaultForm;
+      const hasChanges = !isEqual(form, baseForm);
           
           if (hasChanges) {
             setConfirmClose(true);
@@ -326,13 +331,14 @@ if (!open) return null;
 
               <div className="flex items-center flex-1 gap-2">
                 <label className="text-sm font-bold w-fit">Supplier/Vendor:</label>
-                <Input
-                  value={form.supplier}
-                  onChange={(e) => setField("supplier", e.target.value)}
-                  placeholder="Supplier"
-                  disabled={isView}
-                  className="h-[32px]"
-                />
+                    <Select
+                      value={form.supplier}
+                       onChange={(e) => setField("supplier", e.target.value)}
+                      options={assetOptions.supplier}
+                      className="h-[32px] w-full"
+                      conclassName="w-full"
+                      disabled={isView}
+                    />
               </div>
             </div>
 
@@ -432,7 +438,7 @@ if (!open) return null;
             ))}
           </div>
 
-          <div className="mt-0 bg-white p-4 rounded-b-md overflow-y-auto min-h-[220px]">
+          <div className="mt-0 bg-white p-4 rounded-b-md overflow-y-auto min-h-[320px]">
             {/* LOCATION TAB */}
            <div className={`${activeTab === "loc" ? "block" : "hidden"}`}>
               <div className="flex items-center w-full h-full gap-4">

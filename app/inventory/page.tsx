@@ -10,16 +10,15 @@ import { Button } from "../components/ui";
 import { SubNav } from "../components/common/SubNav";
 import { PlusIcon } from "lucide-react";
 import { AssetDto, PartDto } from "../components/inventory/libs/types";
-// import { PartModal } from "../components/inventory/ui/PartModal";
-import { PartApiClient, AssetApiClient } from "../components/inventory/libs/apiClient";
+import { PartModal } from "../components/inventory/ui/PartModal";
 import { AssetModal } from "../components/inventory/ui/AssetModal";
 import ProtectedRoute from "app/components/auth/ProtectedRoute";
-import { AssetSummary } from "app/components/inventory/ui/AssetSummary";
+import { AssetsSummary } from "app/components/inventory/ui/AssetsSummary";
 import { PartsSummary } from "app/components/inventory/ui/PartsSummary";
 
 export const InventoryPage: React.FC = () => {
   const [search, setSearch] = useState("");
-    const [selectedIds, setSelectedIds] = useState<Set<string | number>>(new Set());
+    const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [confirmOpen, setConfirmOpen] = useState(false);
   
   
@@ -60,7 +59,7 @@ const handleExport = () => {
 
         <div className="flex flex-col w-full h-fit">
         
-        { tab === "assets" ? <AssetSummary/>: <PartsSummary/>}
+        { tab === "assets" ? <AssetsSummary/>: <PartsSummary/>}
 
           <div className="flex items-center justify-center gap-2 mb-4">
            <Button onClick={() => setTab("assets")} className={`px-4 py-2 rounded-[8px] h-[32px] min-w-18  ${tab === "assets" ? "text-white" : "bg-gray-200 text-gray-800"}`}>Assets </Button>
@@ -107,7 +106,6 @@ const handleExport = () => {
         // <AssetsTable mode="api" search={search} sortKey={assetsSortKey} sortDir={sortDir} />
       ) : (
               <PartsTable
-        mode="api"
         search={search}
         sortKey={partsSortKey}
         sortDir={sortDir}

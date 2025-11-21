@@ -4,763 +4,453 @@
     "number": "PN-0001",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-2",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1001",
     "serial": "SN-2001",
     "purchaseDate": "2023-02-01T23:00:00.000Z",
     "installedDate": "2024-02-01T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 260,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10001.pdf",
-        "url": "https://example.com/uploads/manual_10001.pdf",
-        "type": "application/pdf",
-        "size": 102500,
-        "uploadedAt": "2025-02-01T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10001.pdf",
-        "url": "https://example.com/uploads/warranty_10001.pdf",
-        "type": "application/pdf",
-        "size": 51280,
-        "uploadedAt": "2025-03-06T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "21",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10002,
     "number": "PN-0002",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-3",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1002",
     "serial": "SN-2002",
     "purchaseDate": "2023-03-02T23:00:00.000Z",
     "installedDate": "2024-03-02T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 270,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10002.pdf",
-        "url": "https://example.com/uploads/manual_10002.pdf",
-        "type": "application/pdf",
-        "size": 102600,
-        "uploadedAt": "2025-03-02T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10002.pdf",
-        "url": "https://example.com/uploads/warranty_10002.pdf",
-        "type": "application/pdf",
-        "size": 51360,
-        "uploadedAt": "2025-04-07T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "22",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10003,
     "number": "PN-0003",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-4",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1003",
     "serial": "SN-2003",
     "purchaseDate": "2023-04-03T23:00:00.000Z",
     "installedDate": "2024-04-03T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 280,
     "currency": "USD",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10003.pdf",
-        "url": "https://example.com/uploads/manual_10003.pdf",
-        "type": "application/pdf",
-        "size": 102700,
-        "uploadedAt": "2025-04-03T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10003.pdf",
-        "url": "https://example.com/uploads/warranty_10003.pdf",
-        "type": "application/pdf",
-        "size": 51440,
-        "uploadedAt": "2025-05-08T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "23",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10004,
     "number": "PN-0004",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-5",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1004",
     "serial": "SN-2004",
     "purchaseDate": "2023-05-04T23:00:00.000Z",
     "installedDate": "2024-05-04T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 290,
-    "currency": "EUR",
+    "currency": "USD",
     "linkedAssets": [
-      "0005",
-      "0006"
+      {
+        "id": 10009,
+        "name": "Equipment 10009",
+        "number": "A - 10009"
+      },
+      {
+        "id": 10010,
+        "name": "Equipment 10010",
+        "number": "A - 10010"
+      },
+      {
+        "id": 10011,
+        "name": "Equipment 10011",
+        "number": "A - 10011"
+      }
+    ],
+    "images": [
+      {
+        "name": "Bearing Pace Model.png",
+        "url": "/uploads/Bearing Pace Model.png",
+        "type": "image/png",
+        "size": 120745,
+        "uploadedAt": "2025-11-19T14:03:39.916Z"
+      },
+      {
+        "name": "Bearing race Fab.jpg",
+        "url": "/uploads/Bearing race Fab.jpg",
+        "type": "image/jpeg",
+        "size": 55794,
+        "uploadedAt": "2025-11-19T14:04:14.489Z"
+      }
     ],
     "documents": [
       {
-        "name": "manual_10004.pdf",
-        "url": "https://example.com/uploads/manual_10004.pdf",
+        "name": "invoice_240730_121326(1).pdf",
+        "url": "/uploads/invoice_240730_121326(1).pdf",
         "type": "application/pdf",
-        "size": 102800,
-        "uploadedAt": "2025-05-04T23:00:00.000Z"
+        "size": 203564,
+        "uploadedAt": "2025-11-19T14:05:36.838Z",
+        "progress": 100
       },
       {
-        "name": "warranty_10004.pdf",
-        "url": "https://example.com/uploads/warranty_10004.pdf",
+        "name": "Daramyx _20240415_0001.pdf",
+        "url": "/uploads/Daramyx _20240415_0001.pdf",
         "type": "application/pdf",
-        "size": 51520,
-        "uploadedAt": "2025-06-09T23:00:00.000Z"
+        "size": 1007422,
+        "uploadedAt": "2025-11-19T14:06:01.219Z",
+        "progress": 100
       }
     ],
     "specs": [
       {
-        "type": "Diameter",
-        "value": "24",
-        "unit": "mm"
+        "id": 1763561095020,
+        "type": "",
+        "value": "",
+        "unit": ""
       },
       {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
+        "id": 1763561096221,
+        "type": "",
+        "value": "",
+        "unit": ""
       }
     ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "lastUpdated": "2025-11-19T14:26:58.501Z"
   },
   {
     "id": 10005,
     "number": "PN-0005",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-6",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1005",
     "serial": "SN-2005",
     "purchaseDate": "2023-06-05T23:00:00.000Z",
     "installedDate": "2024-06-05T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 300,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10005.pdf",
-        "url": "https://example.com/uploads/manual_10005.pdf",
-        "type": "application/pdf",
-        "size": 102900,
-        "uploadedAt": "2025-06-05T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10005.pdf",
-        "url": "https://example.com/uploads/warranty_10005.pdf",
-        "type": "application/pdf",
-        "size": 51600,
-        "uploadedAt": "2025-07-10T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "25",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10006,
     "number": "PN-0006",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-7",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1006",
     "serial": "SN-2006",
     "purchaseDate": "2023-07-06T23:00:00.000Z",
     "installedDate": "2024-07-06T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 310,
     "currency": "USD",
-    "linkedAssets": [
-      "0002",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10006.pdf",
-        "url": "https://example.com/uploads/manual_10006.pdf",
-        "type": "application/pdf",
-        "size": 103000,
-        "uploadedAt": "2025-07-06T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10006.pdf",
-        "url": "https://example.com/uploads/warranty_10006.pdf",
-        "type": "application/pdf",
-        "size": 51680,
-        "uploadedAt": "2025-08-11T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "26",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10007,
     "number": "PN-0007",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-8",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1007",
     "serial": "SN-2007",
     "purchaseDate": "2023-08-07T23:00:00.000Z",
     "installedDate": "2024-08-07T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 320,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10007.pdf",
-        "url": "https://example.com/uploads/manual_10007.pdf",
-        "type": "application/pdf",
-        "size": 103100,
-        "uploadedAt": "2025-08-07T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10007.pdf",
-        "url": "https://example.com/uploads/warranty_10007.pdf",
-        "type": "application/pdf",
-        "size": 51760,
-        "uploadedAt": "2025-09-12T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "27",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10008,
     "number": "PN-0008",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-9",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1008",
     "serial": "SN-2008",
     "purchaseDate": "2023-09-08T23:00:00.000Z",
     "installedDate": "2024-09-08T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 330,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10008.pdf",
-        "url": "https://example.com/uploads/manual_10008.pdf",
-        "type": "application/pdf",
-        "size": 103200,
-        "uploadedAt": "2025-09-08T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10008.pdf",
-        "url": "https://example.com/uploads/warranty_10008.pdf",
-        "type": "application/pdf",
-        "size": 51840,
-        "uploadedAt": "2025-10-13T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "28",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10009,
     "number": "PN-0009",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-10",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1009",
     "serial": "SN-2009",
     "purchaseDate": "2023-10-09T23:00:00.000Z",
     "installedDate": "2024-10-09T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 340,
     "currency": "USD",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10009.pdf",
-        "url": "https://example.com/uploads/manual_10009.pdf",
-        "type": "application/pdf",
-        "size": 103300,
-        "uploadedAt": "2025-10-09T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10009.pdf",
-        "url": "https://example.com/uploads/warranty_10009.pdf",
-        "type": "application/pdf",
-        "size": 51920,
-        "uploadedAt": "2025-11-14T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "29",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10010,
     "number": "PN-0010",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-1",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1010",
     "serial": "SN-2010",
     "purchaseDate": "2023-11-10T23:00:00.000Z",
     "installedDate": "2024-11-10T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 350,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10010.pdf",
-        "url": "https://example.com/uploads/manual_10010.pdf",
-        "type": "application/pdf",
-        "size": 103400,
-        "uploadedAt": "2025-11-10T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10010.pdf",
-        "url": "https://example.com/uploads/warranty_10010.pdf",
-        "type": "application/pdf",
-        "size": 52000,
-        "uploadedAt": "2025-12-15T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "30",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10011,
     "number": "PN-0011",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-2",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1011",
     "serial": "SN-2011",
     "purchaseDate": "2023-12-11T23:00:00.000Z",
     "installedDate": "2024-12-11T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 360,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10011.pdf",
-        "url": "https://example.com/uploads/manual_10011.pdf",
-        "type": "application/pdf",
-        "size": 103500,
-        "uploadedAt": "2025-12-11T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10011.pdf",
-        "url": "https://example.com/uploads/warranty_10011.pdf",
-        "type": "application/pdf",
-        "size": 52080,
-        "uploadedAt": "2025-01-16T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "31",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10012,
     "number": "PN-0012",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-3",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1012",
     "serial": "SN-2012",
     "purchaseDate": "2023-01-12T23:00:00.000Z",
     "installedDate": "2024-01-12T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 370,
     "currency": "USD",
-    "linkedAssets": [
-      "0003",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10012.pdf",
-        "url": "https://example.com/uploads/manual_10012.pdf",
-        "type": "application/pdf",
-        "size": 103600,
-        "uploadedAt": "2025-01-12T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10012.pdf",
-        "url": "https://example.com/uploads/warranty_10012.pdf",
-        "type": "application/pdf",
-        "size": 52160,
-        "uploadedAt": "2025-02-17T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "32",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10013,
     "number": "PN-0013",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-4",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1013",
     "serial": "SN-2013",
     "purchaseDate": "2023-02-13T23:00:00.000Z",
     "installedDate": "2024-02-13T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 380,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10013.pdf",
-        "url": "https://example.com/uploads/manual_10013.pdf",
-        "type": "application/pdf",
-        "size": 103700,
-        "uploadedAt": "2025-02-13T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10013.pdf",
-        "url": "https://example.com/uploads/warranty_10013.pdf",
-        "type": "application/pdf",
-        "size": 52240,
-        "uploadedAt": "2025-03-18T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "33",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10014,
     "number": "PN-0014",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-5",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1014",
     "serial": "SN-2014",
     "purchaseDate": "2023-03-14T23:00:00.000Z",
     "installedDate": "2024-03-14T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 390,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10014.pdf",
-        "url": "https://example.com/uploads/manual_10014.pdf",
-        "type": "application/pdf",
-        "size": 103800,
-        "uploadedAt": "2025-03-14T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10014.pdf",
-        "url": "https://example.com/uploads/warranty_10014.pdf",
-        "type": "application/pdf",
-        "size": 52320,
-        "uploadedAt": "2025-04-19T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "34",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10015,
@@ -771,50 +461,24 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-6",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1015",
     "serial": "SN-2015",
     "purchaseDate": "2023-04-15T23:00:00.000Z",
     "installedDate": "2024-04-15T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 400,
     "currency": "USD",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10015.pdf",
-        "url": "https://example.com/uploads/manual_10015.pdf",
-        "type": "application/pdf",
-        "size": 103900,
-        "uploadedAt": "2025-04-15T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10015.pdf",
-        "url": "https://example.com/uploads/warranty_10015.pdf",
-        "type": "application/pdf",
-        "size": 52400,
-        "uploadedAt": "2025-05-20T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "35",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10016,
@@ -825,541 +489,276 @@
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-7",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1016",
     "serial": "SN-2016",
     "purchaseDate": "2023-05-16T23:00:00.000Z",
     "installedDate": "2024-05-16T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 410,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10016.pdf",
-        "url": "https://example.com/uploads/manual_10016.pdf",
-        "type": "application/pdf",
-        "size": 104000,
-        "uploadedAt": "2025-05-16T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10016.pdf",
-        "url": "https://example.com/uploads/warranty_10016.pdf",
-        "type": "application/pdf",
-        "size": 52480,
-        "uploadedAt": "2025-06-21T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "36",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10017,
     "number": "PN-0017",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-8",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1017",
     "serial": "SN-2017",
     "purchaseDate": "2023-06-17T23:00:00.000Z",
     "installedDate": "2024-06-17T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 420,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10017.pdf",
-        "url": "https://example.com/uploads/manual_10017.pdf",
-        "type": "application/pdf",
-        "size": 104100,
-        "uploadedAt": "2025-06-17T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10017.pdf",
-        "url": "https://example.com/uploads/warranty_10017.pdf",
-        "type": "application/pdf",
-        "size": 52560,
-        "uploadedAt": "2025-07-22T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "37",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10018,
     "number": "PN-0018",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-9",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1018",
     "serial": "SN-2018",
     "purchaseDate": "2023-07-18T23:00:00.000Z",
     "installedDate": "2024-07-18T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 430,
     "currency": "USD",
-    "linkedAssets": [
-      "0004",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10018.pdf",
-        "url": "https://example.com/uploads/manual_10018.pdf",
-        "type": "application/pdf",
-        "size": 104200,
-        "uploadedAt": "2025-07-18T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10018.pdf",
-        "url": "https://example.com/uploads/warranty_10018.pdf",
-        "type": "application/pdf",
-        "size": 52640,
-        "uploadedAt": "2025-08-23T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "38",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10019,
     "number": "PN-0019",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-10",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1019",
     "serial": "SN-2019",
     "purchaseDate": "2023-08-19T23:00:00.000Z",
     "installedDate": "2024-08-19T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 440,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10019.pdf",
-        "url": "https://example.com/uploads/manual_10019.pdf",
-        "type": "application/pdf",
-        "size": 104300,
-        "uploadedAt": "2025-08-19T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10019.pdf",
-        "url": "https://example.com/uploads/warranty_10019.pdf",
-        "type": "application/pdf",
-        "size": 52720,
-        "uploadedAt": "2025-09-24T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "39",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10020,
     "number": "PN-0020",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-1",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1020",
     "serial": "SN-2020",
     "purchaseDate": "2023-09-20T23:00:00.000Z",
     "installedDate": "2024-09-20T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 450,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10020.pdf",
-        "url": "https://example.com/uploads/manual_10020.pdf",
-        "type": "application/pdf",
-        "size": 104400,
-        "uploadedAt": "2025-09-20T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10020.pdf",
-        "url": "https://example.com/uploads/warranty_10020.pdf",
-        "type": "application/pdf",
-        "size": 52800,
-        "uploadedAt": "2025-10-25T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "40",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10021,
     "number": "PN-0021",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-2",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1021",
     "serial": "SN-2021",
     "purchaseDate": "2023-10-21T23:00:00.000Z",
     "installedDate": "2024-10-21T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 460,
     "currency": "USD",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10021.pdf",
-        "url": "https://example.com/uploads/manual_10021.pdf",
-        "type": "application/pdf",
-        "size": 104500,
-        "uploadedAt": "2025-10-21T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10021.pdf",
-        "url": "https://example.com/uploads/warranty_10021.pdf",
-        "type": "application/pdf",
-        "size": 52880,
-        "uploadedAt": "2025-11-26T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "41",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10022,
     "number": "PN-0022",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-3",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1022",
     "serial": "SN-2022",
     "purchaseDate": "2023-11-22T23:00:00.000Z",
     "installedDate": "2024-11-22T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 470,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10022.pdf",
-        "url": "https://example.com/uploads/manual_10022.pdf",
-        "type": "application/pdf",
-        "size": 104600,
-        "uploadedAt": "2025-11-22T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10022.pdf",
-        "url": "https://example.com/uploads/warranty_10022.pdf",
-        "type": "application/pdf",
-        "size": 52960,
-        "uploadedAt": "2025-12-27T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "42",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10023,
     "number": "PN-0023",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-4",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1023",
     "serial": "SN-2023",
     "purchaseDate": "2023-12-23T23:00:00.000Z",
     "installedDate": "2024-12-23T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 480,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10023.pdf",
-        "url": "https://example.com/uploads/manual_10023.pdf",
-        "type": "application/pdf",
-        "size": 104700,
-        "uploadedAt": "2025-12-23T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10023.pdf",
-        "url": "https://example.com/uploads/warranty_10023.pdf",
-        "type": "application/pdf",
-        "size": 53040,
-        "uploadedAt": "2024-12-31T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "43",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10024,
     "number": "PN-0024",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-5",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1024",
     "serial": "SN-2024",
     "purchaseDate": "2023-01-24T23:00:00.000Z",
     "installedDate": "2024-01-24T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 490,
     "currency": "USD",
-    "linkedAssets": [
-      "0005",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10024.pdf",
-        "url": "https://example.com/uploads/manual_10024.pdf",
-        "type": "application/pdf",
-        "size": 104800,
-        "uploadedAt": "2025-01-24T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10024.pdf",
-        "url": "https://example.com/uploads/warranty_10024.pdf",
-        "type": "application/pdf",
-        "size": 53120,
-        "uploadedAt": "2025-02-01T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "44",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10025,
     "number": "PN-0025",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-6",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1025",
     "serial": "SN-2025",
     "purchaseDate": "2023-02-25T23:00:00.000Z",
     "installedDate": "2024-02-25T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 500,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10025.pdf",
-        "url": "https://example.com/uploads/manual_10025.pdf",
-        "type": "application/pdf",
-        "size": 104900,
-        "uploadedAt": "2025-02-25T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10025.pdf",
-        "url": "https://example.com/uploads/warranty_10025.pdf",
-        "type": "application/pdf",
-        "size": 53200,
-        "uploadedAt": "2025-03-02T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "45",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10026,
@@ -1370,214 +769,108 @@
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-7",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1026",
     "serial": "SN-2026",
     "purchaseDate": "2023-03-26T23:00:00.000Z",
     "installedDate": "2024-03-26T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 510,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10026.pdf",
-        "url": "https://example.com/uploads/manual_10026.pdf",
-        "type": "application/pdf",
-        "size": 105000,
-        "uploadedAt": "2025-03-26T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10026.pdf",
-        "url": "https://example.com/uploads/warranty_10026.pdf",
-        "type": "application/pdf",
-        "size": 53280,
-        "uploadedAt": "2025-04-03T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "46",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10027,
     "number": "PN-0027",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-8",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1027",
     "serial": "SN-2027",
     "purchaseDate": "2023-04-27T23:00:00.000Z",
     "installedDate": "2024-04-27T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 520,
     "currency": "USD",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10027.pdf",
-        "url": "https://example.com/uploads/manual_10027.pdf",
-        "type": "application/pdf",
-        "size": 105100,
-        "uploadedAt": "2025-04-27T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10027.pdf",
-        "url": "https://example.com/uploads/warranty_10027.pdf",
-        "type": "application/pdf",
-        "size": 53360,
-        "uploadedAt": "2025-05-04T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "47",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10028,
     "number": "PN-0028",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-9",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1028",
     "serial": "SN-2028",
     "purchaseDate": "2023-04-30T23:00:00.000Z",
     "installedDate": "2024-04-30T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 530,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10028.pdf",
-        "url": "https://example.com/uploads/manual_10028.pdf",
-        "type": "application/pdf",
-        "size": 105200,
-        "uploadedAt": "2025-04-30T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10028.pdf",
-        "url": "https://example.com/uploads/warranty_10028.pdf",
-        "type": "application/pdf",
-        "size": 53440,
-        "uploadedAt": "2025-06-05T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "48",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10029,
     "number": "PN-0029",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-10",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1029",
     "serial": "SN-2029",
     "purchaseDate": "2023-06-01T23:00:00.000Z",
     "installedDate": "2024-06-01T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 540,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10029.pdf",
-        "url": "https://example.com/uploads/manual_10029.pdf",
-        "type": "application/pdf",
-        "size": 105300,
-        "uploadedAt": "2025-06-01T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10029.pdf",
-        "url": "https://example.com/uploads/warranty_10029.pdf",
-        "type": "application/pdf",
-        "size": 53520,
-        "uploadedAt": "2025-07-06T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "49",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10030,
@@ -1588,814 +881,416 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-1",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1030",
     "serial": "SN-2030",
     "purchaseDate": "2023-07-02T23:00:00.000Z",
     "installedDate": "2024-07-02T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 550,
     "currency": "USD",
-    "linkedAssets": [
-      "0001",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10030.pdf",
-        "url": "https://example.com/uploads/manual_10030.pdf",
-        "type": "application/pdf",
-        "size": 105400,
-        "uploadedAt": "2025-07-02T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10030.pdf",
-        "url": "https://example.com/uploads/warranty_10030.pdf",
-        "type": "application/pdf",
-        "size": 53600,
-        "uploadedAt": "2025-08-07T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "50",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10031,
     "number": "PN-0031",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-2",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1031",
     "serial": "SN-2031",
     "purchaseDate": "2023-08-03T23:00:00.000Z",
     "installedDate": "2024-08-03T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 560,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10031.pdf",
-        "url": "https://example.com/uploads/manual_10031.pdf",
-        "type": "application/pdf",
-        "size": 105500,
-        "uploadedAt": "2025-08-03T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10031.pdf",
-        "url": "https://example.com/uploads/warranty_10031.pdf",
-        "type": "application/pdf",
-        "size": 53680,
-        "uploadedAt": "2025-09-08T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "51",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10032,
     "number": "PN-0032",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-3",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1032",
     "serial": "SN-2032",
     "purchaseDate": "2023-09-04T23:00:00.000Z",
     "installedDate": "2024-09-04T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 570,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10032.pdf",
-        "url": "https://example.com/uploads/manual_10032.pdf",
-        "type": "application/pdf",
-        "size": 105600,
-        "uploadedAt": "2025-09-04T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10032.pdf",
-        "url": "https://example.com/uploads/warranty_10032.pdf",
-        "type": "application/pdf",
-        "size": 53760,
-        "uploadedAt": "2025-10-09T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "52",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10033,
     "number": "PN-0033",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-4",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1033",
     "serial": "SN-2033",
     "purchaseDate": "2023-10-05T23:00:00.000Z",
     "installedDate": "2024-10-05T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 580,
     "currency": "USD",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10033.pdf",
-        "url": "https://example.com/uploads/manual_10033.pdf",
-        "type": "application/pdf",
-        "size": 105700,
-        "uploadedAt": "2025-10-05T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10033.pdf",
-        "url": "https://example.com/uploads/warranty_10033.pdf",
-        "type": "application/pdf",
-        "size": 53840,
-        "uploadedAt": "2025-11-10T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "53",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10034,
     "number": "PN-0034",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-5",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1034",
     "serial": "SN-2034",
     "purchaseDate": "2023-11-06T23:00:00.000Z",
     "installedDate": "2024-11-06T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 590,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10034.pdf",
-        "url": "https://example.com/uploads/manual_10034.pdf",
-        "type": "application/pdf",
-        "size": 105800,
-        "uploadedAt": "2025-11-06T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10034.pdf",
-        "url": "https://example.com/uploads/warranty_10034.pdf",
-        "type": "application/pdf",
-        "size": 53920,
-        "uploadedAt": "2025-12-11T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "54",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10035,
     "number": "PN-0035",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-6",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1035",
     "serial": "SN-2035",
     "purchaseDate": "2023-12-07T23:00:00.000Z",
     "installedDate": "2024-12-07T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 600,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10035.pdf",
-        "url": "https://example.com/uploads/manual_10035.pdf",
-        "type": "application/pdf",
-        "size": 105900,
-        "uploadedAt": "2025-12-07T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10035.pdf",
-        "url": "https://example.com/uploads/warranty_10035.pdf",
-        "type": "application/pdf",
-        "size": 54000,
-        "uploadedAt": "2025-01-12T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "55",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10036,
     "number": "PN-0036",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-7",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1036",
     "serial": "SN-2036",
     "purchaseDate": "2023-01-08T23:00:00.000Z",
     "installedDate": "2024-01-08T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 610,
     "currency": "USD",
-    "linkedAssets": [
-      "0002",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10036.pdf",
-        "url": "https://example.com/uploads/manual_10036.pdf",
-        "type": "application/pdf",
-        "size": 106000,
-        "uploadedAt": "2025-01-08T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10036.pdf",
-        "url": "https://example.com/uploads/warranty_10036.pdf",
-        "type": "application/pdf",
-        "size": 54080,
-        "uploadedAt": "2025-02-13T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "56",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10037,
     "number": "PN-0037",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-8",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1037",
     "serial": "SN-2037",
     "purchaseDate": "2023-02-09T23:00:00.000Z",
     "installedDate": "2024-02-09T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 620,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10037.pdf",
-        "url": "https://example.com/uploads/manual_10037.pdf",
-        "type": "application/pdf",
-        "size": 106100,
-        "uploadedAt": "2025-02-09T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10037.pdf",
-        "url": "https://example.com/uploads/warranty_10037.pdf",
-        "type": "application/pdf",
-        "size": 54160,
-        "uploadedAt": "2025-03-14T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "57",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10038,
     "number": "PN-0038",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-9",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1038",
     "serial": "SN-2038",
     "purchaseDate": "2023-03-10T23:00:00.000Z",
     "installedDate": "2024-03-10T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 630,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10038.pdf",
-        "url": "https://example.com/uploads/manual_10038.pdf",
-        "type": "application/pdf",
-        "size": 106200,
-        "uploadedAt": "2025-03-10T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10038.pdf",
-        "url": "https://example.com/uploads/warranty_10038.pdf",
-        "type": "application/pdf",
-        "size": 54240,
-        "uploadedAt": "2025-04-15T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "58",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10039,
     "number": "PN-0039",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-10",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1039",
     "serial": "SN-2039",
     "purchaseDate": "2023-04-11T23:00:00.000Z",
     "installedDate": "2024-04-11T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 640,
     "currency": "USD",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10039.pdf",
-        "url": "https://example.com/uploads/manual_10039.pdf",
-        "type": "application/pdf",
-        "size": 106300,
-        "uploadedAt": "2025-04-11T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10039.pdf",
-        "url": "https://example.com/uploads/warranty_10039.pdf",
-        "type": "application/pdf",
-        "size": 54320,
-        "uploadedAt": "2025-05-16T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "59",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.652Z"
   },
   {
     "id": 10040,
     "number": "PN-0040",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-1",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1040",
     "serial": "SN-2040",
     "purchaseDate": "2023-05-12T23:00:00.000Z",
     "installedDate": "2024-05-12T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 650,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10040.pdf",
-        "url": "https://example.com/uploads/manual_10040.pdf",
-        "type": "application/pdf",
-        "size": 106400,
-        "uploadedAt": "2025-05-12T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10040.pdf",
-        "url": "https://example.com/uploads/warranty_10040.pdf",
-        "type": "application/pdf",
-        "size": 54400,
-        "uploadedAt": "2025-06-17T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "60",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10041,
     "number": "PN-0041",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-2",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1041",
     "serial": "SN-2041",
     "purchaseDate": "2023-06-13T23:00:00.000Z",
     "installedDate": "2024-06-13T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 660,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10041.pdf",
-        "url": "https://example.com/uploads/manual_10041.pdf",
-        "type": "application/pdf",
-        "size": 106500,
-        "uploadedAt": "2025-06-13T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10041.pdf",
-        "url": "https://example.com/uploads/warranty_10041.pdf",
-        "type": "application/pdf",
-        "size": 54480,
-        "uploadedAt": "2025-07-18T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "61",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10042,
     "number": "PN-0042",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-3",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1042",
     "serial": "SN-2042",
     "purchaseDate": "2023-07-14T23:00:00.000Z",
     "installedDate": "2024-07-14T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 670,
     "currency": "USD",
-    "linkedAssets": [
-      "0003",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10042.pdf",
-        "url": "https://example.com/uploads/manual_10042.pdf",
-        "type": "application/pdf",
-        "size": 106600,
-        "uploadedAt": "2025-07-14T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10042.pdf",
-        "url": "https://example.com/uploads/warranty_10042.pdf",
-        "type": "application/pdf",
-        "size": 54560,
-        "uploadedAt": "2025-08-19T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "62",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10043,
     "number": "PN-0043",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-4",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1043",
     "serial": "SN-2043",
     "purchaseDate": "2023-08-15T23:00:00.000Z",
     "installedDate": "2024-08-15T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 680,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10043.pdf",
-        "url": "https://example.com/uploads/manual_10043.pdf",
-        "type": "application/pdf",
-        "size": 106700,
-        "uploadedAt": "2025-08-15T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10043.pdf",
-        "url": "https://example.com/uploads/warranty_10043.pdf",
-        "type": "application/pdf",
-        "size": 54640,
-        "uploadedAt": "2025-09-20T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "63",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10044,
     "number": "PN-0044",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-5",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1044",
     "serial": "SN-2044",
     "purchaseDate": "2023-09-16T23:00:00.000Z",
     "installedDate": "2024-09-16T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 690,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10044.pdf",
-        "url": "https://example.com/uploads/manual_10044.pdf",
-        "type": "application/pdf",
-        "size": 106800,
-        "uploadedAt": "2025-09-16T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10044.pdf",
-        "url": "https://example.com/uploads/warranty_10044.pdf",
-        "type": "application/pdf",
-        "size": 54720,
-        "uploadedAt": "2025-10-21T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "64",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10045,
@@ -2406,50 +1301,24 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-6",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1045",
     "serial": "SN-2045",
     "purchaseDate": "2023-10-17T23:00:00.000Z",
     "installedDate": "2024-10-17T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 700,
     "currency": "USD",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10045.pdf",
-        "url": "https://example.com/uploads/manual_10045.pdf",
-        "type": "application/pdf",
-        "size": 106900,
-        "uploadedAt": "2025-10-17T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10045.pdf",
-        "url": "https://example.com/uploads/warranty_10045.pdf",
-        "type": "application/pdf",
-        "size": 54800,
-        "uploadedAt": "2025-11-22T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "65",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10046,
@@ -2460,541 +1329,276 @@
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-7",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1046",
     "serial": "SN-2046",
     "purchaseDate": "2023-11-18T23:00:00.000Z",
     "installedDate": "2024-11-18T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 710,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10046.pdf",
-        "url": "https://example.com/uploads/manual_10046.pdf",
-        "type": "application/pdf",
-        "size": 107000,
-        "uploadedAt": "2025-11-18T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10046.pdf",
-        "url": "https://example.com/uploads/warranty_10046.pdf",
-        "type": "application/pdf",
-        "size": 54880,
-        "uploadedAt": "2025-12-23T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "66",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10047,
     "number": "PN-0047",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-8",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1047",
     "serial": "SN-2047",
     "purchaseDate": "2023-12-19T23:00:00.000Z",
     "installedDate": "2024-12-19T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 720,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10047.pdf",
-        "url": "https://example.com/uploads/manual_10047.pdf",
-        "type": "application/pdf",
-        "size": 107100,
-        "uploadedAt": "2025-12-19T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10047.pdf",
-        "url": "https://example.com/uploads/warranty_10047.pdf",
-        "type": "application/pdf",
-        "size": 54960,
-        "uploadedAt": "2025-01-24T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "67",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10048,
     "number": "PN-0048",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-9",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1048",
     "serial": "SN-2048",
     "purchaseDate": "2023-01-20T23:00:00.000Z",
     "installedDate": "2024-01-20T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 730,
     "currency": "USD",
-    "linkedAssets": [
-      "0004",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10048.pdf",
-        "url": "https://example.com/uploads/manual_10048.pdf",
-        "type": "application/pdf",
-        "size": 107200,
-        "uploadedAt": "2025-01-20T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10048.pdf",
-        "url": "https://example.com/uploads/warranty_10048.pdf",
-        "type": "application/pdf",
-        "size": 55040,
-        "uploadedAt": "2025-02-25T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "68",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10049,
     "number": "PN-0049",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-10",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1049",
     "serial": "SN-2049",
     "purchaseDate": "2023-02-21T23:00:00.000Z",
     "installedDate": "2024-02-21T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 740,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10049.pdf",
-        "url": "https://example.com/uploads/manual_10049.pdf",
-        "type": "application/pdf",
-        "size": 107300,
-        "uploadedAt": "2025-02-21T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10049.pdf",
-        "url": "https://example.com/uploads/warranty_10049.pdf",
-        "type": "application/pdf",
-        "size": 55120,
-        "uploadedAt": "2025-03-26T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "69",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10050,
     "number": "PN-0050",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-1",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1050",
     "serial": "SN-2050",
     "purchaseDate": "2023-03-22T23:00:00.000Z",
     "installedDate": "2024-03-22T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 750,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10050.pdf",
-        "url": "https://example.com/uploads/manual_10050.pdf",
-        "type": "application/pdf",
-        "size": 107400,
-        "uploadedAt": "2025-03-22T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10050.pdf",
-        "url": "https://example.com/uploads/warranty_10050.pdf",
-        "type": "application/pdf",
-        "size": 55200,
-        "uploadedAt": "2025-04-27T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "70",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10051,
     "number": "PN-0051",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-2",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1051",
     "serial": "SN-2051",
     "purchaseDate": "2023-04-23T23:00:00.000Z",
     "installedDate": "2024-04-23T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 760,
     "currency": "USD",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10051.pdf",
-        "url": "https://example.com/uploads/manual_10051.pdf",
-        "type": "application/pdf",
-        "size": 107500,
-        "uploadedAt": "2025-04-23T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10051.pdf",
-        "url": "https://example.com/uploads/warranty_10051.pdf",
-        "type": "application/pdf",
-        "size": 55280,
-        "uploadedAt": "2025-04-30T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "71",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10052,
     "number": "PN-0052",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-3",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1052",
     "serial": "SN-2052",
     "purchaseDate": "2023-05-24T23:00:00.000Z",
     "installedDate": "2024-05-24T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 770,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10052.pdf",
-        "url": "https://example.com/uploads/manual_10052.pdf",
-        "type": "application/pdf",
-        "size": 107600,
-        "uploadedAt": "2025-05-24T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10052.pdf",
-        "url": "https://example.com/uploads/warranty_10052.pdf",
-        "type": "application/pdf",
-        "size": 55360,
-        "uploadedAt": "2025-06-01T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "72",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10053,
     "number": "PN-0053",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-4",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1053",
     "serial": "SN-2053",
     "purchaseDate": "2023-06-25T23:00:00.000Z",
     "installedDate": "2024-06-25T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 780,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10053.pdf",
-        "url": "https://example.com/uploads/manual_10053.pdf",
-        "type": "application/pdf",
-        "size": 107700,
-        "uploadedAt": "2025-06-25T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10053.pdf",
-        "url": "https://example.com/uploads/warranty_10053.pdf",
-        "type": "application/pdf",
-        "size": 55440,
-        "uploadedAt": "2025-07-02T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "73",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10054,
     "number": "PN-0054",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-5",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1054",
     "serial": "SN-2054",
     "purchaseDate": "2023-07-26T23:00:00.000Z",
     "installedDate": "2024-07-26T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 790,
     "currency": "USD",
-    "linkedAssets": [
-      "0005",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10054.pdf",
-        "url": "https://example.com/uploads/manual_10054.pdf",
-        "type": "application/pdf",
-        "size": 107800,
-        "uploadedAt": "2025-07-26T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10054.pdf",
-        "url": "https://example.com/uploads/warranty_10054.pdf",
-        "type": "application/pdf",
-        "size": 55520,
-        "uploadedAt": "2025-08-03T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "74",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10055,
     "number": "PN-0055",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-6",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1055",
     "serial": "SN-2055",
     "purchaseDate": "2023-08-27T23:00:00.000Z",
     "installedDate": "2024-08-27T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 800,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10055.pdf",
-        "url": "https://example.com/uploads/manual_10055.pdf",
-        "type": "application/pdf",
-        "size": 107900,
-        "uploadedAt": "2025-08-27T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10055.pdf",
-        "url": "https://example.com/uploads/warranty_10055.pdf",
-        "type": "application/pdf",
-        "size": 55600,
-        "uploadedAt": "2025-09-04T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "75",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10056,
@@ -3005,214 +1609,108 @@
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-7",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1056",
     "serial": "SN-2056",
     "purchaseDate": "2023-08-31T23:00:00.000Z",
     "installedDate": "2024-08-31T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 810,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10056.pdf",
-        "url": "https://example.com/uploads/manual_10056.pdf",
-        "type": "application/pdf",
-        "size": 108000,
-        "uploadedAt": "2025-08-31T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10056.pdf",
-        "url": "https://example.com/uploads/warranty_10056.pdf",
-        "type": "application/pdf",
-        "size": 55680,
-        "uploadedAt": "2025-10-05T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "76",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10057,
     "number": "PN-0057",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-8",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1057",
     "serial": "SN-2057",
     "purchaseDate": "2023-10-01T23:00:00.000Z",
     "installedDate": "2024-10-01T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 820,
     "currency": "USD",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10057.pdf",
-        "url": "https://example.com/uploads/manual_10057.pdf",
-        "type": "application/pdf",
-        "size": 108100,
-        "uploadedAt": "2025-10-01T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10057.pdf",
-        "url": "https://example.com/uploads/warranty_10057.pdf",
-        "type": "application/pdf",
-        "size": 55760,
-        "uploadedAt": "2025-11-06T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "77",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10058,
     "number": "PN-0058",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-9",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1058",
     "serial": "SN-2058",
     "purchaseDate": "2023-11-02T23:00:00.000Z",
     "installedDate": "2024-11-02T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 830,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10058.pdf",
-        "url": "https://example.com/uploads/manual_10058.pdf",
-        "type": "application/pdf",
-        "size": 108200,
-        "uploadedAt": "2025-11-02T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10058.pdf",
-        "url": "https://example.com/uploads/warranty_10058.pdf",
-        "type": "application/pdf",
-        "size": 55840,
-        "uploadedAt": "2025-12-07T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "78",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10059,
     "number": "PN-0059",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-10",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1059",
     "serial": "SN-2059",
     "purchaseDate": "2023-12-03T23:00:00.000Z",
     "installedDate": "2024-12-03T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 840,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10059.pdf",
-        "url": "https://example.com/uploads/manual_10059.pdf",
-        "type": "application/pdf",
-        "size": 108300,
-        "uploadedAt": "2025-12-03T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10059.pdf",
-        "url": "https://example.com/uploads/warranty_10059.pdf",
-        "type": "application/pdf",
-        "size": 55920,
-        "uploadedAt": "2025-01-08T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "79",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10060,
@@ -3223,814 +1721,416 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-1",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1060",
     "serial": "SN-2060",
     "purchaseDate": "2023-01-04T23:00:00.000Z",
     "installedDate": "2024-01-04T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 850,
     "currency": "USD",
-    "linkedAssets": [
-      "0001",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10060.pdf",
-        "url": "https://example.com/uploads/manual_10060.pdf",
-        "type": "application/pdf",
-        "size": 108400,
-        "uploadedAt": "2025-01-04T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10060.pdf",
-        "url": "https://example.com/uploads/warranty_10060.pdf",
-        "type": "application/pdf",
-        "size": 56000,
-        "uploadedAt": "2025-02-09T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "80",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10061,
     "number": "PN-0061",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-2",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1061",
     "serial": "SN-2061",
     "purchaseDate": "2023-02-05T23:00:00.000Z",
     "installedDate": "2024-02-05T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 860,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10061.pdf",
-        "url": "https://example.com/uploads/manual_10061.pdf",
-        "type": "application/pdf",
-        "size": 108500,
-        "uploadedAt": "2025-02-05T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10061.pdf",
-        "url": "https://example.com/uploads/warranty_10061.pdf",
-        "type": "application/pdf",
-        "size": 56080,
-        "uploadedAt": "2025-03-10T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "81",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10062,
     "number": "PN-0062",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-3",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1062",
     "serial": "SN-2062",
     "purchaseDate": "2023-03-06T23:00:00.000Z",
     "installedDate": "2024-03-06T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 870,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10062.pdf",
-        "url": "https://example.com/uploads/manual_10062.pdf",
-        "type": "application/pdf",
-        "size": 108600,
-        "uploadedAt": "2025-03-06T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10062.pdf",
-        "url": "https://example.com/uploads/warranty_10062.pdf",
-        "type": "application/pdf",
-        "size": 56160,
-        "uploadedAt": "2025-04-11T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "82",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10063,
     "number": "PN-0063",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-4",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1063",
     "serial": "SN-2063",
     "purchaseDate": "2023-04-07T23:00:00.000Z",
     "installedDate": "2024-04-07T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 880,
     "currency": "USD",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10063.pdf",
-        "url": "https://example.com/uploads/manual_10063.pdf",
-        "type": "application/pdf",
-        "size": 108700,
-        "uploadedAt": "2025-04-07T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10063.pdf",
-        "url": "https://example.com/uploads/warranty_10063.pdf",
-        "type": "application/pdf",
-        "size": 56240,
-        "uploadedAt": "2025-05-12T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "83",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10064,
     "number": "PN-0064",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-5",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1064",
     "serial": "SN-2064",
     "purchaseDate": "2023-05-08T23:00:00.000Z",
     "installedDate": "2024-05-08T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 890,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10064.pdf",
-        "url": "https://example.com/uploads/manual_10064.pdf",
-        "type": "application/pdf",
-        "size": 108800,
-        "uploadedAt": "2025-05-08T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10064.pdf",
-        "url": "https://example.com/uploads/warranty_10064.pdf",
-        "type": "application/pdf",
-        "size": 56320,
-        "uploadedAt": "2025-06-13T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "84",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10065,
     "number": "PN-0065",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-6",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1065",
     "serial": "SN-2065",
     "purchaseDate": "2023-06-09T23:00:00.000Z",
     "installedDate": "2024-06-09T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 900,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10065.pdf",
-        "url": "https://example.com/uploads/manual_10065.pdf",
-        "type": "application/pdf",
-        "size": 108900,
-        "uploadedAt": "2025-06-09T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10065.pdf",
-        "url": "https://example.com/uploads/warranty_10065.pdf",
-        "type": "application/pdf",
-        "size": 56400,
-        "uploadedAt": "2025-07-14T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "85",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10066,
     "number": "PN-0066",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-7",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1066",
     "serial": "SN-2066",
     "purchaseDate": "2023-07-10T23:00:00.000Z",
     "installedDate": "2024-07-10T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 910,
     "currency": "USD",
-    "linkedAssets": [
-      "0002",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10066.pdf",
-        "url": "https://example.com/uploads/manual_10066.pdf",
-        "type": "application/pdf",
-        "size": 109000,
-        "uploadedAt": "2025-07-10T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10066.pdf",
-        "url": "https://example.com/uploads/warranty_10066.pdf",
-        "type": "application/pdf",
-        "size": 56480,
-        "uploadedAt": "2025-08-15T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "86",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10067,
     "number": "PN-0067",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-8",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1067",
     "serial": "SN-2067",
     "purchaseDate": "2023-08-11T23:00:00.000Z",
     "installedDate": "2024-08-11T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 920,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10067.pdf",
-        "url": "https://example.com/uploads/manual_10067.pdf",
-        "type": "application/pdf",
-        "size": 109100,
-        "uploadedAt": "2025-08-11T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10067.pdf",
-        "url": "https://example.com/uploads/warranty_10067.pdf",
-        "type": "application/pdf",
-        "size": 56560,
-        "uploadedAt": "2025-09-16T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "87",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10068,
     "number": "PN-0068",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-9",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1068",
     "serial": "SN-2068",
     "purchaseDate": "2023-09-12T23:00:00.000Z",
     "installedDate": "2024-09-12T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 930,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10068.pdf",
-        "url": "https://example.com/uploads/manual_10068.pdf",
-        "type": "application/pdf",
-        "size": 109200,
-        "uploadedAt": "2025-09-12T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10068.pdf",
-        "url": "https://example.com/uploads/warranty_10068.pdf",
-        "type": "application/pdf",
-        "size": 56640,
-        "uploadedAt": "2025-10-17T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "88",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10069,
     "number": "PN-0069",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-10",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1069",
     "serial": "SN-2069",
     "purchaseDate": "2023-10-13T23:00:00.000Z",
     "installedDate": "2024-10-13T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 940,
     "currency": "USD",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10069.pdf",
-        "url": "https://example.com/uploads/manual_10069.pdf",
-        "type": "application/pdf",
-        "size": 109300,
-        "uploadedAt": "2025-10-13T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10069.pdf",
-        "url": "https://example.com/uploads/warranty_10069.pdf",
-        "type": "application/pdf",
-        "size": 56720,
-        "uploadedAt": "2025-11-18T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "89",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10070,
     "number": "PN-0070",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-1",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1070",
     "serial": "SN-2070",
     "purchaseDate": "2023-11-14T23:00:00.000Z",
     "installedDate": "2024-11-14T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 950,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10070.pdf",
-        "url": "https://example.com/uploads/manual_10070.pdf",
-        "type": "application/pdf",
-        "size": 109400,
-        "uploadedAt": "2025-11-14T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10070.pdf",
-        "url": "https://example.com/uploads/warranty_10070.pdf",
-        "type": "application/pdf",
-        "size": 56800,
-        "uploadedAt": "2025-12-19T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "90",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10071,
     "number": "PN-0071",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-2",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1071",
     "serial": "SN-2071",
     "purchaseDate": "2023-12-15T23:00:00.000Z",
     "installedDate": "2024-12-15T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 960,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10071.pdf",
-        "url": "https://example.com/uploads/manual_10071.pdf",
-        "type": "application/pdf",
-        "size": 109500,
-        "uploadedAt": "2025-12-15T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10071.pdf",
-        "url": "https://example.com/uploads/warranty_10071.pdf",
-        "type": "application/pdf",
-        "size": 56880,
-        "uploadedAt": "2025-01-20T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "91",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10072,
     "number": "PN-0072",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-3",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1072",
     "serial": "SN-2072",
     "purchaseDate": "2023-01-16T23:00:00.000Z",
     "installedDate": "2024-01-16T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 970,
     "currency": "USD",
-    "linkedAssets": [
-      "0003",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10072.pdf",
-        "url": "https://example.com/uploads/manual_10072.pdf",
-        "type": "application/pdf",
-        "size": 109600,
-        "uploadedAt": "2025-01-16T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10072.pdf",
-        "url": "https://example.com/uploads/warranty_10072.pdf",
-        "type": "application/pdf",
-        "size": 56960,
-        "uploadedAt": "2025-02-21T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "92",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10073,
     "number": "PN-0073",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-4",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1073",
     "serial": "SN-2073",
     "purchaseDate": "2023-02-17T23:00:00.000Z",
     "installedDate": "2024-02-17T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 980,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10073.pdf",
-        "url": "https://example.com/uploads/manual_10073.pdf",
-        "type": "application/pdf",
-        "size": 109700,
-        "uploadedAt": "2025-02-17T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10073.pdf",
-        "url": "https://example.com/uploads/warranty_10073.pdf",
-        "type": "application/pdf",
-        "size": 57040,
-        "uploadedAt": "2025-03-22T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "93",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10074,
     "number": "PN-0074",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-5",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1074",
     "serial": "SN-2074",
     "purchaseDate": "2023-03-18T23:00:00.000Z",
     "installedDate": "2024-03-18T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 990,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10074.pdf",
-        "url": "https://example.com/uploads/manual_10074.pdf",
-        "type": "application/pdf",
-        "size": 109800,
-        "uploadedAt": "2025-03-18T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10074.pdf",
-        "url": "https://example.com/uploads/warranty_10074.pdf",
-        "type": "application/pdf",
-        "size": 57120,
-        "uploadedAt": "2025-04-23T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "94",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10075,
@@ -4041,50 +2141,24 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-6",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1075",
     "serial": "SN-2075",
     "purchaseDate": "2023-04-19T23:00:00.000Z",
     "installedDate": "2024-04-19T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1000,
     "currency": "USD",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10075.pdf",
-        "url": "https://example.com/uploads/manual_10075.pdf",
-        "type": "application/pdf",
-        "size": 109900,
-        "uploadedAt": "2025-04-19T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10075.pdf",
-        "url": "https://example.com/uploads/warranty_10075.pdf",
-        "type": "application/pdf",
-        "size": 57200,
-        "uploadedAt": "2025-05-24T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "95",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10076,
@@ -4095,541 +2169,276 @@
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-7",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1076",
     "serial": "SN-2076",
     "purchaseDate": "2023-05-20T23:00:00.000Z",
     "installedDate": "2024-05-20T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1010,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10076.pdf",
-        "url": "https://example.com/uploads/manual_10076.pdf",
-        "type": "application/pdf",
-        "size": 110000,
-        "uploadedAt": "2025-05-20T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10076.pdf",
-        "url": "https://example.com/uploads/warranty_10076.pdf",
-        "type": "application/pdf",
-        "size": 57280,
-        "uploadedAt": "2025-06-25T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "96",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10077,
     "number": "PN-0077",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-8",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1077",
     "serial": "SN-2077",
     "purchaseDate": "2023-06-21T23:00:00.000Z",
     "installedDate": "2024-06-21T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1020,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10077.pdf",
-        "url": "https://example.com/uploads/manual_10077.pdf",
-        "type": "application/pdf",
-        "size": 110100,
-        "uploadedAt": "2025-06-21T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10077.pdf",
-        "url": "https://example.com/uploads/warranty_10077.pdf",
-        "type": "application/pdf",
-        "size": 57360,
-        "uploadedAt": "2025-07-26T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "97",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10078,
     "number": "PN-0078",
     "name": "Seal",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-9",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1078",
     "serial": "SN-2078",
     "purchaseDate": "2023-07-22T23:00:00.000Z",
     "installedDate": "2024-07-22T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1030,
     "currency": "USD",
-    "linkedAssets": [
-      "0004",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10078.pdf",
-        "url": "https://example.com/uploads/manual_10078.pdf",
-        "type": "application/pdf",
-        "size": 110200,
-        "uploadedAt": "2025-07-22T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10078.pdf",
-        "url": "https://example.com/uploads/warranty_10078.pdf",
-        "type": "application/pdf",
-        "size": 57440,
-        "uploadedAt": "2025-08-27T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "98",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10079,
     "number": "PN-0079",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-10",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1079",
     "serial": "SN-2079",
     "purchaseDate": "2023-08-23T23:00:00.000Z",
     "installedDate": "2024-08-23T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1040,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10079.pdf",
-        "url": "https://example.com/uploads/manual_10079.pdf",
-        "type": "application/pdf",
-        "size": 110300,
-        "uploadedAt": "2025-08-23T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10079.pdf",
-        "url": "https://example.com/uploads/warranty_10079.pdf",
-        "type": "application/pdf",
-        "size": 57520,
-        "uploadedAt": "2025-08-31T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "99",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10080,
     "number": "PN-0080",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-1",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1080",
     "serial": "SN-2080",
     "purchaseDate": "2023-09-24T23:00:00.000Z",
     "installedDate": "2024-09-24T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1050,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10080.pdf",
-        "url": "https://example.com/uploads/manual_10080.pdf",
-        "type": "application/pdf",
-        "size": 110400,
-        "uploadedAt": "2025-09-24T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10080.pdf",
-        "url": "https://example.com/uploads/warranty_10080.pdf",
-        "type": "application/pdf",
-        "size": 57600,
-        "uploadedAt": "2025-10-01T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "100",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10081,
     "number": "PN-0081",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-2",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1081",
     "serial": "SN-2081",
     "purchaseDate": "2023-10-25T23:00:00.000Z",
     "installedDate": "2024-10-25T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1060,
     "currency": "USD",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10081.pdf",
-        "url": "https://example.com/uploads/manual_10081.pdf",
-        "type": "application/pdf",
-        "size": 110500,
-        "uploadedAt": "2025-10-25T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10081.pdf",
-        "url": "https://example.com/uploads/warranty_10081.pdf",
-        "type": "application/pdf",
-        "size": 57680,
-        "uploadedAt": "2025-11-02T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "101",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10082,
     "number": "PN-0082",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-3",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1082",
     "serial": "SN-2082",
     "purchaseDate": "2023-11-26T23:00:00.000Z",
     "installedDate": "2024-11-26T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1070,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10082.pdf",
-        "url": "https://example.com/uploads/manual_10082.pdf",
-        "type": "application/pdf",
-        "size": 110600,
-        "uploadedAt": "2025-11-26T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10082.pdf",
-        "url": "https://example.com/uploads/warranty_10082.pdf",
-        "type": "application/pdf",
-        "size": 57760,
-        "uploadedAt": "2025-12-03T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "102",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10083,
     "number": "PN-0083",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-4",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1083",
     "serial": "SN-2083",
     "purchaseDate": "2023-12-27T23:00:00.000Z",
     "installedDate": "2024-12-27T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1080,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10083.pdf",
-        "url": "https://example.com/uploads/manual_10083.pdf",
-        "type": "application/pdf",
-        "size": 110700,
-        "uploadedAt": "2025-12-27T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10083.pdf",
-        "url": "https://example.com/uploads/warranty_10083.pdf",
-        "type": "application/pdf",
-        "size": 57840,
-        "uploadedAt": "2025-01-04T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "103",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10084,
     "number": "PN-0084",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-5",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1084",
     "serial": "SN-2084",
     "purchaseDate": "2022-12-31T23:00:00.000Z",
     "installedDate": "2023-12-31T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1090,
     "currency": "USD",
-    "linkedAssets": [
-      "0005",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10084.pdf",
-        "url": "https://example.com/uploads/manual_10084.pdf",
-        "type": "application/pdf",
-        "size": 110800,
-        "uploadedAt": "2024-12-31T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10084.pdf",
-        "url": "https://example.com/uploads/warranty_10084.pdf",
-        "type": "application/pdf",
-        "size": 57920,
-        "uploadedAt": "2025-02-05T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "104",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10085,
     "number": "PN-0085",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-6",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1085",
     "serial": "SN-2085",
     "purchaseDate": "2023-02-01T23:00:00.000Z",
     "installedDate": "2024-02-01T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1100,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10085.pdf",
-        "url": "https://example.com/uploads/manual_10085.pdf",
-        "type": "application/pdf",
-        "size": 110900,
-        "uploadedAt": "2025-02-01T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10085.pdf",
-        "url": "https://example.com/uploads/warranty_10085.pdf",
-        "type": "application/pdf",
-        "size": 58000,
-        "uploadedAt": "2025-03-06T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "105",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10086,
@@ -4640,214 +2449,108 @@
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-7",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1086",
     "serial": "SN-2086",
     "purchaseDate": "2023-03-02T23:00:00.000Z",
     "installedDate": "2024-03-02T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1110,
     "currency": "NGN",
-    "linkedAssets": [
-      "0002",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10086.pdf",
-        "url": "https://example.com/uploads/manual_10086.pdf",
-        "type": "application/pdf",
-        "size": 111000,
-        "uploadedAt": "2025-03-02T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10086.pdf",
-        "url": "https://example.com/uploads/warranty_10086.pdf",
-        "type": "application/pdf",
-        "size": 58080,
-        "uploadedAt": "2025-04-07T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "106",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10087,
     "number": "PN-0087",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "In Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-8",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1087",
     "serial": "SN-2087",
     "purchaseDate": "2023-04-03T23:00:00.000Z",
     "installedDate": "2024-04-03T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1120,
     "currency": "USD",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10087.pdf",
-        "url": "https://example.com/uploads/manual_10087.pdf",
-        "type": "application/pdf",
-        "size": 111100,
-        "uploadedAt": "2025-04-03T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10087.pdf",
-        "url": "https://example.com/uploads/warranty_10087.pdf",
-        "type": "application/pdf",
-        "size": 58160,
-        "uploadedAt": "2025-05-08T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "107",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10088,
     "number": "PN-0088",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-9",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1088",
     "serial": "SN-2088",
     "purchaseDate": "2023-05-04T23:00:00.000Z",
     "installedDate": "2024-05-04T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1130,
     "currency": "EUR",
-    "linkedAssets": [
-      "0004",
-      "0006"
-    ],
-    "documents": [
-      {
-        "name": "manual_10088.pdf",
-        "url": "https://example.com/uploads/manual_10088.pdf",
-        "type": "application/pdf",
-        "size": 111200,
-        "uploadedAt": "2025-05-04T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10088.pdf",
-        "url": "https://example.com/uploads/warranty_10088.pdf",
-        "type": "application/pdf",
-        "size": 58240,
-        "uploadedAt": "2025-06-09T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "108",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10089,
     "number": "PN-0089",
     "name": "Bolt",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Defective",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-10",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1089",
     "serial": "SN-2089",
     "purchaseDate": "2023-06-05T23:00:00.000Z",
     "installedDate": "2024-06-05T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1140,
     "currency": "NGN",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10089.pdf",
-        "url": "https://example.com/uploads/manual_10089.pdf",
-        "type": "application/pdf",
-        "size": 111300,
-        "uploadedAt": "2025-06-05T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10089.pdf",
-        "url": "https://example.com/uploads/warranty_10089.pdf",
-        "type": "application/pdf",
-        "size": 58320,
-        "uploadedAt": "2025-07-10T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "109",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10090,
@@ -4858,595 +2561,303 @@
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-1",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1090",
     "serial": "SN-2090",
     "purchaseDate": "2023-07-06T23:00:00.000Z",
     "installedDate": "2024-07-06T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1150,
     "currency": "USD",
-    "linkedAssets": [
-      "0001",
-      "0008"
-    ],
-    "documents": [
-      {
-        "name": "manual_10090.pdf",
-        "url": "https://example.com/uploads/manual_10090.pdf",
-        "type": "application/pdf",
-        "size": 111400,
-        "uploadedAt": "2025-07-06T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10090.pdf",
-        "url": "https://example.com/uploads/warranty_10090.pdf",
-        "type": "application/pdf",
-        "size": 58400,
-        "uploadedAt": "2025-08-11T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "110",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10091,
     "number": "PN-0091",
     "name": "Filter",
     "category": "Electrical",
-    "status": "Available",
+    "status": "Low Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-2",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1091",
     "serial": "SN-2091",
     "purchaseDate": "2023-08-07T23:00:00.000Z",
     "installedDate": "2024-08-07T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1160,
     "currency": "EUR",
-    "linkedAssets": [
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10091.pdf",
-        "url": "https://example.com/uploads/manual_10091.pdf",
-        "type": "application/pdf",
-        "size": 111500,
-        "uploadedAt": "2025-08-07T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10091.pdf",
-        "url": "https://example.com/uploads/warranty_10091.pdf",
-        "type": "application/pdf",
-        "size": 58480,
-        "uploadedAt": "2025-09-12T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "111",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10092,
     "number": "PN-0092",
     "name": "Bearing",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "In Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-3",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1092",
     "serial": "SN-2092",
     "purchaseDate": "2023-09-08T23:00:00.000Z",
     "installedDate": "2024-09-08T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1170,
     "currency": "NGN",
-    "linkedAssets": [
-      "0003",
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10092.pdf",
-        "url": "https://example.com/uploads/manual_10092.pdf",
-        "type": "application/pdf",
-        "size": 111600,
-        "uploadedAt": "2025-09-08T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10092.pdf",
-        "url": "https://example.com/uploads/warranty_10092.pdf",
-        "type": "application/pdf",
-        "size": 58560,
-        "uploadedAt": "2025-10-13T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "112",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10093,
     "number": "PN-0093",
     "name": "Bolt",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Reserved",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-4",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1093",
     "serial": "SN-2093",
     "purchaseDate": "2023-10-09T23:00:00.000Z",
     "installedDate": "2024-10-09T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1180,
     "currency": "USD",
-    "linkedAssets": [
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10093.pdf",
-        "url": "https://example.com/uploads/manual_10093.pdf",
-        "type": "application/pdf",
-        "size": 111700,
-        "uploadedAt": "2025-10-09T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10093.pdf",
-        "url": "https://example.com/uploads/warranty_10093.pdf",
-        "type": "application/pdf",
-        "size": 58640,
-        "uploadedAt": "2025-11-14T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "113",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10094,
     "number": "PN-0094",
     "name": "Seal",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Defective",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-5",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1094",
     "serial": "SN-2094",
     "purchaseDate": "2023-11-10T23:00:00.000Z",
     "installedDate": "2024-11-10T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1190,
     "currency": "EUR",
-    "linkedAssets": [
-      "0005",
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10094.pdf",
-        "url": "https://example.com/uploads/manual_10094.pdf",
-        "type": "application/pdf",
-        "size": 111800,
-        "uploadedAt": "2025-11-10T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10094.pdf",
-        "url": "https://example.com/uploads/warranty_10094.pdf",
-        "type": "application/pdf",
-        "size": 58720,
-        "uploadedAt": "2025-12-15T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "114",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10095,
     "number": "PN-0095",
     "name": "Filter",
     "category": "Hydraulic",
-    "status": "Available",
+    "status": "Out of Stock",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-6",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1095",
     "serial": "SN-2095",
     "purchaseDate": "2023-12-11T23:00:00.000Z",
     "installedDate": "2024-12-11T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1200,
     "currency": "NGN",
-    "linkedAssets": [
-      "0001"
-    ],
-    "documents": [
-      {
-        "name": "manual_10095.pdf",
-        "url": "https://example.com/uploads/manual_10095.pdf",
-        "type": "application/pdf",
-        "size": 111900,
-        "uploadedAt": "2025-12-11T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10095.pdf",
-        "url": "https://example.com/uploads/warranty_10095.pdf",
-        "type": "application/pdf",
-        "size": 58800,
-        "uploadedAt": "2025-01-16T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "115",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10096,
     "number": "PN-0096",
     "name": "Bearing",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Low Stock",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-7",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1096",
     "serial": "SN-2096",
     "purchaseDate": "2023-01-12T23:00:00.000Z",
     "installedDate": "2024-01-12T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1210,
     "currency": "USD",
-    "linkedAssets": [
-      "0002",
-      "0007"
-    ],
-    "documents": [
-      {
-        "name": "manual_10096.pdf",
-        "url": "https://example.com/uploads/manual_10096.pdf",
-        "type": "application/pdf",
-        "size": 112000,
-        "uploadedAt": "2025-01-12T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10096.pdf",
-        "url": "https://example.com/uploads/warranty_10096.pdf",
-        "type": "application/pdf",
-        "size": 58880,
-        "uploadedAt": "2025-02-17T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "116",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10097,
     "number": "PN-0097",
     "name": "Bolt",
     "category": "Electrical",
-    "status": "Available",
+    "status": "In Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-8",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1097",
     "serial": "SN-2097",
     "purchaseDate": "2023-02-13T23:00:00.000Z",
     "installedDate": "2024-02-13T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 25,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1220,
     "currency": "EUR",
-    "linkedAssets": [
-      "0003"
-    ],
-    "documents": [
-      {
-        "name": "manual_10097.pdf",
-        "url": "https://example.com/uploads/manual_10097.pdf",
-        "type": "application/pdf",
-        "size": 112100,
-        "uploadedAt": "2025-02-13T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10097.pdf",
-        "url": "https://example.com/uploads/warranty_10097.pdf",
-        "type": "application/pdf",
-        "size": 58960,
-        "uploadedAt": "2025-03-18T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "117",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10098,
     "number": "PN-0098",
     "name": "Seal",
     "category": "Hydraulic",
-    "status": "Low Stock",
+    "status": "Reserved",
     "facility": "Workshop",
     "section": "Utilities",
     "shelfNumber": "S-9",
-    "location": "Warehouse",
+    "location": "Erha",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1098",
     "serial": "SN-2098",
     "purchaseDate": "2023-03-14T23:00:00.000Z",
     "installedDate": "2024-03-14T23:00:00.000Z",
+    "installedBy": "John Doe",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1230,
     "currency": "NGN",
-    "linkedAssets": [
-      "0004",
-      "0002"
-    ],
-    "documents": [
-      {
-        "name": "manual_10098.pdf",
-        "url": "https://example.com/uploads/manual_10098.pdf",
-        "type": "application/pdf",
-        "size": 112200,
-        "uploadedAt": "2025-03-14T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10098.pdf",
-        "url": "https://example.com/uploads/warranty_10098.pdf",
-        "type": "application/pdf",
-        "size": 59040,
-        "uploadedAt": "2025-04-19T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "118",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Rubber",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10099,
     "number": "PN-0099",
     "name": "Filter",
     "category": "Mechanical",
-    "status": "Out of Stock",
+    "status": "Defective",
     "facility": "Main Plant",
     "section": "Production",
     "shelfNumber": "S-10",
-    "location": "Store A",
+    "location": "Ubit",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1099",
     "serial": "SN-2099",
     "purchaseDate": "2023-04-15T23:00:00.000Z",
     "installedDate": "2024-04-15T23:00:00.000Z",
+    "installedBy": "Vendor A",
     "stockQty": 0,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1240,
     "currency": "USD",
-    "linkedAssets": [
-      "0005"
-    ],
-    "documents": [
-      {
-        "name": "manual_10099.pdf",
-        "url": "https://example.com/uploads/manual_10099.pdf",
-        "type": "application/pdf",
-        "size": 112300,
-        "uploadedAt": "2025-04-15T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10099.pdf",
-        "url": "https://example.com/uploads/warranty_10099.pdf",
-        "type": "application/pdf",
-        "size": 59120,
-        "uploadedAt": "2025-05-20T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "119",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Steel",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   },
   {
     "id": 10100,
     "number": "PN-0100",
     "name": "Bearing",
     "category": "Electrical",
-    "status": "Low Stock",
+    "status": "Out of Stock",
     "facility": "Remote Site",
     "section": "Maintenance",
     "shelfNumber": "S-1",
-    "location": "Store B",
+    "location": "Inim",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1100",
     "serial": "SN-2100",
     "purchaseDate": "2023-05-16T23:00:00.000Z",
     "installedDate": "2024-05-16T23:00:00.000Z",
+    "installedBy": "Vendor B",
     "stockQty": 8,
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 1250,
     "currency": "EUR",
-    "linkedAssets": [
-      "0001",
-      "0004"
-    ],
-    "documents": [
-      {
-        "name": "manual_10100.pdf",
-        "url": "https://example.com/uploads/manual_10100.pdf",
-        "type": "application/pdf",
-        "size": 112400,
-        "uploadedAt": "2025-05-16T23:00:00.000Z"
-      },
-      {
-        "name": "warranty_10100.pdf",
-        "url": "https://example.com/uploads/warranty_10100.pdf",
-        "type": "application/pdf",
-        "size": 59200,
-        "uploadedAt": "2025-06-21T23:00:00.000Z"
-      }
-    ],
-    "specs": [
-      {
-        "type": "Diameter",
-        "value": "120",
-        "unit": "mm"
-      },
-      {
-        "type": "Material",
-        "value": "Aluminum",
-        "unit": "pcs"
-      }
-    ],
-    "lastUpdated": "2025-11-03T13:02:24.129Z"
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-17T08:44:53.653Z"
   }
 ]

@@ -62,7 +62,7 @@ export const useAssets = () => {
   // ----------------------------------
   // 🔍 Get Single Asset
   // ----------------------------------
-  const getAsset = async (id: string | number): Promise<AssetDto> => {
+  const getAsset = async (id: number): Promise<AssetDto> => {
     return AssetApiClient.getAsset(id);
   };
 
@@ -90,14 +90,14 @@ export const useAssets = () => {
   const updateMutation = useMutation<
     AssetDto,
     Error,
-    { id: string | number; payload: Partial<AssetForm> }
+    { id: number; payload: Partial<AssetForm> }
   >({
     mutationFn: async ({ id, payload }) =>
       AssetApiClient.updateAsset(id, payload),
     onSuccess: (res) => {
       qc.invalidateQueries({ queryKey: ["assets"] });
       qc.invalidateQueries({ queryKey: ["assetSummary"] });
-      push({ type: "success", message: `Asset "${res.name}" updated` });
+      push({ type: "success", message: `Asset updated` });
     },
     onError: (err) =>
       push({ type: "error", message: err.message || "Update failed" }),
@@ -109,7 +109,7 @@ export const useAssets = () => {
   const deleteMutation = useMutation<
     void,
     Error,
-    string | number,
+    number,
     { previous: AssetDto[] }
   >({
     mutationFn: async (id) => AssetApiClient.deleteAsset(id),
@@ -136,7 +136,7 @@ export const useAssets = () => {
 const deleteBulkMutation = useMutation<
   void,
   Error,
-  (string | number)[],
+  (number)[],
   { previous?: unknown }
 >({
   mutationFn: async (ids) => AssetApiClient.bulkDeleteAssets(ids),

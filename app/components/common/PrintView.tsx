@@ -1,15 +1,49 @@
 "use client";
 
-import React from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Image from "next/image";
+import { Printer } from "lucide-react";
+import { Document, Page, pdfjs } from "react-pdf";
 import { AssetDto } from "../inventory/libs/types";
 
-interface AssetPrintViewProps {
-  data: AssetDto;
+// ✅ Configure PDF.js worker
+pdfjs.GlobalWorkerOptions.workerSrc = `/pdfjs/pdf.worker.js`;
+
+interface PrintViewProps {
+  data?: AssetDto | null;
 }
 
-export default function AssetPrintView({ data }: AssetPrintViewProps) {
-  if (!data) return null;
+export default function PrintView({ data }: PrintViewProps) {
+  const [pageCounts, setPageCounts] = useState<Record<number, number>>({});
+  const [errors, setErrors] = useState<Record<number, string | null>>({});
+  const printRef = useRef<HTMLDivElement>(null);
+
+  const handleDocumentLoadSuccess = useCallback(
+    (index: number, { numPages }: { numPages: number }) => {
+      setPageCounts((prev) => ({ ...prev, [index]: numPages }));
+      setErrors((prev) => ({ ...prev, [index]: null }));
+    },
+    []
+  );
+
+  const handleDocumentLoadError = useCallback((index: number, error: Error) => {
+    console.error(`Error loading PDF ${index}:`, error);
+    setErrors((prev) => ({ ...prev, [index]: error.message }));
+    setPageCounts((prev) => ({ ...prev, [index]: 0 }));
+  }, []);
+
+  const handlePrint = () => {
+    // if (!printRef.current) return;
+    window.print();
+  };
+
+  if (!data) {
+    return (
+      <div className="p-6 text-center text-gray-500">
+        No asset data available.
+      </div>
+    );
+  }
 
   const {
     name,
@@ -41,7 +75,6 @@ export default function AssetPrintView({ data }: AssetPrintViewProps) {
   } = data;
 
   const infoRows = Object.entries({
-    Name: name,
     Number: number,
     Category: category,
     Status: status,
@@ -65,115 +98,162 @@ export default function AssetPrintView({ data }: AssetPrintViewProps) {
   }).filter(([, value]) => value !== undefined && value !== null);
 
   return (
-    <div className="max-w-6xl p-6 mx-auto bg-white rounded-lg shadow print:shadow-none print:p-0 print:bg-transparent">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-semibold">Asset Information</h1>
-        {lastUpdated && (
-          <p className="text-sm text-gray-500">
-            Last Updated: {new Date(lastUpdated).toLocaleString()}
-          </p>
-        )}
+    <div className="flex flex-col items-center w-full min-h-screen p-6 space-y-8 bg-gray-50">
+     
+      {/* Header (hidden on print) */}
+      <div className="flex flex-col items-center justify-between max-w-6xl p-4 bg-white shadow-md w-fit sm:flex-row rounded-xl">
+        <h1 className="text-xl font-semibold text-gray-800">
+          Print Asset Record
+        </h1>
+        <button
+          onClick={handlePrint}
+          className="flex items-center gap-2 px-4 py-2 text-white transition bg-blue-600 rounded-lg hover:bg-blue-700"
+        >
+          <Printer size={18} />
+          <span>Print</span>
+        </button>
       </div>
 
-      <table className="w-full mb-8 text-sm border border-gray-300">
-        <tbody>
-          {infoRows.map(([key, value]) => (
-            <tr key={key} className="odd:bg-gray-50 even:bg-white">
-              <td className="w-1/4 p-2 font-medium border">{key}</td>
-              <td className="p-2 border">{String(value)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* ✅ Printable section only */}
+      <div
+        id="printable-section"
+        ref={printRef}
+        className="p-4 bg-white .preview-page shadow-md rounded-xl"
+      >
+        {/* Title */}
+        <div className="mb-4 text-center">
+          <h1 className="text-3xl font-bold">{name || "Unnamed Asset"}</h1>
+          {lastUpdated && (
+            <p className="mt-2 text-sm text-gray-600">
+              Last Updated: {new Date(lastUpdated).toLocaleString()}
+            </p>
+          )}
+        </div>
 
-      {images.length > 0 && (
-        <div className="mb-8">
-          <h2 className="mb-2 text-lg font-semibold">Images</h2>
-          <div className="grid grid-cols-3 gap-4">
+        {/* Images */}
+        {images.length > 0 && (
+          <div className="flex justify-center gap-4 mb-6">
             {images.map((img, i) => (
-              <div key={i} className="p-2 border rounded">
+              <div key={i} className="flex-shrink-0 border rounded">
                 <Image
                   src={img.url}
                   alt={img.name}
-                  width={400}
-                  height={300}
-                  className="object-cover w-full h-40 rounded"
+                  width={300}
+                  height={200}
+                  className="object-contain h-56 w-65"
                 />
-                <p className="mt-1 text-xs text-center">{img.name}</p>
               </div>
             ))}
           </div>
-        </div>
-      )}
+        )}
 
-      {documents.length > 0 && (
-        <div className="mb-8">
-          <h2 className="mb-2 text-lg font-semibold">Documents</h2>
-          <div className="flex flex-col gap-4">
-            {documents.map((doc, i) => (
-              <div key={i} className="p-2 border rounded">
-                <p className="mb-1 text-sm font-medium">{doc.name}</p>
-                <object
-                  data={doc.url}
-                  type="application/pdf"
-                  width="100%"
-                  height="500px"
-                >
-                  <p>
-                    Unable to display PDF. <a href={doc.url}>Download</a>
-                  </p>
-                </object>
-              </div>
-            ))}
-          </div>
+        {/* Asset Details */}
+        <h4 className="mt-6 mb-2 text-lg font-semibold border-b border-gray-300">
+          Asset Details
+        </h4>
+        <div className="grid grid-cols-1 gap-4 preview-grid md:grid-cols-2">
+          {infoRows.map(([key, value]) => (
+            <div
+              key={key}
+              className="flex justify-between p-2 border rounded bg-gray-50"
+            >
+              <span className="font-bold text-gray-900">{key}</span>
+              <span className="text-gray-900">{String(value)}</span>
+            </div>
+          ))}
         </div>
-      )}
 
-      {specs.length > 0 && (
-        <div className="mb-8">
-          <h2 className="mb-2 text-lg font-semibold">Specifications</h2>
-          <table className="w-full text-sm border">
-            <thead className="bg-gray-100">
-              <tr>
-                <th className="p-2 text-left border">Type</th>
-                <th className="p-2 text-left border">Value</th>
-                <th className="p-2 text-left border">Unit</th>
-              </tr>
-            </thead>
-            <tbody>
+        {/* Specifications */}
+        {specs.length > 0 && (
+          <>
+            <h4 className="mt-8 mb-2 text-lg font-semibold border-b border-gray-300">
+              Specifications
+            </h4>
+            <div className="grid grid-cols-1 gap-4 preview-grid md:grid-cols-2">
               {specs.map((s) => (
-                <tr key={s.id}>
-                  <td className="p-2 border">{s.type}</td>
-                  <td className="p-2 border">{s.value}</td>
-                  <td className="p-2 border">{s.unit}</td>
-                </tr>
+                <div
+                  key={s.id}
+                  className="flex justify-between p-2 border rounded bg-gray-50"
+                >
+                  <span className="font-bold">{s.type}</span>
+                  <span>
+                    {s.value} {s.unit}
+                  </span>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </div>
+          </>
+        )}
 
-      {parts.length > 0 && (
-        <div className="mb-8">
-          <h2 className="mb-2 text-lg font-semibold">Parts</h2>
-          <table className="w-full text-sm border">
-            <thead className="bg-gray-100">
-              <tr>
-                <th className="p-2 text-left border">Name</th>
-                <th className="p-2 text-left border">Number</th>
-              </tr>
-            </thead>
-            <tbody>
+        {/* Parts */}
+        {parts.length > 0 && (
+          <>
+            <h4 className="mt-8 mb-2 text-lg font-semibold border-b border-gray-300">
+              Parts
+            </h4>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {parts.map((p, idx) => (
-                <tr key={idx}>
-                  <td className="p-2 border">{p.name}</td>
-                  <td className="p-2 border">{p.number}</td>
-                </tr>
+                <div
+                  key={idx}
+                  className="flex justify-between p-2 border rounded bg-gray-50"
+                >
+                  <span>{p.name}</span>
+                  <span>{p.number}</span>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </div>
+          </>
+        )}
+
+        {/* Documents */}
+        {documents.length > 0 && (
+          <>
+            <h4 className="mt-8 mb-2 text-lg font-semibold border-b border-gray-300">
+              Documents
+            </h4>
+            {documents.map((doc, fileIndex) => (
+              <div key={fileIndex} className="mt-4">
+                {/* <p className="mb-2 text-base font-medium text-center text-gray-700">
+                  {doc.name}
+                </p> */}
+                <Document
+                  file={doc.url}
+                  onLoadSuccess={(data) =>
+                    handleDocumentLoadSuccess(fileIndex, data)
+                  }
+                  onLoadError={(error) =>
+                    handleDocumentLoadError(fileIndex, error)
+                  }
+                  className="flex flex-col items-center w-full"
+                >
+                  {errors[fileIndex] && (
+                    <p className="text-center text-red-600">
+                      Failed to load PDF: {errors[fileIndex]}
+                    </p>
+                  )}
+
+                  {Array.from(
+                    new Array(pageCounts[fileIndex] ?? 0),
+                    (_, index) => (
+                      <div
+                        key={`page_${fileIndex}_${index + 1}`}
+                        className="flex justify-center w-full max-w-full mb-0 overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm"
+                      >
+                        <Page
+                          pageNumber={index + 1}
+                          renderAnnotationLayer={false}
+                          renderTextLayer={false}
+                          width={800}
+                        />
+                      </div>
+                    )
+                  )}
+                </Document>
+              </div>
+            ))}
+          </>
+        )}
+      </div>
     </div>
   );
 }
