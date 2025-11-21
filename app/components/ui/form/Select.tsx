@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ChevronDown, Check } from "lucide-react";
 
 interface SelectProps {
@@ -11,6 +11,8 @@ interface SelectProps {
   error?: string;
   name?: string;
   className?: string;
+  conclassName?: string;
+  disabled?: boolean;
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -20,15 +22,30 @@ export const Select: React.FC<SelectProps> = ({
   onChange,
   error,
   name,
+  conclassName = "",
   className = "",
+  disabled = false,
 }) => {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
   const selectedLabel =
     options.find((o) => o.value === value)?.label ?? "Select...";
 
+  // ✅ Close when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    if (open) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [open]);
+
   // ✅ Helper to simulate native onChange event
   const handleSelect = (newValue: string) => {
-    if (onChange) {
+    if (onChange && !disabled) {
       const syntheticEvent = {
         target: { name, value: newValue },
       } as unknown as React.ChangeEvent<HTMLSelectElement>;
@@ -38,7 +55,7 @@ export const Select: React.FC<SelectProps> = ({
   };
 
   return (
-    <div className="relative min-w-[220px]">
+    <div ref={ref} className={`relative ${conclassName}`}>
       {/* Label */}
       {label && (
         <label className="block mb-1 text-xs font-medium text-gray-700">
@@ -49,28 +66,35 @@ export const Select: React.FC<SelectProps> = ({
       {/* Trigger Button */}
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className={`relative gap-2 flex w-full items-center justify-between rounded-md border bg-white px-3 py-2 text-sm text-gray-700 shadow-sm transition-all duration-150
-          focus:outline-none focus:ring-2 focus:ring-blue-100
-          ${error ? "border-red-500" : "border-gray-300"}` + className}
+        disabled={disabled}
+        onClick={() => !disabled && setOpen((prev) => !prev)}
+        className={`relative gap-2 flex w-full items-center justify-between rounded-md border px-3 py-2 text-sm shadow-sm transition-all duration-150
+          focus:outline-none
+          ${
+            disabled
+              ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+              : "bg-white text-gray-700 border-gray-300 focus:ring-2 focus:ring-blue-100"
+          }
+          ${error ? "border-red-500" : ""}
+          ${className}`}
       >
         <span className="text-left truncate">{selectedLabel}</span>
         <ChevronDown
-          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${
+          className={`h-4 w-4 transition-transform duration-200 ${
             open ? "rotate-180" : ""
-          }`}
+          } ${disabled ? "text-gray-400" : "text-gray-500"}`}
           strokeWidth={1.5}
         />
       </button>
 
       {/* Dropdown Menu */}
-      {open && (
-        <div className="absolute left-0 z-10 w-full mt-1 overflow-hidden bg-white border border-gray-200 rounded-md shadow-lg">
+      {!disabled && open && (
+        <div className="absolute left-0 z-10 w-full max-h-[220px] mt-1 overflow-y-auto overflow-x-hidden bg-white border border-gray-200 rounded-md shadow-lg">
           {options.map((opt) => (
             <div
               key={opt.value}
               onClick={() => handleSelect(opt.value)}
-              className={`flex cursor-pointer items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-blue-50 ${
+              className={`flex cursor-pointer items-center overflow-ellipsis justify-between px-3 py-2 text-sm transition-colors hover:bg-blue-50 ${
                 value === opt.value
                   ? "bg-blue-100 text-blue-700 font-medium"
                   : "text-gray-700"

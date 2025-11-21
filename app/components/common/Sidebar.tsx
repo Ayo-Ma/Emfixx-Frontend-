@@ -100,7 +100,11 @@ export default function Sidebar({
             collapsed ? "justify-center" : ""
           }`}
         >
-          {!collapsed && <Logo logo="EMFIXX" companyName="Emfixx" />}
+          {!collapsed && 
+          <Link href="/">
+        <Logo logo="EMFIXX" companyName="Emfixx" />
+        </Link>
+          }
           <button
             onClick={() =>
               isMobile ? setOpen(false) : setCollapsed(!collapsed)
@@ -154,7 +158,7 @@ export default function Sidebar({
                 alt={displayName}
                 width={48}
                 height={48}
-                className="object-cover object-center"
+                className="object-cover w-full h-auto"
               />
             </div>
             {!collapsed && (

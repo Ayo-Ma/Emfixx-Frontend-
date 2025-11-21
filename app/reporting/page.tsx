@@ -4,7 +4,7 @@ import React from "react";
 
 import { PlusIcon } from "lucide-react";
 import DashboardLayout from "../components/layouts/DashboardLayout";
-import { useToast } from "app/components/lib/ToastProvider";
+import { useToast } from "app/components/ui/form/lib/ToastProvider";
 import ProtectedRoute from "app/components/auth/ProtectedRoute";
 
 const ReportingPage: React.FC = () => {

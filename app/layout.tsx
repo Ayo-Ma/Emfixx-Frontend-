@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
-import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
+import { QueryClientProviderWrapper } from "app/components/ui/form/lib/queryClient";
 // app/layout.tsx (App Router)
 
 const openSans = Open_Sans({
@@ -11,7 +11,7 @@ const openSans = Open_Sans({
 
 // import { AuthProvider } from "@/app/context/AuthContext";
 import "./globals.css";
-import { ToastProvider } from "./components/lib/ToastProvider";
+import { ToastProvider } from "./components/ui/form/lib/ToastProvider";
 import { AuthProvider } from "./context/AuthContext";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${openSans.variable} ${openSans.variable} antialiased`} >
+      <body className={`${openSans.variable} antialiased`} >
         <AuthProvider>
         <QueryClientProviderWrapper>
         <ToastProvider>

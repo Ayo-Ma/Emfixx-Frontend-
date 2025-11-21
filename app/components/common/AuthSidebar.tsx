@@ -39,7 +39,9 @@ export default function AuthSidebar({
 
       {/* ✅ Logo now simplified */}
       <div className="relative z-10">
+        <Link href="/">
         <Logo logo={logo} companyName={companyName} />
+        </Link>
       </div>
 
       {children && <div className="relative z-10">{children}</div>}

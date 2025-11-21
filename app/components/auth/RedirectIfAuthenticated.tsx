@@ -1,4 +1,5 @@
 "use client";
+
 import { useAuth } from "app/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -15,8 +16,9 @@ export default function RedirectIfAuthenticated({
     if (!loading && user) {
       router.replace("/dashboard");
     }
-  }, [user, loading, router]);
+  }, [loading, user]);
 
   if (loading) return null;
-  return <>{!user ? children : null}</>;
+
+  return user ? null : <>{children}</>;
 }

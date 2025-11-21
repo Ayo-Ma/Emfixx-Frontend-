@@ -2,7 +2,7 @@
 
 import React from "react";
 import { PlusIcon } from "lucide-react";
-import { useToast } from "app/components/lib/ToastProvider";
+import { useToast } from "app/components/ui/form/lib/ToastProvider";
 import DashboardLayout from "app/components/layouts/DashboardLayout";
 import ProtectedRoute from "app/components/auth/ProtectedRoute";
 

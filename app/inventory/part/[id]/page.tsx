@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useToast } from "app/components/lib/ToastProvider";
+import { useToast } from "app/components/ui/form/lib/ToastProvider";
 import { PlusIcon } from "lucide-react";
 import DashboardLayout from "app/components/layouts/DashboardLayout";
 

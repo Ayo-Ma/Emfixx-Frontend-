@@ -1,64 +1,32 @@
-// "use client";
-
-// import React from "react";
-
-// interface IconButtonProps {
-//   icon: React.ReactNode;
-//   onClick?: () => void;
-//   ariaLabel?: string;
-//   className?: string;
-// }
-
-// const IconButton: React.FC<IconButtonProps> = ({
-//   icon,
-//   onClick,
-//   ariaLabel,
-//   className = "",
-// }) => {
-//   return (
-//     <button
-//       onClick={onClick}
-//       aria-label={ariaLabel}
-//       className={`relative transition rounded-full hover:bg-gray-100 ${className}`}
-//     >
-//       {icon}
-//     </button>
-//   );
-// };
-
-// export default IconButton;
 "use client";
 
 import React from "react";
 import { useRouter } from "next/navigation";
 
-interface IconButtonProps {
+interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: React.ReactNode;
-  onClick?: () => void;
-  ariaLabel?: string;
-  className?: string;
   href?: string; // Optional navigation link
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
   icon,
-  onClick,
-  ariaLabel,
-  className = "",
   href,
+  onClick,
+  className = "",
+  ...props // all normal button props like disabled, type, title, etc.
 }) => {
   const router = useRouter();
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (onClick) onClick();
+    if (onClick) onClick(e);
     if (href) router.push(href);
   };
 
   return (
     <button
       onClick={handleClick}
-      aria-label={ariaLabel}
-      className={`relative transition rounded-full hover:bg-gray-100 ${className}`}
+      {...props} // spread normal button props (disabled, type, etc.)
+      className={`relative transition rounded-full hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
     >
       {icon}
     </button>
@@ -66,4 +34,3 @@ const IconButton: React.FC<IconButtonProps> = ({
 };
 
 export default IconButton;
-

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Montserrat } from "next/font/google";
 
 const montSerrat = Montserrat({
@@ -25,9 +24,11 @@ export default function Logo({
   className = "",
 }: LogoProps) {
   return (
-    <Link href="/" className={`inline-block ${className}`}>
+    <div className={`inline-block ${className}`}>
       {typeof logo === "string" ? (
-        logo.endsWith(".png") || logo.endsWith(".jpg") || logo.endsWith(".svg") ? (
+        logo.endsWith(".png") ||
+        logo.endsWith(".jpg") ||
+        logo.endsWith(".svg") ? (
           <Image
             src={logo}
             alt={`${companyName} logo`}
@@ -43,6 +44,6 @@ export default function Logo({
       ) : (
         logo
       )}
-    </Link>
+    </div>
   );
 }

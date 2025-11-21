@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <IconButton
           icon={<Settings className="w-6 h-6 text-gray-700" />}
           href="/settings"
-          ariaLabel="Settings"
+          aria-label="Settings"
         />
         <Button
           variant="primary"

@@ -178,19 +178,6 @@ button {
 /* ====================
    📝 Inputs
 ==================== */
-input, textarea, select {
-  width: 100%;
-  /* padding: var(--spacing-sm) var(--spacing-md); */
-  /* border: 1px solid var(--color-neutral-border); */
-  /* border-radius: var(--radius-sm);
-  font-family: var(--font-family-sans);
-  font-size: var(--body-base-size);
-  line-height: var(--body-base-line-height);
-  color: var(--color-text-primary);
-  background: var(--color-neutral-surface);
-  transition: border-color 0.2s, box-shadow 0.2s; */
-}
-
 input:focus, textarea:focus, select:focus {
   outline: none;
   /* border-color: var(--color-brand-primary);
@@ -429,4 +416,58 @@ input:focus, textarea:focus, select:focus {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/*
+ * CSS Replication of Tailwind Classes:
+ * grid grid-cols-1 gap-4 md:grid-cols-2
+ *
+ * Modified to use '.preview-grid' and include print styles.
+ */
+
+/* Base Styles (Applies to all screen sizes: 'grid grid-cols-1 gap-4') */
+.preview-grid {
+    display: grid;
+    /* grid-cols-1 */
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    /* gap-4 (equivalent to 1rem or 16px) */
+    gap: 1rem;
+}
+
+/* Medium Breakpoint Styles (Applies at or above 768px: 'md:grid-cols-2') */
+/* Tailwind's 'md' breakpoint is typically 768px */
+@media (min-width: 768px) {
+    .preview-grid {
+        /* grid-cols-2 */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* --- PRINT STYLES --- */
+/* @media print ensures these styles only apply in print preview or when printing */
+@media print {
+    .preview-grid {
+        /* Force 2 columns and ensure grid layout is maintained, overriding any default print styles */
+        display: grid !important;
+        gap: 1rem !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        max-width: 210mm !important;
+    }
+    /* .preview-page{
+      max-width: fit-content !important;
+    } */
+    /* Target the child divs (the key/value rows) */
+    .preview-grid > div {
+        /* Remove background and shadow for ink saving */
+        background-color: transparent !important;
+        box-shadow: none !important;
+        /* Keep a clean border for definition */
+        border: 1px solid #ccc !important;
+        border-radius: 0 !important; /* Remove rounded corners for print */
+    }
+
+    /* Ensure text is clearly visible (black) */
+    .preview-grid > div > span {
+        color: #000 !important;
+    }
 }

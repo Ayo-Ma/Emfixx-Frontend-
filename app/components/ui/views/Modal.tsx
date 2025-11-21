@@ -13,7 +13,7 @@ interface ModalProps {
   saveLabel?: string;
   saveIcon?: React.ReactNode;
   title?: string;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl" | "xxl";
   children: React.ReactNode;
 }
 
@@ -22,6 +22,7 @@ const sizeClassMap = {
   md: "max-w-md",
   lg: "max-w-3xl",
   xl: "max-w-5xl",
+  xxl: "max-w-7xl",
 };
 
 export const Modal: React.FC<ModalProps> = ({
@@ -36,13 +37,13 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-6">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
       <div
-        className={`bg-white rounded-2xl shadow-lg w-full ${sizeClassMap[size]} max-h-[90vh] overflow-hidden relative flex flex-col`}
+        className={`bg-gray-200 rounded-2xl shadow-lg w-full ${sizeClassMap[size]} max-h-[90vh] overflow-hidden relative flex flex-col`}
       >
         {/* Header */}
         {(title) && (
-          <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
+          <div className="flex items-center justify-between px-4 py-3 bg-gray-200 border-b">
             {title && <h4 className="text-lg font-semibold text-gray-800">{title}</h4>}
             <button
               className="text-xl leading-none text-gray-500 hover:text-gray-700"
@@ -55,11 +56,11 @@ export const Modal: React.FC<ModalProps> = ({
         )}
 
         {/* Body */}
-        <div className="flex-1 p-6 overflow-y-auto">{children}</div>
+        <div className="flex-1 px-6 overflow-y-auto">{children}</div>
 
         {/* Footer (optional) */}
         {showFooter && (
-          <div className="flex justify-end gap-2 px-4 py-3 border-t bg-gray-50">
+          <div className="flex justify-end gap-2 px-4 py-3 bg-gray-200 border-t">
            
                     
                     <>

@@ -6,7 +6,15 @@ module.exports = {
       },
     },
   },
+   corePlugins: {
+    preflight: true,
+  },
+  experimental: {
+    optimizeUniversalDefaults: true,
+  },
 };
+
+
 
 // /** @type {import('tailwindcss').Config} */
 // module.exports = {
