@@ -3,17 +3,18 @@
 import { useState, useEffect } from "react";
 import { Input, Button } from "../components/ui";
 import AuthLayout from "../components/layouts/AuthLayout";
-import { MailIcon, LockIcon, CheckCircle2, CheckCircle, RefreshCw } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { MailIcon, LockIcon, CheckCircle, Clock } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Logo from "../components/common/Logo";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   // -------------------------------
   // ⚙️ Hybrid Config
   // -------------------------------
-  const TEST_MODE = false; // 🔧 Switch to false for real API
+  const TEST_MODE = false;
   const API_BASE = process.env.NEXT_PUBLIC_API_BASEURL;
 
   // -------------------------------
@@ -21,19 +22,20 @@ export default function ResetPasswordPage() {
   // -------------------------------
   const [step, setStep] = useState<number>(1);
   const [email, setEmail] = useState("");
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(""); // ← NEW
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [processingVerify, setProcessingVerify] = useState(false); // ← NEW
   const [message, setMessage] = useState("");
+  const [isResending, setIsResending] = useState(false);
+  const [resendTimer, setResendTimer] = useState(0);
+
   const [errors, setErrors] = useState({
     email: "",
     password: "",
     confirmPassword: "",
   });
-
-  // OTP Resend Timer
-  const [resendTimer, setResendTimer] = useState(0);
 
   // -------------------------------
   // 🧩 Live Validation
@@ -44,8 +46,8 @@ export default function ResetPasswordPage() {
     if (email && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
       newErrors.email = "Enter a valid email address";
 
-    if (password && password.length < 6)
-      newErrors.password = "Password must be at least 6 characters";
+    if (password && password.length < 8)
+      newErrors.password = "Password must be at least 8 characters";
 
     if (confirmPassword && confirmPassword !== password)
       newErrors.confirmPassword = "Passwords do not match";
@@ -54,7 +56,23 @@ export default function ResetPasswordPage() {
   }, [email, password, confirmPassword]);
 
   // -------------------------------
-  // 🕒 OTP Resend Countdown
+  // Auto-detect token + email from URL
+  // -------------------------------
+  useEffect(() => {
+     setStep(0);
+    const qEmail = searchParams.get("email");
+    const qToken = searchParams.get("code");
+
+    if (qEmail) {setEmail(qEmail)} else setStep(1);
+    if (qToken) {
+      setToken(qToken);
+      setStep(3);
+      // setProcessingVerify(true);
+    }else {setStep(1);}
+  }, [searchParams]);
+
+  // -------------------------------
+  // Timer
   // -------------------------------
   useEffect(() => {
     if (resendTimer <= 0) return;
@@ -65,7 +83,7 @@ export default function ResetPasswordPage() {
   }, [resendTimer]);
 
   // -------------------------------
-  // Step 1: Send Reset OTP
+  // Step 1 ➜ Send Reset Link
   // -------------------------------
   const handleSendEmail = async (isResend = false) => {
     if (errors.email || !email) return;
@@ -74,9 +92,11 @@ export default function ResetPasswordPage() {
 
     if (TEST_MODE) {
       setTimeout(() => {
-        setMessage(isResend ? "OTP resent successfully (123456)." : "OTP sent to your email (123456).");
+        setMessage(
+          isResend ? "Reset link resent successfully." : "Reset link sent to your email."
+        );
         setStep(2);
-        setResendTimer(30); // 30s cooldown
+        setResendTimer(30);
         setLoading(false);
       }, 800);
       return;
@@ -88,6 +108,7 @@ export default function ResetPasswordPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+
       const data = await res.json();
 
       if (res.ok) {
@@ -103,71 +124,48 @@ export default function ResetPasswordPage() {
   };
 
   // -------------------------------
-  // Step 2: Verify OTP
+  // Step 2 ➜ Resend Link
   // -------------------------------
-  const handleVerifyToken = async () => {
-    if (!token) return;
-    setLoading(true);
-    setMessage("");
+  const handleResendLink = async () => {
+    if (!email) return;
+    setIsResending(true);
 
-    if (TEST_MODE) {
-      setTimeout(() => {
-        if (token === "123456") {
-          setMessage("OTP verified successfully.");
-          setStep(3);
-        } else setMessage("Invalid OTP code.");
-        setLoading(false);
-      }, 800);
-      return;
-    }
+    await handleSendEmail(true);
 
-    try {
-      const res = await fetch(`${API_BASE}/verify-token`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, token }),
-      });
-      const data = await res.json();
-
-      if (res.ok) {
-        setStep(3);
-        setMessage(data.message || "OTP verified successfully.");
-      } else setMessage(data.error || "Invalid OTP.");
-    } catch {
-      setMessage("Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    setIsResending(false);
   };
 
   // -------------------------------
-  // Step 3: Reset Password
+  // Step 3 ➜ Reset Password
   // -------------------------------
   const handleResetPassword = async () => {
     if (errors.password || errors.confirmPassword || !password || !confirmPassword)
       return setMessage("Please fix the errors above.");
 
     setLoading(true);
-    setMessage("");
 
     if (TEST_MODE) {
       setTimeout(() => {
         setStep(4);
         setLoading(false);
-      }, 1000);
+      }, 900);
       return;
     }
 
     try {
-      const res = await fetch(`${API_BASE}/reset-password`, {
+      const res = await fetch(`${API_BASE}/api/v1/auth/reset-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, token }),
+        body: JSON.stringify({ email, token, newPassword: password }),
       });
+
       const data = await res.json();
 
-      if (res.ok) setStep(4);
-      else setMessage(data.error || "Password reset failed.");
+      if (res.ok) {
+        setStep(4);
+      } else {
+        setMessage(data.error || "Password reset failed.");
+      }
     } catch {
       setMessage("Network error. Please try again.");
     } finally {
@@ -175,40 +173,23 @@ export default function ResetPasswordPage() {
     }
   };
 
-  // -------------------------------
-  // Step: Start Over
-  // -------------------------------
-  const handleStartOver = () => {
-    setStep(1);
-    setEmail("");
-    setToken("");
-    setPassword("");
-    setConfirmPassword("");
-    setMessage("");
-    setErrors({ email: "", password: "", confirmPassword: "" });
-    setResendTimer(0);
-  };
-
-  // -------------------------------
-  // UI
-  // -------------------------------
+  // UI ------------------------------------------------------
   return (
     <AuthLayout title="Emfixx | Reset Password">
       <div className="flex items-center justify-center min-h-screen">
         <div className="w-full max-w-md p-4 bg-white">
-          {/* ✅ Logo */}
+          {/* Logo */}
           <div className="relative z-10 flex items-center justify-center mb-6 text-center lg:hidden">
             <Logo logo="EMFIXX" companyName="Emfixx" />
           </div>
 
-          {/* Hide header on success */}
-          {step !== 4 && (
+          {step === 1 || step === 3 && (
             <h4 className="mb-6 font-semibold text-center cus-text-primary">
               Reset Password
             </h4>
           )}
 
-          {/* ✅ Success Screen */}
+          {/* Success Screen */}
           {step === 4 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <CheckCircle className="w-16 h-16 mb-4 text-green-500" />
@@ -218,21 +199,23 @@ export default function ResetPasswordPage() {
               <p className="mb-6 text-gray-600">
                 Your password has been updated successfully. You can now log in with your new credentials.
               </p>
-              <Button className="w-full h-[50px] " onClick={() => router.push("/")}>
+              <Button
+                className="h-[50px] mt-4 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition rounded-3xl"
+                onClick={() => router.push("/login")}
+              >
                 Go to Login
               </Button>
             </div>
           ) : (
             <>
-              {/* Hide message on step 4 */}
-              {message && step !== 4 && (
-                <div className="p-3 mb-4 text-sm text-center text-gray-700 bg-gray-100 rounded-lg">
-                  {message}
-                </div>
+              
+              {/* Loader while verifying token */}
+              {processingVerify && (
+                <div className="mb-6 text-center text-gray-500">Verifying reset link...</div>
               )}
 
-              {/* Step 1: Enter Email */}
-              {step === 1 && (
+              {/* Step 1: Email */}
+              {!processingVerify && step === 1 && (
                 <>
                   <Input
                     type="email"
@@ -244,48 +227,43 @@ export default function ResetPasswordPage() {
                     onChange={(e) => setEmail(e.target.value)}
                   />
                   <Button
-                    className="w-full h-[50px] mt-6"
+                    className="h-[50px] mt-4 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition rounded-3xl"
                     onClick={() => handleSendEmail(false)}
                     disabled={loading || !!errors.email || !email}
                   >
-                    {loading ? "Sending..." : "Send OTP"}
+                    {loading ? "Sending..." : "Send Link"}
                   </Button>
                 </>
               )}
 
-              {/* Step 2: Enter OTP */}
-              {step === 2 && (
+              {/* Step 2: Check Email */}
+              {!processingVerify && step === 2 && (
                 <>
-                  <Input
-                    type="text"
-                    label="OTP Code"
-                    placeholder="Enter verification code"
-                    icon={<LockIcon />}
-                    value={token}
-                    onChange={(e) => setToken(e.target.value)}
-                  />
-                  <Button
-                    className="w-full h-[50px] mt-6"
-                    onClick={handleVerifyToken}
-                    disabled={loading || !token}
-                  >
-                    {loading ? "Verifying..." : "Verify OTP"}
-                  </Button>
+                  <MailIcon className="w-16 h-16 mx-auto mb-4 text-gray-500" />
+                  <h4 className="mb-4 font-semibold text-center cus-text-primary">
+                    Check Your Email
+                  </h4>
+                  <p className="mb-6 text-center text-gray-500">
+                    We’ve sent a reset link to <strong>{email}</strong>.
+                    <br />
+                    Click the link in your email to continue.
+                  </p>
 
-                  {/* Resend OTP */}
-                  <div className="mt-4 text-center">
+                  <div className="mt-6 text-sm text-center text-gray-500">
                     {resendTimer > 0 ? (
-                      <p className="text-sm text-gray-500">
-                        You can resend OTP in <span className="font-semibold">{resendTimer}s</span>
-                      </p>
+                      <div className="flex items-center justify-center gap-2 text-gray-400">
+                        <Clock className="w-4 h-4" />
+                        <span>Resend available in {resendTimer}s</span>
+                      </div>
                     ) : (
                       <button
-                        onClick={() => handleSendEmail(true)}
-                        disabled={loading}
-                        className="flex items-center justify-center w-full gap-1 mt-2 text-gray-600 hover:underline"
+                        onClick={handleResendLink}
+                        className={`font-semibold cus-text-primary hover:underline ${
+                          isResending ? "opacity-50" : ""
+                        }`}
+                        disabled={isResending}
                       >
-                        <RefreshCw size={16} />
-                        Resend OTP
+                        {isResending ? "Resending..." : "Resend Link"}
                       </button>
                     )}
                   </div>
@@ -293,7 +271,7 @@ export default function ResetPasswordPage() {
               )}
 
               {/* Step 3: Reset Password */}
-              {step === 3 && (
+              {!processingVerify && step === 3 && (
                 <div className="flex flex-col gap-6">
                   <Input
                     type="password"
@@ -309,18 +287,12 @@ export default function ResetPasswordPage() {
                     label="Confirm Password"
                     placeholder="Confirm new password"
                     icon={<LockIcon />}
-                    icon2={
-                      password &&
-                      password === confirmPassword && (
-                        <CheckCircle2 className="text-green-500" />
-                      )
-                    }
                     value={confirmPassword}
                     error={errors.confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                   <Button
-                    className="w-full h-[50px] mt-6"
+                    className="h-[50px] mt-4 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition rounded-3xl"
                     onClick={handleResetPassword}
                     disabled={
                       loading ||
@@ -335,17 +307,13 @@ export default function ResetPasswordPage() {
                 </div>
               )}
 
-              {/* Start Over */}
-              {step !== 1 && (
+              {/* {step !== 1 && !processingVerify && (
                 <div className="mt-4 text-sm text-center text-gray-600">
-                  <button
-                    onClick={handleStartOver}
-                    className="text-gray-500 underline"
-                  >
+                  <button onClick={handleStartOver} className="text-gray-500 underline">
                     Start over
                   </button>
                 </div>
-              )}
+              )} */}
             </>
           )}
         </div>
