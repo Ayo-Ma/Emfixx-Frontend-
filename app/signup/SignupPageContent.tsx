@@ -32,7 +32,7 @@ export default function SignupPage() {
   const [isResending, setIsResending] = useState(false);
   // const [message, setMessage] = useState("Verifying your email...");
 
-  const API_BASE_URL = "http://localhost:5246";
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASEURL;
 
 
 const searchParams = useSearchParams();

@@ -227,23 +227,28 @@ const handleSave = async () => {
 
 if (!open) return null;
 
+  /* ------------------------------------------
+     Modal OnClose with unsaved-changes warning
+  ------------------------------------------ */
+  const handleModalClose = () => {
+    const base = initial || assetDefaultForm;
+    const hasChanges = !isEqual(form, base);
+
+    if (hasChanges) {
+      setConfirmClose(true);
+      setPendingClose(true);
+      return;
+    }
+
+    resetForm();
+    onClose();
+  };
+
   return (
     <div>
     <Modal
         isOpen={open}
-        onClose={() => {
-     const baseForm = initial || assetDefaultForm;
-      const hasChanges = !isEqual(form, baseForm);
-          
-          if (hasChanges) {
-            setConfirmClose(true);
-            setPendingClose(true);
-            return;
-          }
-
-          resetForm();
-          onClose();
-        }}
+        onClose={handleModalClose}
         title={
           isCreate
             ? "Add New Asset"

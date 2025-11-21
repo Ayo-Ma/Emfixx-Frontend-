@@ -5,13 +5,13 @@ import React, { useState } from "react";
 import { PlusIcon } from "lucide-react";
 import DashboardLayout from "../components/layouts/DashboardLayout";
 import { useToast } from "app/components/ui/form/lib/ToastProvider";
-import WorkOrdersTable from "app/components/workoders/WorkOrdersTable";
+// import WorkOrdersTable from "app/components/workoders/WorkOrdersTable";
 import { SubNav } from "app/components/common/SubNav";
-import { WorkOrderDto } from "app/components/workoders/libs/types";
+// import { WorkOrderDto } from "app/components/workoders/libs/types";
 // import { QueryClientProviderWrapper } from "app/components/lib/queryClient";
-import WorkOrderModal from "app/components/workoders/WorkOrderModal";
+// import WorkOrderModal from "app/components/workoders/WorkOrderModal";
 // import { apiClient } from "app/components/workoders/libs/apiClient";
-import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
+// import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
 import ProtectedRoute from "app/components/auth/ProtectedRoute";
 // import { useWorkOrders } from "app/components/workoders/hooks/useWorkOrders";
 
@@ -20,7 +20,7 @@ const WorkordersPage: React.FC = () => {
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string | number>>(new Set());
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [assetsSortKey, setassetsSortKey] = useState<keyof WorkOrderDto>("title");
+  // const [assetsSortKey, setassetsSortKey] = useState<keyof WorkOrderDto>("title");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">("create");
@@ -59,7 +59,7 @@ const WorkordersPage: React.FC = () => {
       <div className="flex flex-col w-full h-full">
         {/* ✅ Add Workorders table or content here later */}
 
-<WorkOrderSummary/>
+{/* <WorkOrderSummary/> */}
 
               <div className="flex items-center justify-center gap-2 mb-4">
                    
@@ -72,10 +72,10 @@ const WorkordersPage: React.FC = () => {
                   deleteDisabled={!selectedIds.size}
                   onImport={handleImport}
                   onExport={handleExport}
-                  onSort={(key, dir) => {
-                    setassetsSortKey(key as keyof WorkOrderDto);
-                    setSortDir(dir);
-                  }}
+                  // onSort={(key, dir) => {
+                  //   setassetsSortKey(key as keyof WorkOrderDto);
+                  //   setSortDir(dir);
+                  // }}
                   sortOptions={[
                     { key: "title", label: "Tiltle" },
                     { key: "type", label: "Type" },
@@ -87,7 +87,7 @@ const WorkordersPage: React.FC = () => {
                   /> 
                   </div>
 
-          <WorkOrdersTable
+          {/* <WorkOrdersTable
             mode="test"
           search={search}
           sortKey={assetsSortKey}
@@ -116,7 +116,7 @@ const WorkordersPage: React.FC = () => {
                 push({ type: "error", message: `Save failed: ${e.message}` });
                   }
             }}
-          />
+          /> */}
 
       </div>
     </DashboardLayout>
@@ -125,24 +125,3 @@ const WorkordersPage: React.FC = () => {
 };
 
 export default WorkordersPage;
-
-// app/workorders/page.tsx
-
-// "use client";
-// import React from "react";
-// import DashboardLayout from "../components/layouts/DashboardLayout";
-// // import { WorkOrderSummary } from "app/components/workoders/WorkOrderSummary";
-// import WorkOrdersTable from "app/components/workoders/WorkOrdersTable";
-
-
-// export default function WorkOrdersPage() {
-//   return (
-//     <DashboardLayout>
-//       <div className="flex flex-col h-full">
-//         {/* <WorkOrderSummary /> */}
-//         {/* <WorkOrdersTable /> */}
-//       </div>
-//     </DashboardLayout>
-//   );
-// }
-

@@ -13,8 +13,8 @@ export default function ResetPasswordPage() {
   // -------------------------------
   // ⚙️ Hybrid Config
   // -------------------------------
-  const TEST_MODE = true; // 🔧 Switch to false for real API
-  const API_BASE = "/api/auth";
+  const TEST_MODE = false; // 🔧 Switch to false for real API
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASEURL;
 
   // -------------------------------
   // 🔤 State
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/send-reset-link`, {
+      const res = await fetch(`${API_BASE}/api/v1/auth/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -91,10 +91,10 @@ export default function ResetPasswordPage() {
       const data = await res.json();
 
       if (res.ok) {
-        setMessage(data.message || "OTP sent to your email.");
+        setMessage(data.message || "Verification link has been sent to your email.");
         setStep(2);
         setResendTimer(30);
-      } else setMessage(data.error || "Failed to send OTP.");
+      } else setMessage(data.error || "Failed to send verification link.");
     } catch {
       setMessage("Network error. Please try again.");
     } finally {
