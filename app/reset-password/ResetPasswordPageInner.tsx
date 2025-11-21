@@ -183,7 +183,7 @@ export default function ResetPasswordPageInner() {
             <Logo logo="EMFIXX" companyName="Emfixx" />
           </div>
 
-          {step === 1 || step === 3 && (
+          {(step === 1 || step === 3) && (
             <h4 className="mb-6 font-semibold text-center cus-text-primary">
               Reset Password
             </h4>
