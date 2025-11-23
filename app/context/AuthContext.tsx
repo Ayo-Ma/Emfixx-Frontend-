@@ -27,7 +27,7 @@ type AuthContextType = {
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-const API_BASEURL = "http://localhost:5246";
+const API_BASEURL = process.env.NEXT_PUBLIC_API_BASEURL;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
