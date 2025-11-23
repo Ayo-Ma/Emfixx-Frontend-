@@ -22,10 +22,32 @@
     "maintenanceFreq": "Quarterly",
     "criticality": "Medium",
     "parts": [],
-    "images": [],
+    "images": [
+      {
+        "name": "Dust Pipe Fab3 - Copy(6).jpg",
+        "url": "/uploads/Dust Pipe Fab3 - Copy(6).jpg",
+        "type": "image/jpeg",
+        "size": 14293,
+        "uploadedAt": "2025-11-22T13:08:59.110Z"
+      },
+      {
+        "name": "Dust Pipe Fab3(5).jpg",
+        "url": "/uploads/Dust Pipe Fab3(5).jpg",
+        "type": "image/jpeg",
+        "size": 14293,
+        "uploadedAt": "2025-11-22T13:08:59.133Z"
+      },
+      {
+        "name": "Dust Pipe Fab.png - Copy(4).jpg",
+        "url": "/uploads/Dust Pipe Fab.png - Copy(4).jpg",
+        "type": "image/jpeg",
+        "size": 15737,
+        "uploadedAt": "2025-11-22T13:08:59.164Z"
+      }
+    ],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:45:03.632Z"
+    "lastUpdated": "2025-11-22T13:09:38.431Z"
   },
   {
     "id": 10002,
@@ -50,10 +72,32 @@
     "maintenanceFreq": "Yearly",
     "criticality": "High",
     "parts": [],
-    "images": [],
+    "images": [
+      {
+        "name": "Dust Pipe Fab2  - Copy.jpg",
+        "url": "/uploads/Dust Pipe Fab2  - Copy.jpg",
+        "type": "image/jpeg",
+        "size": 16894,
+        "uploadedAt": "2025-11-23T14:01:25.289Z"
+      },
+      {
+        "name": "Dust Pipe Fab.png - Copy.jpg",
+        "url": "/uploads/Dust Pipe Fab.png - Copy.jpg",
+        "type": "image/jpeg",
+        "size": 15737,
+        "uploadedAt": "2025-11-23T14:03:52.906Z"
+      },
+      {
+        "name": "IMG-20250812-WA0007.jpg",
+        "url": "/uploads/IMG-20250812-WA0007.jpg",
+        "type": "image/jpeg",
+        "size": 26945,
+        "uploadedAt": "2025-11-23T14:02:15.906Z"
+      }
+    ],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:45:03.632Z"
+    "lastUpdated": "2025-11-23T14:04:00.577Z"
   },
   {
     "id": 10003,
