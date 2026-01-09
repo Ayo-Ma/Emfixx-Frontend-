@@ -22,10 +22,10 @@ const generateMockPart = (index) => {
       ? "Reserved"
       : "Defective",
 
-    facility: ["Main Plant", "Remote Site", "Workshop"][index % 3],
-    section: ["Production", "Maintenance", "Utilities"][index % 3],
+    facility: ["Inim", "Erha", "TTC"][index % 3],
+    section: ["Mechanical", "Electrical", "Hydraulic"][index % 3],
     shelfNumber: `S-${(index % 10) + 1}`,
-    location: ["Ubit", "Inim", "Erha"][index % 3],
+    location: ["Awka Ibom", "Lagos", "River"][index % 3],
     manufacturer: ["SKF", "ABB", "Festo", "Siemens"][index % 4],
     supplier: ["SKF", "ABB", "Festo"][index % 3],
     modelNo: `MD-${1000 + index}`,

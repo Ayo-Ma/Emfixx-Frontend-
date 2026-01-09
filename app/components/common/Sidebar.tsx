@@ -16,6 +16,7 @@ import {
   LogOut,
   Menu,
   X,
+  Truck,
 } from "lucide-react";
 import Logo from "./Logo";
 import { useAuth } from "app/context/AuthContext";
@@ -33,10 +34,12 @@ const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
   { name: "Work Order", icon: Wrench, href: "/work-order" },
   { name: "Inventory", icon: Package, href: "/inventory" },
+  { name: "Suppliers", icon: Truck , href: "/suppliers" },
   { name: "Maintenance", icon: Clock, href: "/maintenance" },
   { name: "Administration", icon: Users, href: "/admin" },
   { name: "Audit & History", icon: History, href: "/audit" },
   { name: "Reporting", icon: BarChart2, href: "/reporting" },
+  
 ];
 
 export default function Sidebar({
@@ -52,7 +55,7 @@ export default function Sidebar({
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
-  const displayName = user?.name || "Guest User";
+  // profileName = user?.name || "Guest User";
 // const displayRole = user?.role || "User";
 // const displayImage = user?.profileImage || "/sidebar.jpg";
 
@@ -153,19 +156,27 @@ export default function Sidebar({
         >
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0 w-12 h-12 overflow-hidden bg-gray-200 rounded-full">
-              <Image
+              <Link 
+              href={"/org"}
+              >
+               <Image
                 src={profileImage}
-                alt={displayName}
+                alt={profileName}
                 width={48}
                 height={48}
                 className="object-cover w-full h-auto"
               />
+              </Link>
+             
             </div>
             {!collapsed && (
               <div>
-                <p className="text-sm font-semibold leading-tight">
-                  {displayName}
-                </p>
+                 <Link 
+              href={"/org"}
+              ><p className="text-sm font-semibold leading-tight">
+                  {profileName}
+                </p></Link>
+                
                 <p className="text-xs text-white/60">{profileRole}</p>
               </div>
             )}

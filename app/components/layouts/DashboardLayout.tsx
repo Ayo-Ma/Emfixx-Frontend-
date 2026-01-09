@@ -6,6 +6,7 @@ import Sidebar from "../common/Sidebar";
 import Navbar from "../common/Navbar";
 import { CloudDownloadIcon } from "lucide-react";
 import { OfflineBanner } from "../common/OfflineBanner";
+import ProtectedRoute from "../auth/ProtectedRoute";
 // import ProtectedRoute from "../components/ProtectedRoute";
 
 interface DashboardLayoutProps {
@@ -40,7 +41,7 @@ export default function DashboardLayout({
   navbarButtonClick = () => {},
 }: DashboardLayoutProps) {
   return (
-    // <ProtectedRoute>
+    <ProtectedRoute>
     
     <div className={`flex h-full w-full ${backgroundColor}`}>
       <Sidebar/>
@@ -61,6 +62,6 @@ export default function DashboardLayout({
           </main>
       </div>
     </div>
-    // </ProtectedRoute>
+   </ProtectedRoute>
   );
 }
