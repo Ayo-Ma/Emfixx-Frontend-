@@ -1,13 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Mail, LockIcon } from "lucide-react";
+
 import AuthLayout from "app/components/layouts/AuthLayout";
 import { Button, Input, Loader } from "app/components/ui";
 import Logo from "app/components/common/Logo";
 import { useAuth } from "app/context/AuthContext";
 import RedirectIfAuthenticated from "app/components/auth/RedirectIfAuthenticated";
+
+type FormErrors = {
+  email?: string;
+  password?: string;
+  general?: string;
+};
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -15,103 +22,71 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; general?: string }>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
 
   const API_BASEURL = process.env.NEXT_PUBLIC_API_BASEURL;
 
-  // Persisted device ID for backend fingerprinting
-  const [deviceId, setDeviceId] = useState("");
-
-  useEffect(() => {
-    let id = localStorage.getItem("deviceId");
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem("deviceId", id);
-    }
-    setDeviceId(id);
-  }, []);
-
-  const validateEmail = (email: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setEmail(value);
-
-    if (!value) setErrors((prev) => ({ ...prev, email: "Email is required." }));
-    else if (!validateEmail(value))
-      setErrors((prev) => ({ ...prev, email: "Please enter a valid email address." }));
-    else setErrors((prev) => ({ ...prev, email: undefined }));
-  };
-
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setPassword(value);
-
-    if (!value)
-      setErrors((prev) => ({ ...prev, password: "Password is required." }));
-    else setErrors((prev) => ({ ...prev, password: undefined }));
-  };
+  const validateEmail = (value: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
 
-    const newErrors: { email?: string; password?: string } = {};
-    if (!email) newErrors.email = "Email is required.";
-    else if (!validateEmail(email)) newErrors.email = "Please enter a valid email address.";
-    if (!password) newErrors.password = "Password is required.";
+    const validationErrors: FormErrors = {};
 
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    if (!email) validationErrors.email = "Email is required.";
+    else if (!validateEmail(email))
+      validationErrors.email = "Please enter a valid email address.";
+
+    if (!password) validationErrors.password = "Password is required.";
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
 
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_BASEURL}/api/v1/auth/login/email?useToken=true`, {
+      const res = await fetch(`${API_BASEURL}/api/Auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          accept: "application/json",
+          Accept: "application/json",
         },
-        // credentials only matters when backend uses httpOnly cookie for refresh tokens
-        credentials: "include", 
-        body: JSON.stringify({
-          deviceId,
-          orgCode: "emfixx",
-          sudo: false,
-          email,
-          password,
-          rememberMe,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
 
-      if (res.status === 200) {
-        const userData = {
-          id: data.userId,
-          name: `${data.firstName} ${data.lastName}`,
-          email: data.email,
-          accessToken: data.accessToken,
-          refreshToken: data.refreshToken,
-          rememberMe,
-        };
-
-        // secure centralized token handling (AuthContext)
-        login(userData, rememberMe);
-      } else {
-        setErrors((prev) => ({
-          ...prev,
-          general: "Invalid login credentials.",
-        }));
+      if (!res.ok) {
+        setErrors({
+          general: data?.message || "Invalid login credentials.",
+        });
+        return;
       }
-    } catch {
-      setErrors((prev) => ({
-        ...prev,
-        general: "Network error. Please try again.",
-      }));
+
+      login(
+        {
+          token: data.token,
+          refreshToken: data.refreshToken,
+          expiresAt: data.expiresAt,
+          user: data.user,
+          requirePasswordChange: data.requirePasswordChange,
+          isFirstLogin: data.isFirstLogin,
+        },
+        rememberMe
+      );
+    } catch (error) {
+      console.error("Login network error:", error);
+      setErrors({
+        general:
+          error instanceof TypeError
+            ? "Cannot reach server. Check API URL or network."
+            : "Unexpected error occurred.",
+      });
     } finally {
       setLoading(false);
     }
@@ -122,81 +97,83 @@ export default function LoginPage() {
       <AuthLayout title="Emfixx | Log In">
         <div className="relative flex items-center justify-center min-h-screen">
           {loading && (
-            <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm">
+            <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-sm">
               <Loader color="text-[#00104c]" size={80} />
             </div>
           )}
 
-          <div className="z-10 w-full max-w-md p-2 bg-white">
-            <div className="relative z-10 flex items-center justify-center mb-6 text-center lg:hidden">
+          <div className="z-10 w-full max-w-md p-2">
+            <div className="flex justify-center mb-6 lg:hidden">
               <Logo logo="EMFIXX" companyName="Emfixx" />
             </div>
 
-            <h4 className="mb-6 font-semibold text-center text-[#00104c]">
+            <h4 className="mb-2 font-semibold text-center text-[#00104c]">
               Welcome Back
             </h4>
-            <h6 className="mb-6 text-center text-gray-600">
+            <p className="mb-6 text-center text-gray-600">
               Enter your account email and password
-            </h6>
+            </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex flex-col gap-6">
-                <Input
-                  type="email"
-                  label="Email Address"
-                  icon={<Mail />}
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={handleEmailChange}
-                  error={errors.email}
-                />
+              <Input
+                type="email"
+                label="Email Address"
+                icon={<Mail />}
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                error={errors.email}
+              />
 
-                <Input
-                  type="password"
-                  label="Password"
-                  icon={<LockIcon />}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={handlePasswordChange}
-                  error={errors.password}
-                />
-              </div>
+              <Input
+                type="password"
+                label="Password"
+                icon={<LockIcon />}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={errors.password}
+              />
 
               {errors.general && (
-                <p className="mt-3 text-sm text-red-600">{errors.general}</p>
+                <p className="text-sm text-red-600">{errors.general}</p>
               )}
 
-              <div className="flex px-2 py-2 mt-2">
+              <label className="flex items-center gap-2 text-sm text-gray-600">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 border-gray-300 rounded accent-[#00104c] cursor-pointer"
+                  className="h-4 w-4 accent-[#00104c]"
                 />
-                <label className="ml-2 text-sm text-gray-600 ">
-                  Remember Me
-                </label>
-              </div>
+                Remember Me
+              </label>
 
               <Button
                 type="submit"
                 disabled={loading}
                 variant="primaryRound"
-                className="h-[50px] mt-6 w-full px-4 rounded-2xl py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition disabled:opacity-50"
+                className="h-[50px] w-full mt-4"
               >
-                {loading ? "Please wait..." : "Log In"}
+                Log In
               </Button>
             </form>
 
             <p className="mt-4 text-center">
-              <Link href="/reset-password" className="font-bold cus-text-primary hover:underline">
+              <Link
+                href="/auth/reset-password"
+                className="font-bold cus-text-primary hover:underline"
+              >
                 Forgot password?
               </Link>
             </p>
 
             <p className="mt-1 text-center text-gray-500">
               Don&apos;t have an account?{" "}
-              <Link href="/signup" className="font-bold cus-text-primary hover:underline">
+              <Link
+                href="/auth/signup"
+                className="font-bold cus-text-primary hover:underline"
+              >
                 Sign Up
               </Link>
             </p>

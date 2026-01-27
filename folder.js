@@ -26,9 +26,9 @@ const base = process.cwd();
 
 // Folder structure
 const structure = [
-  "app/login",
-  "app/signup",
-  "app/reset-password",
+  "app/auth/login",
+  "app/auth/signup",
+  "app/auth/reset-password",
   "app/dashboard/profile",
   "app/dashboard/settings",
   "app/ui-demo",

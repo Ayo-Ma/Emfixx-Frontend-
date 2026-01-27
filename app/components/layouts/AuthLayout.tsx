@@ -20,8 +20,8 @@ export default function AuthLayout({ children, title = "Emfixx | CMMS Web Applic
       <AuthSidebar />
 
       {/* Right Column (Content) */}
-      <div className="flex items-center justify-center flex-1 px-6 py-12 bg-white">
-        <div className="w-full max-w-md">{children}</div>
+      <div className="flex items-center justify-center flex-1 px-6 py-12 bg-gray-100">
+        <div className="w-full max-w-3xl bg-gray-100">{children}</div>
       </div>
     </div>
   );

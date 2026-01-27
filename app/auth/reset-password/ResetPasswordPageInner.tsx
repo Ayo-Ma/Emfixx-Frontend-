@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Input, Button } from "../components/ui";
-import AuthLayout from "../components/layouts/AuthLayout";
 import { MailIcon, LockIcon, CheckCircle, Clock } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Logo from "../components/common/Logo";
+import AuthLayout from "app/components/layouts/AuthLayout";
+import Logo from "app/components/common/Logo";
+import { Button, Input } from "app/components/ui";
+
 
 export default function ResetPasswordPageInner() {
   const router = useRouter();
@@ -201,7 +202,7 @@ export default function ResetPasswordPageInner() {
               </p>
               <Button
                 className="h-[50px] mt-4 w-full px-4 py-2 text-white bg-[#00104c] hover:bg-[#00104c]/90 transition rounded-3xl"
-                onClick={() => router.push("/login")}
+                onClick={() => router.push("/auth/login")}
               >
                 Go to Login
               </Button>

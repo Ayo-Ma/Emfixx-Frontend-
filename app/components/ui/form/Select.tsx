@@ -75,13 +75,14 @@ export const Select: React.FC<SelectProps> = ({
         type="button"
         disabled={disabled}
         onClick={() => !disabled && setOpen((prev) => !prev)}
-        className={`relative gap-2 flex w-full items-center justify-between rounded-md border px-3 py-2 text-sm shadow-sm transition-all duration-150
+        className={`relative gap-2 flex w-full items-center justify-between rounded-md border px-3 py-2 text-sm shadow-md transition-all duration-150
           focus:outline-none
           ${
             disabled
               ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
-              : "bg-white text-gray-700 border-gray-300 focus:ring-2 focus:ring-blue-100"
+              : "bg-white text-gray-00 border-gray-100 focus:ring-2 focus:ring-blue-200"
           }
+          
           ${error ? "border-red-500" : ""}
           ${className}`}
       >
@@ -95,7 +96,7 @@ export const Select: React.FC<SelectProps> = ({
       </button>
 
       {!disabled && open && (
-        <div className="absolute left-0 z-10 w-full max-h-[220px] mt-1 overflow-y-auto bg-white border border-gray-200 rounded-md shadow-lg">
+        <div className="absolute left-0 z-10 w-full max-h-[150px] mt-1 overflow-y-auto bg-white border border-gray-200 rounded-md shadow-lg">
           {normalizedOptions.map((opt) => (
             <div
               key={opt.value}
