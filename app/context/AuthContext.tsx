@@ -1,4 +1,5 @@
 "use client";
+
 import {
   createContext,
   useContext,
@@ -9,110 +10,120 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 
-type User = {
+/* =======================
+   Types
+======================= */
+
+type AuthUser = {
   id: string;
-  name: string;
+  organizationId: string;
+  organizationName: string;
+  username: string;
   email: string;
-  accessToken: string;
-  refreshToken: string;
-  rememberMe?: boolean;
+  fullName: string;
+  phone?: string;
+  roleId: string;
+  roleName: string;
+  departmentId?: string;
+  departmentName?: string;
+  isActive: boolean;
+};
+
+type AuthState = {
+  token: string;
+  refreshToken?: string;
+  expiresAt: string;
+  user: AuthUser;
+  requirePasswordChange: boolean;
+  isFirstLogin: boolean;
 };
 
 type AuthContextType = {
-  user: User | null;
-  login: (userData: User, rememberMe?: boolean) => void;
-  logout: () => void;
-  refreshAccessToken: () => Promise<void>;
-  loading: boolean; // 👈 add this
+  auth: AuthState | null;
+  loading: boolean;
+  login: (authData: AuthState, rememberMe?: boolean) => void;
+  logout: () => Promise<void>;
 };
 
+/* =======================
+   Context
+======================= */
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+/* =======================
+   Provider
+======================= */
+
 const API_BASEURL = process.env.NEXT_PUBLIC_API_BASEURL;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true); // 👈 add this
+  const [auth, setAuth] = useState<AuthState | null>(null);
+  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  // Load user from storage on mount
+  /* Load persisted auth */
   useEffect(() => {
-    const savedUser =
-      localStorage.getItem("user") || sessionStorage.getItem("user");
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
+    const stored =
+      localStorage.getItem("auth") || sessionStorage.getItem("auth");
+
+    if (stored) {
+      setAuth(JSON.parse(stored));
     }
-    setLoading(false); // 👈 stop loading after check
+
+    setLoading(false);
   }, []);
 
-  const login = (userData: User, rememberMe = false) => {
-    setUser(userData);
-    if (rememberMe) {
-      localStorage.setItem("user", JSON.stringify(userData));
-    } else {
-      sessionStorage.setItem("user", JSON.stringify(userData));
-    }
-    router.push("/dashboard");
-  };
+  /* Login */
+  const login = useCallback(
+    (authData: AuthState, rememberMe = false) => {
+      setAuth(authData);
 
-  const logout = useCallback(() => {
-    setUser(null);
-    localStorage.removeItem("user");
-    sessionStorage.removeItem("user");
-    router.replace("/login");
-  }, [router]);
+      const storage = rememberMe ? localStorage : sessionStorage;
+      storage.setItem("auth", JSON.stringify(authData));
+    },
+    []
+  );
 
-  const refreshAccessToken = useCallback(async () => {
-    if (!user?.refreshToken) return;
-
-    try {
-      const res = await fetch(`${API_BASEURL}/api/v1/auth/refresh`, {
+  /* Logout (API + cleanup) */
+const logout = useCallback(async () => {
+  try {
+    if (auth?.token) {
+      await fetch(`${API_BASEURL}/api/Auth/logout`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "text/plain" },
-        body: JSON.stringify({ refreshToken: user.refreshToken }),
+        headers: {
+          Authorization: `Bearer ${auth.token}`,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
       });
-
-      if (!res.ok) {
-        logout();
-        return;
-      }
-
-      const data = await res.json();
-
-      const updatedUser: User = {
-        id: data.userId,
-        name: `${data.firstName} ${data.lastName}`,
-        email: data.email,
-        accessToken: data.accessToken,
-        refreshToken: data.refreshToken,
-      };
-
-      setUser(updatedUser);
-
-      if (localStorage.getItem("user"))
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-      else if (sessionStorage.getItem("user"))
-        sessionStorage.setItem("user", JSON.stringify(updatedUser));
-    } catch (error) {
-      logout();
     }
-  }, [user, logout]);
-  
+  } catch (error) {
+    console.warn("Logout API failed, clearing session anyway");
+  } finally {
+    setAuth(null);
+    localStorage.removeItem("auth");
+    sessionStorage.removeItem("auth");
+    router.replace("/auth/login");
+  }
+}, [auth, router]);
 
-  useEffect(() => {
-    if (!user) return;
-    const interval = setInterval(refreshAccessToken, 5 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [user, refreshAccessToken]);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, refreshAccessToken, loading }}>
+    <AuthContext.Provider value={{ auth, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
+/* =======================
+   Hook
+======================= */
+
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used within an AuthProvider");
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
   return context;
 }

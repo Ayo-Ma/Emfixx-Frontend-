@@ -105,13 +105,13 @@ useEffect(() => {
           {/* Auth Buttons (Desktop) */}
           <div className="hidden gap-3 md:flex">
             <Link
-              href="/login"
+              href="/auth/login"
               className="px-4 py-2 text-sm transition border rounded-full hover:bg-gray-100"
             >
               Login
             </Link>
             <Link
-              href="/signup"
+              href="/auth/signup"
               className="px-4 py-2 text-sm bg-[#00104c] text-white rounded-full hover:bg-blue-900 transition"
             >
               Sign Up
@@ -148,13 +148,13 @@ useEffect(() => {
                 Contact
               </a>
               <Link
-                href="/login"
+                href="/auth/login"
                 className="w-4/5 py-2 text-center border rounded-full hover:bg-gray-100"
               >
                 Login
               </Link>
               <Link
-                href="/signup"
+                href="/auth/signup"
                 className="w-4/5 text-center bg-[#00104c] text-white py-2 rounded-full hover:bg-blue-900"
               >
                 Sign Up
@@ -179,7 +179,7 @@ useEffect(() => {
           </p>
           <div className="flex justify-center gap-4">
             <Link
-              href="/signup"
+              href="/auth/signup"
               className="px-8 py-3 bg-white text-[#00104c] font-semibold rounded-full hover:bg-gray-100 transition"
             >
               Get Started Free

@@ -9,16 +9,53 @@ export default function RedirectIfAuthenticated({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading } = useAuth();
+  const { auth, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && user) {
-      router.replace("/dashboard");
+    if (loading || !auth) return;
+
+    const { user } = auth;
+
+    /* =========================
+       Safety checks (highest priority)
+    ========================== */
+
+    // if (!user.isActive) {
+    //   router.replace("/account-suspended");
+    //   return;
+    // }
+
+    // if (auth.requirePasswordChange) {
+    //   router.replace("/auth/change-password");
+    //   return;
+    // }
+
+    // if (auth.isFirstLogin) {
+    //   router.replace("/auth/onboarding");
+    //   return;
+    // }
+
+    /* =========================
+       System Admin (Emfixx CMMS)
+    ========================== */
+
+    if (
+      user.organizationName === "Emfix CMMS" &&
+      user.roleName === "System Administrator"
+    ) {
+      router.replace("/super-admin/dashboard");
+      return;
     }
-  }, [loading, user]);
+
+    /* =========================
+       Default authenticated users
+    ========================== */
+
+    router.replace("/dashboard");
+  }, [loading, auth, router]);
 
   if (loading) return null;
 
-  return user ? null : <>{children}</>;
+  return auth ? null : <>{children}</>;
 }

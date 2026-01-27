@@ -20,9 +20,6 @@ export const InventoryPage: React.FC = () => {
   const [search, setSearch] = useState("");
     const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [confirmOpen, setConfirmOpen] = useState(false);
-  
-  
-
   const [assetsSortKey, setassetsSortKey] = useState<keyof AssetDto>("name");
     const [partsSortKey, setpartsSortKey] = useState<keyof PartDto>("name");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");

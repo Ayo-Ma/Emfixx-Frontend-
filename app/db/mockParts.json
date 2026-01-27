@@ -5,10 +5,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-2",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1001",
@@ -25,7 +25,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10002,
@@ -33,10 +33,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-3",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1002",
@@ -53,7 +53,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10003,
@@ -61,10 +61,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-4",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1003",
@@ -81,7 +81,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10004,
@@ -89,10 +89,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-5",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1004",
@@ -104,73 +104,12 @@
     "reorderLevel": 10,
     "unit": "pcs",
     "cost": 290,
-    "currency": "USD",
-    "linkedAssets": [
-      {
-        "id": 10009,
-        "name": "Equipment 10009",
-        "number": "A - 10009"
-      },
-      {
-        "id": 10010,
-        "name": "Equipment 10010",
-        "number": "A - 10010"
-      },
-      {
-        "id": 10011,
-        "name": "Equipment 10011",
-        "number": "A - 10011"
-      }
-    ],
-    "images": [
-      {
-        "name": "Bearing Pace Model.png",
-        "url": "/uploads/Bearing Pace Model.png",
-        "type": "image/png",
-        "size": 120745,
-        "uploadedAt": "2025-11-19T14:03:39.916Z"
-      },
-      {
-        "name": "Bearing race Fab.jpg",
-        "url": "/uploads/Bearing race Fab.jpg",
-        "type": "image/jpeg",
-        "size": 55794,
-        "uploadedAt": "2025-11-19T14:04:14.489Z"
-      }
-    ],
-    "documents": [
-      {
-        "name": "invoice_240730_121326(1).pdf",
-        "url": "/uploads/invoice_240730_121326(1).pdf",
-        "type": "application/pdf",
-        "size": 203564,
-        "uploadedAt": "2025-11-19T14:05:36.838Z",
-        "progress": 100
-      },
-      {
-        "name": "Daramyx _20240415_0001.pdf",
-        "url": "/uploads/Daramyx _20240415_0001.pdf",
-        "type": "application/pdf",
-        "size": 1007422,
-        "uploadedAt": "2025-11-19T14:06:01.219Z",
-        "progress": 100
-      }
-    ],
-    "specs": [
-      {
-        "id": 1763561095020,
-        "type": "",
-        "value": "",
-        "unit": ""
-      },
-      {
-        "id": 1763561096221,
-        "type": "",
-        "value": "",
-        "unit": ""
-      }
-    ],
-    "lastUpdated": "2025-11-19T14:26:58.501Z"
+    "currency": "EUR",
+    "linkedAssets": [],
+    "images": [],
+    "documents": [],
+    "specs": [],
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10005,
@@ -178,10 +117,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-6",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1005",
@@ -198,7 +137,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10006,
@@ -206,10 +145,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-7",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1006",
@@ -226,7 +165,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10007,
@@ -234,10 +173,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-8",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1007",
@@ -254,7 +193,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10008,
@@ -262,10 +201,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-9",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1008",
@@ -282,7 +221,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10009,
@@ -290,10 +229,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-10",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1009",
@@ -310,7 +249,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10010,
@@ -318,10 +257,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-1",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1010",
@@ -338,7 +277,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10011,
@@ -346,10 +285,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-2",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1011",
@@ -366,7 +305,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10012,
@@ -374,10 +313,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-3",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1012",
@@ -394,7 +333,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10013,
@@ -402,10 +341,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-4",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1013",
@@ -422,7 +361,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10014,
@@ -430,10 +369,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-5",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1014",
@@ -450,7 +389,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10015,
@@ -458,10 +397,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-6",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1015",
@@ -478,7 +417,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10016,
@@ -486,10 +425,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-7",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1016",
@@ -506,7 +445,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10017,
@@ -514,10 +453,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-8",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1017",
@@ -534,7 +473,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10018,
@@ -542,10 +481,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-9",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1018",
@@ -562,7 +501,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10019,
@@ -570,10 +509,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-10",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1019",
@@ -590,7 +529,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10020,
@@ -598,10 +537,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-1",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1020",
@@ -618,7 +557,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10021,
@@ -626,10 +565,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-2",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1021",
@@ -646,7 +585,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10022,
@@ -654,10 +593,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-3",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1022",
@@ -674,7 +613,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10023,
@@ -682,10 +621,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-4",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1023",
@@ -702,7 +641,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10024,
@@ -710,10 +649,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-5",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1024",
@@ -730,7 +669,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10025,
@@ -738,10 +677,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-6",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1025",
@@ -758,7 +697,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10026,
@@ -766,10 +705,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-7",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1026",
@@ -786,7 +725,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10027,
@@ -794,10 +733,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-8",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1027",
@@ -814,7 +753,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10028,
@@ -822,10 +761,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-9",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1028",
@@ -842,7 +781,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10029,
@@ -850,10 +789,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-10",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1029",
@@ -870,7 +809,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10030,
@@ -878,10 +817,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-1",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1030",
@@ -898,7 +837,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10031,
@@ -906,10 +845,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-2",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1031",
@@ -926,7 +865,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10032,
@@ -934,10 +873,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-3",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1032",
@@ -954,7 +893,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10033,
@@ -962,10 +901,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-4",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1033",
@@ -982,7 +921,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10034,
@@ -990,10 +929,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-5",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1034",
@@ -1010,7 +949,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10035,
@@ -1018,10 +957,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-6",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1035",
@@ -1038,7 +977,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10036,
@@ -1046,10 +985,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-7",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1036",
@@ -1066,7 +1005,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10037,
@@ -1074,10 +1013,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-8",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1037",
@@ -1094,7 +1033,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10038,
@@ -1102,10 +1041,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-9",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1038",
@@ -1122,7 +1061,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10039,
@@ -1130,10 +1069,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-10",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1039",
@@ -1150,7 +1089,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.652Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10040,
@@ -1158,10 +1097,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-1",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1040",
@@ -1178,7 +1117,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10041,
@@ -1186,10 +1125,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-2",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1041",
@@ -1206,7 +1145,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10042,
@@ -1214,10 +1153,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-3",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1042",
@@ -1234,7 +1173,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10043,
@@ -1242,10 +1181,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-4",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1043",
@@ -1262,7 +1201,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10044,
@@ -1270,10 +1209,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-5",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1044",
@@ -1290,7 +1229,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10045,
@@ -1298,10 +1237,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-6",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1045",
@@ -1318,7 +1257,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10046,
@@ -1326,10 +1265,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-7",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1046",
@@ -1346,7 +1285,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10047,
@@ -1354,10 +1293,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-8",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1047",
@@ -1374,7 +1313,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10048,
@@ -1382,10 +1321,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-9",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1048",
@@ -1402,7 +1341,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10049,
@@ -1410,10 +1349,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-10",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1049",
@@ -1430,7 +1369,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10050,
@@ -1438,10 +1377,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-1",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1050",
@@ -1458,7 +1397,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10051,
@@ -1466,10 +1405,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-2",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1051",
@@ -1486,7 +1425,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10052,
@@ -1494,10 +1433,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-3",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1052",
@@ -1514,7 +1453,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10053,
@@ -1522,10 +1461,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-4",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1053",
@@ -1542,7 +1481,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10054,
@@ -1550,10 +1489,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-5",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1054",
@@ -1570,7 +1509,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10055,
@@ -1578,10 +1517,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-6",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1055",
@@ -1598,7 +1537,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10056,
@@ -1606,10 +1545,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-7",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1056",
@@ -1626,7 +1565,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10057,
@@ -1634,10 +1573,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-8",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1057",
@@ -1654,7 +1593,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10058,
@@ -1662,10 +1601,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-9",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1058",
@@ -1682,7 +1621,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10059,
@@ -1690,10 +1629,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-10",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1059",
@@ -1710,7 +1649,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10060,
@@ -1718,10 +1657,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-1",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1060",
@@ -1738,7 +1677,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10061,
@@ -1746,10 +1685,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-2",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1061",
@@ -1766,7 +1705,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10062,
@@ -1774,10 +1713,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-3",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1062",
@@ -1794,7 +1733,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10063,
@@ -1802,10 +1741,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-4",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1063",
@@ -1822,7 +1761,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10064,
@@ -1830,10 +1769,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-5",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1064",
@@ -1850,7 +1789,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10065,
@@ -1858,10 +1797,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-6",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1065",
@@ -1878,7 +1817,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10066,
@@ -1886,10 +1825,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-7",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1066",
@@ -1906,7 +1845,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10067,
@@ -1914,10 +1853,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-8",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1067",
@@ -1934,7 +1873,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10068,
@@ -1942,10 +1881,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-9",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1068",
@@ -1962,7 +1901,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10069,
@@ -1970,10 +1909,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-10",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1069",
@@ -1990,7 +1929,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10070,
@@ -1998,10 +1937,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-1",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1070",
@@ -2018,7 +1957,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10071,
@@ -2026,10 +1965,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-2",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1071",
@@ -2046,7 +1985,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10072,
@@ -2054,10 +1993,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-3",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1072",
@@ -2074,7 +2013,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10073,
@@ -2082,10 +2021,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-4",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1073",
@@ -2102,7 +2041,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10074,
@@ -2110,10 +2049,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-5",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1074",
@@ -2130,7 +2069,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10075,
@@ -2138,10 +2077,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-6",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1075",
@@ -2158,7 +2097,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10076,
@@ -2166,10 +2105,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-7",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1076",
@@ -2186,7 +2125,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10077,
@@ -2194,10 +2133,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-8",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1077",
@@ -2214,7 +2153,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10078,
@@ -2222,10 +2161,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-9",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1078",
@@ -2242,7 +2181,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10079,
@@ -2250,10 +2189,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-10",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1079",
@@ -2270,7 +2209,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10080,
@@ -2278,10 +2217,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-1",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1080",
@@ -2298,7 +2237,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10081,
@@ -2306,10 +2245,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-2",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1081",
@@ -2326,7 +2265,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10082,
@@ -2334,10 +2273,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-3",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1082",
@@ -2354,7 +2293,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10083,
@@ -2362,10 +2301,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-4",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1083",
@@ -2382,7 +2321,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10084,
@@ -2390,10 +2329,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-5",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1084",
@@ -2410,7 +2349,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10085,
@@ -2418,10 +2357,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-6",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1085",
@@ -2438,7 +2377,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10086,
@@ -2446,10 +2385,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Low Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-7",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1086",
@@ -2466,7 +2405,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10087,
@@ -2474,10 +2413,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "In Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-8",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1087",
@@ -2494,7 +2433,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10088,
@@ -2502,10 +2441,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Reserved",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-9",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1088",
@@ -2522,7 +2461,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10089,
@@ -2530,10 +2469,10 @@
     "name": "Bolt",
     "category": "Hydraulic",
     "status": "Defective",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-10",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "ABB",
     "supplier": "Festo",
     "modelNo": "MD-1089",
@@ -2550,7 +2489,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10090,
@@ -2558,10 +2497,10 @@
     "name": "Seal",
     "category": "Mechanical",
     "status": "Out of Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-1",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Festo",
     "supplier": "SKF",
     "modelNo": "MD-1090",
@@ -2578,7 +2517,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10091,
@@ -2586,10 +2525,10 @@
     "name": "Filter",
     "category": "Electrical",
     "status": "Low Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-2",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Siemens",
     "supplier": "ABB",
     "modelNo": "MD-1091",
@@ -2606,7 +2545,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10092,
@@ -2614,10 +2553,10 @@
     "name": "Bearing",
     "category": "Hydraulic",
     "status": "In Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-3",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "SKF",
     "supplier": "Festo",
     "modelNo": "MD-1092",
@@ -2634,7 +2573,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10093,
@@ -2642,10 +2581,10 @@
     "name": "Bolt",
     "category": "Mechanical",
     "status": "Reserved",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-4",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "ABB",
     "supplier": "SKF",
     "modelNo": "MD-1093",
@@ -2662,7 +2601,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10094,
@@ -2670,10 +2609,10 @@
     "name": "Seal",
     "category": "Electrical",
     "status": "Defective",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-5",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "Festo",
     "supplier": "ABB",
     "modelNo": "MD-1094",
@@ -2690,7 +2629,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10095,
@@ -2698,10 +2637,10 @@
     "name": "Filter",
     "category": "Hydraulic",
     "status": "Out of Stock",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-6",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Siemens",
     "supplier": "Festo",
     "modelNo": "MD-1095",
@@ -2718,7 +2657,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10096,
@@ -2726,10 +2665,10 @@
     "name": "Bearing",
     "category": "Mechanical",
     "status": "Low Stock",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-7",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "SKF",
     "supplier": "SKF",
     "modelNo": "MD-1096",
@@ -2746,7 +2685,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10097,
@@ -2754,10 +2693,10 @@
     "name": "Bolt",
     "category": "Electrical",
     "status": "In Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-8",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "ABB",
     "supplier": "ABB",
     "modelNo": "MD-1097",
@@ -2774,7 +2713,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10098,
@@ -2782,10 +2721,10 @@
     "name": "Seal",
     "category": "Hydraulic",
     "status": "Reserved",
-    "facility": "Workshop",
-    "section": "Utilities",
+    "facility": "TTC",
+    "section": "Hydraulic",
     "shelfNumber": "S-9",
-    "location": "Erha",
+    "location": "River",
     "manufacturer": "Festo",
     "supplier": "Festo",
     "modelNo": "MD-1098",
@@ -2802,7 +2741,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10099,
@@ -2810,10 +2749,10 @@
     "name": "Filter",
     "category": "Mechanical",
     "status": "Defective",
-    "facility": "Main Plant",
-    "section": "Production",
+    "facility": "Inim",
+    "section": "Mechanical",
     "shelfNumber": "S-10",
-    "location": "Ubit",
+    "location": "Awka Ibom",
     "manufacturer": "Siemens",
     "supplier": "SKF",
     "modelNo": "MD-1099",
@@ -2830,7 +2769,7 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   },
   {
     "id": 10100,
@@ -2838,10 +2777,10 @@
     "name": "Bearing",
     "category": "Electrical",
     "status": "Out of Stock",
-    "facility": "Remote Site",
-    "section": "Maintenance",
+    "facility": "Erha",
+    "section": "Electrical",
     "shelfNumber": "S-1",
-    "location": "Inim",
+    "location": "Lagos",
     "manufacturer": "SKF",
     "supplier": "ABB",
     "modelNo": "MD-1100",
@@ -2858,6 +2797,6 @@
     "images": [],
     "documents": [],
     "specs": [],
-    "lastUpdated": "2025-11-17T08:44:53.653Z"
+    "lastUpdated": "2025-11-23T18:06:48.469Z"
   }
 ]
