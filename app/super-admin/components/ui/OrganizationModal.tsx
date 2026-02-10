@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import isEqual from "lodash/isEqual";
 import { Modal, Input, Select } from "app/components/ui";
 import ConfirmationDialog from "app/components/ui/form/lib/ConfirmationDialog";
@@ -11,7 +11,7 @@ Types
 ========================= */
 export type OrganizationForm = {
   id?: string;
-  name: string;
+  organizationName: string;
   address: string;
   phone: string;
   plan: string;
@@ -21,7 +21,7 @@ export type OrganizationForm = {
 };
 
 const defaultForm: OrganizationForm = {
-  name: "",
+  organizationName: "",
   address: "",
   phone: "",
   plan: "Starter",
@@ -38,6 +38,8 @@ type Props = {
   onSave?: (payload: OrganizationForm) => Promise<void> | void;
 };
 
+type FormErrors = Partial<Record<keyof OrganizationForm, string>>;
+
 /* =========================
 Component
 ========================= */
@@ -53,6 +55,7 @@ export const OrganizationModal: React.FC<Props> = ({
   const isView = mode === "view";
 
   const [form, setForm] = useState<OrganizationForm>(defaultForm);
+  const [errors, setErrors] = useState<FormErrors>({});
   const [confirmClose, setConfirmClose] = useState(false);
   const [pendingClose, setPendingClose] = useState(false);
 
@@ -62,11 +65,10 @@ Init / Reset
   useEffect(() => {
     if (!open) return;
 
-    if (initial) {
-      setForm({ ...defaultForm, ...initial });
-    } else {
-      setForm(defaultForm);
-    }
+    if (initial) setForm({ ...defaultForm, ...initial });
+    else setForm(defaultForm);
+
+    setErrors({});
   }, [open, initial]);
 
   const setField = <K extends keyof OrganizationForm>(
@@ -74,6 +76,28 @@ Init / Reset
     value: OrganizationForm[K]
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  /* =========================
+Validation (minimal)
+========================= */
+  const validate = () => {
+    const next: FormErrors = {};
+
+    if (!form.organizationName.trim()) next.organizationName = "Organization name is required";
+    if (!form.address.trim()) next.address = "Address is required";
+    if (!form.phone.trim()) next.phone = "Phone is required";
+
+    if (!form.adminEmail.trim()) next.adminEmail = "Admin email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.adminEmail))
+      next.adminEmail = "Enter a valid email";
+
+    if (!Number.isFinite(form.maxUsers) || form.maxUsers < 1)
+      next.maxUsers = "Max users must be at least 1";
+
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
   /* =========================
@@ -83,7 +107,7 @@ Close Handling (Unsaved)
     const base = initial ?? defaultForm;
     const hasChanges = !isEqual(form, base);
 
-    if (hasChanges) {
+    if (hasChanges && !isView) {
       setConfirmClose(true);
       setPendingClose(true);
       return;
@@ -97,12 +121,19 @@ Save
 ========================= */
   const handleSave = async () => {
     if (isView) return;
+    if (!validate()) return;
 
     await onSave?.(form);
     onClose();
   };
 
   if (!open) return null;
+
+  // small consistent input styles without changing design/colors
+  const inputClass =
+    "h-11 text-sm"; // keep colors the same; only size
+  const labelClass = "text-sm font-bold w-fit";
+  const fieldWrap = "flex items-center flex-1 gap-2";
 
   return (
     <>
@@ -114,11 +145,11 @@ Save
           isCreate
             ? "Create Organization"
             : isEdit
-            ? `Edit Organization | ${initial?.name}`
-            : `Organization Details | ${initial?.name}`
+            ? `Edit Organization | ${initial?.organizationName ?? ""}`
+            : `Organization Details | ${initial?.organizationName ?? ""}`
         }
         showFooter
-        showSave={isView}
+        showSave={!isView}
         saveLabel={isCreate ? "Create Organization" : "Save Changes"}
         saveIcon={isCreate ? <PlusIcon /> : <SaveIcon />}
         onSave={handleSave}
@@ -126,24 +157,28 @@ Save
         <div className="flex flex-col gap-4">
           {/* Row 1 */}
           <div className="flex gap-4">
-            <div className="flex items-center flex-1 gap-2">
-                <label className="text-sm font-bold w-fit">Name:</label>
-                <Input
-                        value={form.name}
-                        onChange={(e) => setField("name", e.target.value)}
-                        placeholder="e.g. ABC Manufacturing"
-                        disabled={isView}
-                    />
+            <div className={fieldWrap}>
+              <label className={labelClass}>Name:</label>
+              <Input
+                value={form.organizationName}
+                onChange={(e) => setField("organizationName", e.target.value)}
+                placeholder="e.g. ABC Manufacturing"
+                disabled={isView}
+                className={inputClass}
+                error={errors.organizationName}
+              />
             </div>
 
-            <div className="flex items-center flex-1 gap-2">
-                <label className="text-sm font-bold w-fit">Name:</label>
-                <Input
-                        value={form.name}
-                        onChange={(e) => setField("name", e.target.value)}
-                        placeholder="e.g. ABC Manufacturing"
-                        disabled={isView}
-                    />
+            <div className={fieldWrap}>
+              <label className={labelClass}>Phone:</label>
+              <Input
+                value={form.phone}
+                onChange={(e) => setField("phone", e.target.value)}
+                placeholder="e.g. +234..."
+                disabled={isView}
+                className={inputClass}
+                error={errors.phone}
+              />
             </div>
 
             <div className="flex flex-col w-full gap-1">
@@ -164,6 +199,21 @@ Save
           {/* Row 2 */}
           <div className="flex gap-4">
             <div className="flex flex-col w-full gap-1">
+              <label className="text-sm font-semibold">Address</label>
+              <Input
+                value={form.address}
+                onChange={(e) => setField("address", e.target.value)}
+                placeholder="e.g. 12 Example Street, Lagos"
+                disabled={isView}
+                className={inputClass}
+                error={errors.address}
+              />
+            </div>
+          </div>
+
+          {/* Row 3 */}
+          <div className="flex gap-4">
+            <div className="flex flex-col w-full gap-1">
               <label className="text-sm font-semibold">
                 Organization Admin Email
               </label>
@@ -173,6 +223,8 @@ Save
                 onChange={(e) => setField("adminEmail", e.target.value)}
                 placeholder="admin@company.com"
                 disabled={isView}
+                className={inputClass}
+                error={errors.adminEmail}
               />
             </div>
 
@@ -181,15 +233,15 @@ Save
               <Input
                 type="number"
                 value={form.maxUsers}
-                onChange={(e) =>
-                  setField("maxUsers", Number(e.target.value))
-                }
+                onChange={(e) => setField("maxUsers", Number(e.target.value))}
                 disabled={isView}
+                className={inputClass}
+                error={errors.maxUsers}
               />
             </div>
           </div>
 
-          {/* Row 3 */}
+          {/* Row 4 */}
           <div className="flex gap-4">
             <div className="flex flex-col w-full gap-1">
               <label className="text-sm font-semibold">Status</label>
@@ -215,7 +267,6 @@ Save
         </div>
       </Modal>
 
-      {/* Unsaved changes confirmation */}
       <ConfirmationDialog
         open={confirmClose}
         title="Discard changes?"

@@ -64,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   /* Load persisted auth */
   useEffect(() => {
+    console.log("AUTH STATE:", auth); // Debug log
     const stored =
       localStorage.getItem("auth") || sessionStorage.getItem("auth");
 
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     setLoading(false);
-  }, []);
+  }, []); // Re-run when auth changes to log updates
 
   /* Login */
   const login = useCallback(

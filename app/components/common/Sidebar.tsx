@@ -30,7 +30,7 @@ interface SidebarProps {
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
-  { name: "Work Order", icon: Wrench, href: "/work-order" },
+  { name: "Work Orders", icon: Wrench, href: "/maintenance/work-orders" },
   { name: "Inventory", icon: Package, href: "/inventory" },
   { name: "Suppliers", icon: Truck, href: "/suppliers" },
   { name: "Maintenance", icon: Clock, href: "/maintenance" },

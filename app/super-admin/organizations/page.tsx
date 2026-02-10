@@ -1,75 +1,78 @@
 ﻿"use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlusIcon, EyeIcon, Building2, Shield } from "lucide-react";
+
 import { useToast } from "app/components/ui/form/lib/ToastProvider";
 import { Button, KPICard } from "app/components/ui";
 import { SubNav } from "app/components/common/SubNav";
 import SuperAdminLayout from "../components/SuperAdminLayout";
 import { OrganizationModal } from "../components/ui/OrganizationModal";
+import type { OrganizationForm } from "../components/ui/OrganizationModal";
 
-/* =========================
-Types
-========================= */
+import { apiFetch, ApiError } from "app/lib/apiClient";
+import { useAuth } from "app/context/AuthContext";
+
 type Organization = {
   id: string;
-  name: string;
-  status: "Active" | "Suspended";
-  plan: string;
-  users: number;
-  createdAt: string;
+  organizationName: string;
+  email?: string;
+  status?: string;
+  createdAt?: string;
 };
-
-/* =========================
-Mock Data (replace with API)
-========================= */
-const organizations: Organization[] = [
-  {
-    id: "org-001",
-    name: "ABC Manufacturing",
-    status: "Active",
-    plan: "Enterprise",
-    users: 45,
-    createdAt: "2025-01-12",
-  },
-  {
-    id: "org-002",
-    name: "Delta Energy Ltd",
-    status: "Suspended",
-    plan: "Professional",
-    users: 18,
-    createdAt: "2024-11-03",
-  },
-  {
-    id: "org-003",
-    name: "Prime Logistics",
-    status: "Active",
-    plan: "Starter",
-    users: 6,
-    createdAt: "2025-02-01",
-  },
-];
 
 const OrganizationsListPage: React.FC = () => {
   const { push } = useToast();
+  const { auth } = useAuth();
+  const token = auth?.token;
+
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [loadingOrgs, setLoadingOrgs] = useState(false);
+  const [orgError, setOrgError] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [sortKey, setSortKey] = useState<keyof Organization>("name");
+  const [sortKey, setSortKey] =
+    useState<keyof Organization>("organizationName");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
 
-  /* =========================
-Modal State
-========================= */
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalMode, setModalMode] =
-    useState<"create" | "view" | "edit">("view");
+  const [modalMode, setModalMode] = useState<"create" | "view" | "edit">(
+    "view",
+  );
   const [activeOrg, setActiveOrg] = useState<Organization | null>(null);
 
-  /* =========================
-Actions
-========================= */
+  const fetchOrganizations = async () => {
+    if (!token) return;
+
+    try {
+      setLoadingOrgs(true);
+      setOrgError(null);
+
+      const data = await apiFetch<Organization[]>("/api/Organizations", {
+        method: "GET",
+        token,
+      });
+
+      setOrganizations(Array.isArray(data) ? data : []);
+    } catch (e) {
+      if (e instanceof ApiError) {
+        setOrgError(`${e.message} (status ${e.status})`);
+      } else {
+        setOrgError("Failed to load organizations");
+      }
+    } finally {
+      setLoadingOrgs(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!token) return;
+    void fetchOrganizations();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
   const openCreate = () => {
     setActiveOrg(null);
     setModalMode("create");
@@ -82,30 +85,97 @@ Actions
     setModalOpen(true);
   };
 
-  const handleImport = () => {
+  const openEdit = (org: Organization) => {
+    setActiveOrg(org);
+    setModalMode("edit");
+    setModalOpen(true);
+  };
+
+  const mapOrgToForm = (
+    org: Organization | null,
+  ): OrganizationForm | undefined => {
+    if (!org) return undefined;
+
+    return {
+      id: org.id,
+      organizationName: org.organizationName ?? "",
+      address: "",
+      phone: "",
+      plan: "Starter",
+      status: (org.status as "Active" | "Suspended") ?? "Active",
+      adminEmail: org.email ?? "",
+      maxUsers: 5,
+    };
+  };
+
+  const handleSaveOrg = async (payload: OrganizationForm) => {
+    if (!token) {
+      push({ type: "error", message: "You are not authenticated" });
+      return;
+    }
+
+    try {
+      const body = {
+        organizationName: payload.organizationName,
+        address: payload.address,
+        phone: payload.phone,
+        plan: payload.plan,
+        status: payload.status,
+        adminEmail: payload.adminEmail,
+        maxUsers: payload.maxUsers,
+      };
+
+      if (modalMode === "create") {
+        await apiFetch("/api/Organizations", {
+          method: "POST",
+          token,
+          body: JSON.stringify(body),
+        });
+        push({ type: "success", message: "Organization created" });
+      }
+
+      if (modalMode === "edit" && payload.id) {
+        await apiFetch(`/api/Organizations/${payload.id}`, {
+          method: "PUT",
+          token,
+          body: JSON.stringify(body),
+        });
+        push({ type: "success", message: "Organization updated" });
+      }
+
+      await fetchOrganizations();
+    } catch (e) {
+      if (e instanceof ApiError) {
+        push({ type: "error", message: e.message });
+      } else {
+        push({ type: "error", message: "Failed to save organization" });
+      }
+      throw e; // let modal decide whether to close (if it closes only on success)
+    }
+  };
+
+  const handleImport = () =>
     push({ type: "info", message: "Import not yet implemented" });
-  };
-
-  const handleExport = () => {
+  const handleExport = () =>
     push({ type: "info", message: "Export not yet implemented" });
-  };
 
-  /* =========================
-Filtering + Sorting
-========================= */
   const filtered = useMemo(() => {
-    const f = organizations.filter((o) =>
-      o.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const q = search.toLowerCase().trim();
+
+    const f = organizations.filter((o) => {
+      const name = (o.organizationName ?? "").toLowerCase();
+      const email = (o.email ?? "").toLowerCase();
+      return name.includes(q) || email.includes(q);
+    });
 
     return [...f].sort((a, b) => {
-      const aVal = String(a[sortKey]);
-      const bVal = String(b[sortKey]);
+      const aVal = String(a[sortKey] ?? "");
+      const bVal = String(b[sortKey] ?? "");
       return sortDir === "asc"
         ? aVal.localeCompare(bVal)
         : bVal.localeCompare(aVal);
     });
-  }, [search, sortKey, sortDir]);
+  }, [organizations, search, sortKey, sortDir]);
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
@@ -116,6 +186,11 @@ Filtering + Sorting
     });
   };
 
+  const totalOrgs = organizations.length;
+  const suspendedOrgs = organizations.filter(
+    (o) => (o.status ?? "").toLowerCase() === "suspended",
+  ).length;
+
   return (
     <SuperAdminLayout
       navbarTitle="Organizations"
@@ -124,28 +199,35 @@ Filtering + Sorting
       navbarButtonClick={openCreate}
       apiUrl="/api/super-admin/notifications"
     >
-           {/* KPI Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <KPICard
-            title="Total Organizations"
-            icon={<Building2 className="w-5 h-5" />}
-            apiUrl="/api/Organizations"
-          />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <KPICard
+          title="Total Organizations"
+          icon={<Building2 className="w-5 h-5" />}
+          mainValue={loadingOrgs ? "—" : totalOrgs}
+          status={orgError ? "error" : "success"}
+          statusText={orgError ? "Unavailable" : "Loaded"}
+          link="/super-admin/organizations"
+        />
 
-           <KPICard
-            title="Awaiting Approval"
-            icon={<Building2 className="w-5 h-5" />}
-            apiUrl="/api/auth/signup?kpi=true"
-            link="/super-admin/organizations"
-          />
+        <KPICard
+          title="Awaiting Approval"
+          icon={<Building2 className="w-5 h-5" />}
+          status="warning"
+          statusText="Pending endpoint"
+          mainValue="—"
+          link="/super-admin/organizations"
+        />
 
+        <KPICard
+          title="Suspended Organizations"
+          icon={<Shield className="w-5 h-5" />}
+          mainValue={loadingOrgs ? "—" : suspendedOrgs}
+          status={orgError ? "error" : "success"}
+          statusText={orgError ? "Unavailable" : "Computed"}
+          link="/super-admin/organizations"
+        />
+      </div>
 
-          <KPICard
-            title="Suspended Organizations"
-            icon={<Shield className="w-5 h-5" />}
-            apiUrl="/api/Organization"
-          />
-        </div>
       <div className="flex flex-col w-full gap-4 mt-4">
         <SubNav
           title="Organizations"
@@ -159,14 +241,19 @@ Filtering + Sorting
             setSortDir(dir);
           }}
           sortOptions={[
-            { key: "name", label: "Name" },
-            { key: "plan", label: "Plan" },
-            { key: "users", label: "Users" },
+            { key: "organizationName", label: "Organization" },
+            { key: "email", label: "Email" },
             { key: "status", label: "Status" },
             { key: "createdAt", label: "Created Date" },
           ]}
           selectedCount={selectedIds.size}
         />
+
+        {loadingOrgs && (
+          <p className="text-sm text-gray-500">Loading organizations...</p>
+        )}
+
+        {orgError && <p className="text-sm text-red-600">Error: {orgError}</p>}
 
         <InfiniteScroll
           dataLength={filtered.length}
@@ -191,38 +278,29 @@ Filtering + Sorting
                       }
                       onChange={(e) =>
                         e.target.checked
-                          ? setSelectedIds(
-                              new Set(filtered.map((o) => o.id))
-                            )
+                          ? setSelectedIds(new Set(filtered.map((o) => o.id)))
                           : setSelectedIds(new Set())
                       }
                     />
                   </th>
                   <th className="p-3 text-left">Organization</th>
-                  <th className="p-3 text-left">Plan</th>
-                  <th className="p-3 text-left">Users</th>
+                  <th className="p-3 text-left">Email</th>
                   <th className="p-3 text-left">Status</th>
                   <th className="p-3 text-left">Created</th>
-                  <th className="w-24 p-3 text-left">Actions</th>
+                  <th className="w-32 p-3 text-left">Actions</th>
                 </tr>
               </thead>
 
               <tbody>
                 {filtered.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={7}
-                      className="p-4 text-center text-gray-500"
-                    >
+                    <td colSpan={6} className="p-4 text-center text-gray-500">
                       No organizations found
                     </td>
                   </tr>
                 ) : (
                   filtered.map((org) => (
-                    <tr
-                      key={org.id}
-                      className="border-b hover:bg-gray-50"
-                    >
+                    <tr key={org.id} className="border-b hover:bg-gray-50">
                       <td className="p-2 text-center">
                         <input
                           type="checkbox"
@@ -230,20 +308,21 @@ Filtering + Sorting
                           onChange={() => toggleSelect(org.id)}
                         />
                       </td>
-                      <td className="p-2 font-medium">{org.name}</td>
-                      <td className="p-2">{org.plan}</td>
-                      <td className="p-2">{org.users}</td>
-                      <td className="p-2">
-                        <StatusBadge status={org.status} />
+                      <td className="p-2 font-medium">
+                        {org.organizationName ?? "—"}
                       </td>
-                      <td className="p-2">{org.createdAt}</td>
+                      <td className="p-2">{org.email ?? "—"}</td>
                       <td className="p-2">
-                        <Button
-                          variant="outline"
-                          // size="sm"
-                          onClick={() => openView(org)}
-                        >
+                        <StatusBadge status={org.status ?? "Unknown"} />
+                      </td>
+                      <td className="p-2">{org.createdAt ?? "—"}</td>
+                      <td className="p-2 flex gap-2">
+                        <Button variant="outline" onClick={() => openView(org)}>
                           <EyeIcon className="w-4 h-4" />
+                        </Button>
+
+                        <Button variant="outline" onClick={() => openEdit(org)}>
+                          Edit
                         </Button>
                       </td>
                     </tr>
@@ -255,16 +334,13 @@ Filtering + Sorting
         </InfiniteScroll>
       </div>
 
-      {/* =========================
-      Organization Modal
-      ========================= */}
       {modalOpen && (
         <OrganizationModal
           open={modalOpen}
           mode={modalMode}
-          initial={undefined}
-        
+          initial={mapOrgToForm(activeOrg)}
           onClose={() => setModalOpen(false)}
+          onSave={handleSaveOrg}
         />
       )}
     </SuperAdminLayout>
@@ -273,16 +349,19 @@ Filtering + Sorting
 
 export default OrganizationsListPage;
 
-/* =========================
-Status Badge
-========================= */
-function StatusBadge({ status }: { status: "Active" | "Suspended" }) {
+function StatusBadge({ status }: { status: string }) {
+  const s = status.toLowerCase();
+  const isActive = s === "active";
+  const isSuspended = s === "suspended";
+
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${
-        status === "Active"
+        isActive
           ? "bg-green-100 text-green-700"
-          : "bg-red-100 text-red-700"
+          : isSuspended
+            ? "bg-red-100 text-red-700"
+            : "bg-gray-200 text-gray-700"
       }`}
     >
       {status}

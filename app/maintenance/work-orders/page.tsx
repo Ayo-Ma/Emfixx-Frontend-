@@ -1,4 +1,4 @@
-// Page for app\maintenance\work-orders
-export default function Page() {
-  return <div className='p-2 font-medium'>/maintenance/work-orders</div>;
-}
+import { WorkOrdersApi } from "../../components/org/libs/endpoints";
+
+const res = await WorkOrdersApi.list({ pageNumber: 1, pageSize: 10 });
+console.log(res.data.items);

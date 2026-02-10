@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   TrendingUp,
@@ -9,165 +9,57 @@ import {
   AlertTriangle,
   XCircle,
 } from "lucide-react";
-import { useAuthFetch } from "app/lib/authFetch";
+
+type Status = "success" | "warning" | "error";
 
 interface KPICardProps {
-  title?: string;
+  title: string;
   icon: React.ReactNode;
-  apiUrl?: string;
-  testMode?: boolean;
-  className?: string;
-  link?: string;
 
-  status?: "success" | "warning" | "error";
+  loading?: boolean;
+
+  status?: Status;
   statusText?: string;
   statusValue?: string | number;
+
   mainValue?: string | number;
+
   trendText?: string;
   trendDirection?: "up" | "down";
+
+  link?: string;
+  className?: string;
 }
 
-interface KPIData {
-  status?: "success" | "warning" | "error" | string;
-  statusText?: string;
-  statusValue?: string | number;
-  mainValue?: string | number;
-  trendText?: string;
-  trendDirection?: "up" | "down" | string;
-}
-
-export const KPICard: React.FC<KPICardProps> = ({
+export function KPICard({
   title,
   icon,
-  apiUrl = "/api/kpi",
-  testMode = false,
-  className = "",
-  link,
-  status,
+  loading = false,
+  status = "success",
   statusText,
   statusValue,
   mainValue,
   trendText,
-  trendDirection,
-}) => {
-  const [data, setData] = useState<KPIData | null>(null);
-  const authFetch = useAuthFetch();
-
-  /* 🧠 Internal guards */
-  const hasFetchedRef = useRef(false);
-  const mountedRef = useRef(true);
-
-  /* Track unmount */
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    /* 🛑 Prevent re-run */
-    if (hasFetchedRef.current) return;
-
-    /* 🔒 Manual/static override */
-    if (status || statusText || mainValue) {
-      hasFetchedRef.current = true;
-      setData({
-        status,
-        statusText,
-        statusValue,
-        mainValue,
-        trendText,
-        trendDirection,
-      });
-      return;
-    }
-
-    /* 🧪 Local test mode */
-    if (testMode) {
-      hasFetchedRef.current = true;
-      const timer = setTimeout(() => {
-        if (!mountedRef.current) return;
-        setData({
-          status: "success",
-          statusText: "Improved",
-          statusValue: "12%",
-          mainValue: "1,245",
-          trendText: "Compared to last week",
-          trendDirection: "up",
-        });
-      }, 800);
-
-      return () => clearTimeout(timer);
-    }
-
-    const fetchData = async () => {
-      hasFetchedRef.current = true;
-
-      try {
-        const res = await authFetch(apiUrl);
-        if (!res.ok) throw new Error(`API Error: ${res.status}`);
-
-        const raw = await res.json();
-        if (!mountedRef.current) return;
-
-        const mappedData: KPIData = {
-          status: raw.status || raw.state || raw.health || "success",
-          statusText:
-            raw.statusText || raw.label || raw.description || "Status",
-          statusValue: raw.statusValue || raw.value || raw.percent,
-          mainValue:
-            raw.mainValue || raw.total || raw.count || raw.number || "0",
-          trendText:
-            raw.trendText || raw.trendLabel || raw.changeText || "",
-          trendDirection: raw.trendDirection || raw.direction || "up",
-        };
-
-        setData(mappedData);
-      } catch (err) {
-        console.error("KPI fetch failed:", err);
-
-        if (!mountedRef.current) return;
-
-        setData({
-          status: "error",
-          statusText: "Unavailable",
-          mainValue: "—",
-        });
-      }
-    };
-
-    fetchData();
-  }, [
-    apiUrl,
-    testMode,
-    status,
-    statusText,
-    statusValue,
-    mainValue,
-    trendText,
-    trendDirection,
-    // ❌ authFetch intentionally excluded (unstable reference)
-  ]);
-
-  /* Icons */
+  trendDirection = "up",
+  link,
+  className = "",
+}: KPICardProps) {
   const statusIcon =
-    data?.status === "success" ? (
+    status === "success" ? (
       <CheckCircle2 className="w-4 h-4 text-green-500" />
-    ) : data?.status === "warning" ? (
+    ) : status === "warning" ? (
       <AlertTriangle className="w-4 h-4 text-yellow-500" />
     ) : (
       <XCircle className="w-4 h-4 text-red-500" />
     );
 
   const trendIcon =
-    data?.trendDirection === "up" ? (
+    trendDirection === "up" ? (
       <TrendingUp className="w-3.5 h-3.5 text-green-500" />
     ) : (
       <TrendingDown className="w-3.5 h-3.5 text-red-500" />
     );
 
-  /* Loading shimmer */
   const shimmer = (
     <div className="space-y-3 animate-pulse">
       <div className="flex items-start justify-between">
@@ -187,45 +79,39 @@ export const KPICard: React.FC<KPICardProps> = ({
     <div
       className={`w-full h-[130px] bg-white border border-gray-200 rounded-2xl shadow-sm p-4 ${className}`}
     >
-      {data ? (
+      {loading ? (
+        shimmer
+      ) : (
         <>
-          {/* Header */}
           <div className="flex items-start justify-between mb-1">
-            {title && (
-              <p className="text-sm font-semibold text-gray-700">{title}</p>
-            )}
+            <p className="text-sm font-semibold text-gray-700">{title}</p>
             <div className="text-gray-400">{icon}</div>
           </div>
 
-          {/* Status */}
-          <div className="flex items-center gap-2 mb-3 text-xs text-gray-500">
-            {statusIcon}
-            {data.statusText && (
+          {(statusText || statusValue) && (
+            <div className="flex items-center gap-2 mb-3 text-xs text-gray-500">
+              {statusIcon}
               <span>
-                {data.statusText}
-                {data.statusValue && (
+                {statusText}
+                {statusValue !== undefined && (
                   <>
                     {" "}
-                    by <strong>{data.statusValue}</strong>
+                    by <strong>{statusValue}</strong>
                   </>
                 )}
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* Main Value */}
           <div className="text-2xl font-semibold text-[#00104c] leading-none">
-            {data.mainValue}
+            {mainValue ?? "—"}
           </div>
 
-          {/* Trend + Link */}
           <div className="flex items-center justify-between mt-2">
-            {data.trendText ? (
+            {trendText ? (
               <div className="flex items-center gap-1">
                 {trendIcon}
-                <span className="text-xs text-gray-500">
-                  {data.trendText}
-                </span>
+                <span className="text-xs text-gray-500">{trendText}</span>
               </div>
             ) : (
               <div />
@@ -241,9 +127,7 @@ export const KPICard: React.FC<KPICardProps> = ({
             )}
           </div>
         </>
-      ) : (
-        shimmer
       )}
     </div>
   );
-};
+}
