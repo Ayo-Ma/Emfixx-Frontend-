@@ -9,6 +9,7 @@ import {
   AlertTriangle,
   XCircle,
 } from "lucide-react";
+import { tr } from "zod/v4/locales";
 
 type Status = "success" | "warning" | "error";
 
@@ -25,6 +26,7 @@ interface KPICardProps {
   mainValue?: string | number;
 
   trendText?: string;
+  trendValue?: string | number;
   trendDirection?: "up" | "down";
 
   link?: string;
@@ -40,7 +42,9 @@ export function KPICard({
   statusValue,
   mainValue,
   trendText,
-  trendDirection = "up",
+  trendValue,
+  trendDirection = "up" ,
+  
   link,
   className = "",
 }: KPICardProps) {
@@ -115,6 +119,14 @@ export function KPICard({
               </div>
             ) : (
               <div />
+            )}
+
+            {trendValue !== undefined && (
+              <span
+                className={`text-xs font-medium ${trendDirection === "up" ? "text-green-500" : "text-red-500"}`}
+              >
+                {trendValue}
+              </span>
             )}
 
             {link && (

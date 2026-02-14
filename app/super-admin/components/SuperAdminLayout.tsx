@@ -46,7 +46,7 @@ export default function SuperAdminLayout({
       <div className="flex w-full min-h-screen">
         <SuperAdminSidebar />
 
-        <div className="flex flex-col flex-1 gap-4 p-6">
+        <div className="flex flex-col flex-1  gap-4 p-6">
           <Navbar
             title={navbarTitle}
             buttonText={navbarButtonText}

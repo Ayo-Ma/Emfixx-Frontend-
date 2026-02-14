@@ -15,6 +15,7 @@ interface ModalProps {
   title?: string;
   size?: "sm" | "md" | "lg" | "xl" | "xxl";
   children: React.ReactNode;
+  saveDisabled?: boolean;
 }
 
 const sizeClassMap = {
@@ -31,7 +32,12 @@ export const Modal: React.FC<ModalProps> = ({
   title,
   size = "md",
   children,
-  onSave, saveIcon, saveLabel, showFooter, showSave,
+  onSave, 
+  saveIcon, 
+  saveLabel, 
+  showFooter, 
+  showSave,
+  saveDisabled = false,
 }) => {
   if (!isOpen) return null;
 
@@ -42,9 +48,9 @@ export const Modal: React.FC<ModalProps> = ({
         className={`bg-gray-200 rounded-2xl shadow-lg w-full ${sizeClassMap[size]} max-h-[90vh] overflow-hidden relative flex flex-col`}
       >
         {/* Header */}
-        {(title) && (
+        {title && (
           <div className="flex items-center justify-between px-4 py-3 bg-gray-200 border-b">
-            {title && <h4 className="text-lg font-semibold text-gray-800">{title}</h4>}
+            <h4 className="text-lg font-semibold text-gray-800">{title}</h4>
             <button
               className="text-xl leading-none text-gray-500 hover:text-gray-700"
               onClick={onClose}
@@ -61,19 +67,21 @@ export const Modal: React.FC<ModalProps> = ({
         {/* Footer (optional) */}
         {showFooter && (
           <div className="flex justify-end gap-2 px-4 py-3 bg-gray-200 border-t">
-           
-                    
-                    <>
-                        <Button icon={<XIcon/>} variant="outline" onClick={onClose}>
-                        Close
-                        </Button>
-                    {  !showSave && (  <Button variant="primaryRound" icon={saveIcon} onClick={onSave}>
-                         {saveLabel}
-                        </Button>
-                    )}
-                    </>
-                    
-                
+            <Button icon={<XIcon/>} variant="outline" onClick={onClose}>
+              Close
+            </Button>
+            
+            {/* FIXED: Changed from !showSave to showSave */}
+            {showSave && (  
+              <Button 
+                variant="primaryRound" 
+                icon={saveIcon} 
+                onClick={onSave}
+                disabled={saveDisabled}
+              >
+                {saveLabel}
+              </Button>
+            )}
           </div>
         )}
       </div>

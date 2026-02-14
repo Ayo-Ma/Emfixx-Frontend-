@@ -11,7 +11,7 @@ export const Loader: React.FC<LoaderProps> = ({
   color = "#00104c",
   colorClass = "",
 }) => (
-  <div className="flex items-center justify-center">
+  <div className="flex items-center justify-center h-full">
     <div
       className={`relative ${colorClass}`}
       style={{ width: size, height: size }}
@@ -21,7 +21,7 @@ export const Loader: React.FC<LoaderProps> = ({
         <polygon
           points="50,10 90,85 10,85"
           fill="none"
-          stroke="#d1d5db" /* Tailwind gray-300 */
+          stroke="#d1d5db" 
           strokeWidth="16"
           strokeLinecap="round"
           strokeLinejoin="round"
